@@ -441,11 +441,13 @@
     if (actief) actief.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
-  function optieKaart(stap, o) {
+  function optieFoto(o) { return afb((o.images || [])[0] || bcAfbeeldingAci[o.id]); }
+
+  function optieKaart(stap, o, metFotos = true) {
     const kaart = el("button", "kaart" + (keuzes[stap.key] && keuzes[stap.key].id === o.id ? " gekozen" : ""));
     kaart.type = "button";
     kaart.dataset.id = o.id;
-    const foto = afb((o.images || [])[0] || bcAfbeeldingAci[o.id]);
+    const foto = metFotos ? optieFoto(o) : "";
     if (foto) {
       const m = el("div", "media");
       const i = el("img"); i.src = foto; i.alt = ""; i.loading = "lazy";
@@ -547,6 +549,8 @@
       if (!groepen.has(g)) groepen.set(g, []);
       groepen.get(g).push(o);
     });
+    // Eenheid per stap: heeft maar een enkele optie een foto (bv. alleen Ø 21,3 bij de aansluitmaat), dan overal het icoon
+    const metFotos = lijst.filter(optieFoto).length * 2 > lijst.length;
     let geen = null;
     if (lijst.length >= ZOEK_VANAF) {
       const [zoek, melding] = zoekveld(doos);
@@ -555,7 +559,7 @@
     }
     groepen.forEach((opts, g) => {
       if (g && groepen.size > 1) doos.append(el("div", "groep", g));
-      opts.forEach((o) => doos.append(optieKaart(stap, o)));
+      opts.forEach((o) => doos.append(optieKaart(stap, o, metFotos)));
     });
     if (geen) doos.append(geen);
   }
