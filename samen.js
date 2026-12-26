@@ -1,0 +1,398 @@
+/* Verbinding voor samen kijken: twee openbare MQTT-diensten tegelijk (valt er een uit, dan loopt het door). Pas verbinding na een klik;
+   er gaan alleen keuzes uit de configurator overheen en er wordt niets bewaard (geen 'retain'). Iedereen kan meelezen of iets sturen:
+   de configurator accepteert daarom alleen waarden die daar bestaan. Ander doorgeefpunt: ADRESSEN wijzigen. */
+window.EBORA_KANAAL = function (configurator, nummer, opBericht, opStand) {
+  "use strict";
+  const ADRESSEN = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+  const onderwerp = "cfgkijk/v1/" + configurator + "/" + nummer, enc = new TextEncoder(), dec = new TextDecoder(), open = new Set(), gezien = new Set();
+  let gestopt = false;
+  const tekst = (s) => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  const pakket = (soort, inhoud) => { let n = inhoud.length; const l = []; do { let d = n % 128; n = Math.floor(n / 128); if (n) d |= 128; l.push(d); } while (n); return new Uint8Array([soort, ...l, ...inhoud]); };
+  const stand = () => { if (!gestopt) opStand(open.size > 0); };
+  function verbind(adres, poging) {
+    if (gestopt) return;
+    let ws, klok = 0, laatst = Date.now(), buffer = new Uint8Array(0), klaar = false;
+    const opnieuw = () => {
+      if (klaar) return;
+      klaar = true; clearInterval(klok);
+      if (open.delete(ws)) { poging = 0; stand(); }
+      if (!gestopt) setTimeout(() => verbind(adres, poging + 1), Math.min(15000, 1000 * Math.pow(2, poging)));
+    };
+    try { ws = new WebSocket(adres, "mqtt"); } catch (e) { return opnieuw(); }
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => { if (gestopt) return ws.close(); ws.send(pakket(0x10, [...tekst("MQTT"), 4, 2, 0, 30, ...tekst("k" + Math.random().toString(36).slice(2, 14))])); };
+    ws.onclose = opnieuw;
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* al dicht */ } opnieuw(); };
+    klok = setInterval(() => { if (gestopt || Date.now() - laatst > 40000) { ws.close(); return opnieuw(); } if (ws.readyState === 1) ws.send(new Uint8Array([0xc0, 0])); }, 12000);
+    ws.onmessage = (ev) => {
+      laatst = Date.now();
+      const nieuw = new Uint8Array(ev.data), alles = new Uint8Array(buffer.length + nieuw.length);
+      alles.set(buffer); alles.set(nieuw, buffer.length); buffer = alles;
+      for (;;) {                       // een bericht kan in stukken komen, of met meer tegelijk
+        let n = 0, p = 1, f = 1, b;
+        do { if (p >= buffer.length) return; b = buffer[p++]; n += (b & 127) * f; f *= 128; } while (b & 128 && p < 5);
+        if (n > 8000) return ws.close();
+        if (buffer.length < p + n) return;
+        const soort = buffer[0], inhoud = buffer.slice(p, p + n);
+        buffer = buffer.slice(p + n);
+        if (soort === 0x20) { if (inhoud[1]) return ws.close(); ws.send(pakket(0x82, [0, 1, ...tekst(onderwerp), 0])); }
+        else if (soort === 0x90) { if (gestopt) return ws.close(); open.add(ws); stand(); }
+        else if (soort >> 4 === 3) {
+          let d;
+          try { d = JSON.parse(dec.decode(inhoud.slice(2 + inhoud[0] * 256 + inhoud[1]))); } catch (e) { continue; }
+          if (!d || typeof d !== "object" || typeof d.u !== "string" || gezien.has(d.u)) continue;      // zelfde bericht via de andere dienst
+          gezien.add(d.u);
+          if (gezien.size > 500) gezien.delete(gezien.values().next().value);
+          if (!gestopt) opBericht(d);
+        }
+      }
+    };
+  }
+  ADRESSEN.forEach((a) => verbind(a, 0));
+  return {
+    stuur(d) {
+      const u = Math.random().toString(36).slice(2, 12);
+      gezien.add(u);
+      const p = pakket(0x30, [...tekst(onderwerp), ...enc.encode(JSON.stringify(Object.assign({ u }, d)))]);
+      open.forEach((ws) => { if (ws.readyState === 1) ws.send(p); });
+    },
+    stop() { gestopt = true; open.forEach((ws) => { try { ws.send(new Uint8Array([0xe0, 0])); ws.close(); } catch (e) { /* al dicht */ } }); },
+  };
+};
+
+/* Algemene vragen voor alle configuratoren (Frank 26-12-2026). Per vraag en taal: [vraag, waarom het belangrijk is]; tip = alleen voor de
+   medewerker. Over de verbinding gaat alleen de naam van de vraag. Een configurator kan een vraag vervangen door hem zelf op te nemen. */
+window.EBORA_VRAGEN = {
+  "vervang": {
+    nl: ["Vervangt u iets wat er nu al zit? Welk merk en type?", "Dan zijn de maten en aansluitingen meteen bekend."], tip: "Vraag ook wat er niet beviel, en om een foto van het typeplaatje.",
+    en: ["Are you replacing something that is already there? Which make and type?", "Then the sizes and connections are known straight away."],
+    de: ["Ersetzen Sie etwas, das schon eingebaut ist? Welche Marke und welcher Typ?", "Dann sind Maße und Anschlüsse sofort bekannt."] },
+  "stuks": {
+    nl: ["Hoeveel stuks hebt u nodig, en hebt u er elders nog meer nodig?", "Dan kan alles in één offerte."],
+    en: ["How many do you need, and do you need more elsewhere?", "Then everything can go in one quotation."],
+    de: ["Wie viele Stück brauchen Sie, und brauchen Sie an anderer Stelle noch mehr?", "Dann passt alles in ein Angebot."] },
+  "wanneer": {
+    nl: ["Wanneer hebt u het nodig?", "Zo weten we of de levertijd past."],
+    en: ["When do you need it?", "That way we know whether the delivery time is suitable."],
+    de: ["Wann brauchen Sie es?", "So wissen wir, ob die Lieferzeit passt."] },
+  "mail": {
+    nl: ["Naar welk mailadres mag de offerte?", "Dan sturen we hem meteen naar de juiste persoon."],
+    en: ["To which email address can we send the quotation?", "Then we can send it straight to the right person."],
+    de: ["An welche E-Mail-Adresse dürfen wir das Angebot senden?", "Dann schicken wir es gleich an die richtige Person."] },
+
+  /* verder in gesprek als de configuratie klaar is (Frank 26-12): andere productgroepen en projecten; keuze per branche in app.js */
+  "v-storing": {
+    nl: ["Is er iets in uw installatie dat vaak storing geeft of vaak wordt vervangen?", "Dan kijken we of er een oplossing is die langer meegaat."], tip: "Vraag door: wat gaat er stuk, hoe vaak, en wat kost de stilstand?",
+    en: ["Is there anything in your installation that often fails or is often replaced?", "Then we can see whether there is a solution that lasts longer."],
+    de: ["Gibt es in Ihrer Anlage etwas, das oft ausfällt oder oft ersetzt wird?", "Dann prüfen wir, ob es eine Lösung gibt, die länger hält."] },
+  "v-project": {
+    nl: ["Staan er binnenkort nog projecten of uitbreidingen op de planning?", "Dan kunnen we op tijd meedenken over de materialen."], tip: "Vraag ook wat het is, wanneer het start en wie erover beslist. Spreek meteen af wanneer u terugbelt.",
+    en: ["Do you have any projects or extensions planned in the near future?", "Then we can think along about the materials in good time."],
+    de: ["Sind demnächst weitere Projekte oder Erweiterungen geplant?", "Dann können wir rechtzeitig bei den Materialien mitdenken."] },
+  "v-afsluiter": {
+    nl: ["Moeten er ook afsluiters automatisch open of dicht?", "Met een elektrische of pneumatische aandrijving hoeft niemand erheen om te bedienen."], tip: "Kogelkranen, vlinderkleppen en regelkleppen met aandrijving, bijvoorbeeld van Bürkert, Georg Fischer, ARI of J+J.",
+    en: ["Do any valves also need to open or close automatically?", "With an electric or pneumatic actuator, nobody has to go there to operate them."],
+    de: ["Sollen auch Armaturen automatisch öffnen oder schließen?", "Mit einem elektrischen oder pneumatischen Antrieb muss niemand zur Bedienung hingehen."] },
+  "v-flow": {
+    nl: ["Wilt u ook weten hoeveel er door de leiding stroomt?", "Dan ziet u meteen of de doorstroming afneemt of wegvalt."], tip: "Flowmeters van Bürkert, FIP FLS of IFM.",
+    en: ["Would you also like to know how much flows through the pipe?", "Then you see straight away if the flow drops or stops."],
+    de: ["Möchten Sie auch wissen, wie viel durch die Leitung fließt?", "Dann sehen Sie sofort, ob der Durchfluss abnimmt oder ausfällt."] },
+  "v-druktemp": {
+    nl: ["Meet u bij deze installatie ook de druk of de temperatuur?", "Die meters kunnen we in dezelfde levering meenemen."], tip: "Manometers, thermometers en sensoren van WIKA, IFM of Hengesbach.",
+    en: ["Do you also measure pressure or temperature in this installation?", "We can include those instruments in the same delivery."],
+    de: ["Messen Sie bei dieser Anlage auch Druck oder Temperatur?", "Diese Messgeräte können wir in derselben Lieferung mitschicken."] },
+  "v-leiding": {
+    nl: ["Moet er ook leidingwerk of een afsluiter worden vervangen of aangelegd?", "Dan stemmen we het materiaal af op uw product."], tip: "Kunststof leidingsystemen van Georg Fischer, FIP, Akatherm of FRANK.",
+    en: ["Does any pipework or a valve also need to be replaced or installed?", "Then we match the material to your product."],
+    de: ["Müssen auch Rohrleitungen oder eine Armatur ersetzt oder installiert werden?", "Dann stimmen wir das Material auf Ihr Produkt ab."] },
+  "v-kijkglas": {
+    nl: ["Wilt u ook in de tank of leiding kunnen kijken?", "Met een kijkglas ziet u schuim, kleur en vervuiling zonder iets te openen."], tip: "Kijkglazen van ACI, ook met verlichting. Er is een aparte kijkglas-configurator.",
+    en: ["Would you also like to be able to look inside the tank or pipe?", "With a sight glass you can see foam, colour and contamination without opening anything."],
+    de: ["Möchten Sie auch in den Behälter oder die Leitung hineinsehen können?", "Mit einem Schauglas sehen Sie Schaum, Farbe und Verschmutzung, ohne etwas zu öffnen."] },
+  "v-stoom": {
+    nl: ["Gebruikt u ook stoom of heet water in uw proces?", "Daar horen vaak condenspotten, afsluiters en regelkleppen bij die slijten."], tip: "ARI-Armaturen en Spirax Sarco. Vraag wanneer de condenspotten voor het laatst zijn nagekeken.",
+    en: ["Do you also use steam or hot water in your process?", "That often involves steam traps, valves and control valves, which wear over time."],
+    de: ["Verwenden Sie in Ihrem Prozess auch Dampf oder Heißwasser?", "Dazu gehören oft Kondensatableiter, Absperr- und Regelventile, die verschleißen."] },
+  "v-perslucht": {
+    nl: ["Gebruikt u ook perslucht, bijvoorbeeld voor cilinders of ventielen?", "Ook daarvoor kunt u bij ons terecht."], tip: "Festo, Norgren en Camozzi: cilinders, ventielen, luchtverzorging en koppelingen.",
+    en: ["Do you also use compressed air, for example for cylinders or valves?", "We can supply that as well."],
+    de: ["Verwenden Sie auch Druckluft, zum Beispiel für Zylinder oder Ventile?", "Auch dafür sind wir Ihr Ansprechpartner."] },
+  "v-veilig": {
+    nl: ["Moet er bij de tank of leiding ook een beveiliging tegen te hoge druk komen of worden vervangen?", "Een veiligheidsventiel moet passen bij de druk en het product."], tip: "Veiligheidsventielen van Goetze en ARI. Vraag naar de insteldruk en het product.",
+    en: ["Does the tank or pipe also need new or replacement protection against excess pressure?", "A safety valve must match the pressure and the product."],
+    de: ["Braucht der Behälter oder die Leitung auch einen neuen Schutz gegen zu hohen Druck?", "Ein Sicherheitsventil muss zum Druck und zum Produkt passen."] },
+  "v-filter": {
+    nl: ["Zitten er filters in uw installatie die op tijd schoon of vervangen moeten worden?", "Een verschildrukmeter laat zien wanneer een filter vol raakt."], tip: "Verschildrukmeters van Mid-West Instrument. Er is een aparte Mid-West-configurator.",
+    en: ["Are there filters in your installation that need to be cleaned or replaced in time?", "A differential pressure gauge shows when a filter is getting clogged."],
+    de: ["Gibt es in Ihrer Anlage Filter, die rechtzeitig gereinigt oder ersetzt werden müssen?", "Ein Differenzdruckmanometer zeigt, wann ein Filter verschmutzt ist."] },
+  "v-slangafsluiter": {
+    nl: ["Gaat er ook korrelig, schurend of dik product door uw leidingen?", "Een slangafsluiter heeft een vrije doorgang en raakt daardoor minder snel verstopt."], tip: "Slangafsluiters van AKO.",
+    en: ["Does granular, abrasive or thick product also pass through your pipes?", "A pinch valve has a full bore and is therefore less likely to clog."],
+    de: ["Fließt auch körniges, scheuerndes oder dickes Produkt durch Ihre Leitungen?", "Ein Quetschventil hat freien Durchgang und verstopft deshalb nicht so schnell."] },
+  "v-slang": {
+    nl: ["Gebruikt u ook slangen of koppelingen voor het laden, lossen of tanken?", "Die slijten door gebruik en zijn eenvoudig mee te leveren."], tip: "Slangen en koppelingen van ELAFLEX.",
+    en: ["Do you also use hoses or couplings for loading, unloading or refuelling?", "They wear with use and are easy to include."],
+    de: ["Verwenden Sie auch Schläuche oder Kupplungen zum Laden, Entladen oder Tanken?", "Sie verschleißen im Gebrauch und lassen sich einfach mitliefern."] },
+  "v-analyse": {
+    nl: ["Meet u ook de pH of de geleidbaarheid van het water of product?", "Zo houdt u naast de hoeveelheid ook de kwaliteit in de gaten."], tip: "Analysesensoren van Bürkert.",
+    en: ["Do you also measure the pH or conductivity of the water or product?", "That way you monitor quality as well as quantity."],
+    de: ["Messen Sie auch den pH-Wert oder die Leitfähigkeit des Wassers oder Produkts?", "So behalten Sie neben der Menge auch die Qualität im Blick."] },
+  "v-niveau": {
+    nl: ["Wilt u ook weten hoe vol de tank is, of een signaal bij vol of leeg?", "Dan hoeft u niet meer te gaan kijken en loopt de tank niet over of droog."], tip: "Niveaumeters en niveauschakelaars van Dinel. Er is een aparte Dinel-configurator.",
+    en: ["Would you also like to know how full the tank is, or get a signal when full or empty?", "Then you no longer need to go and look, and the tank will not overflow or run dry."],
+    de: ["Möchten Sie auch wissen, wie voll der Behälter ist, oder ein Signal bei voll oder leer?", "Dann müssen Sie nicht mehr nachsehen, und der Behälter läuft nicht über oder leer."] },
+  "v-filterdeel": {
+    nl: ["Moeten de filters of filterelementen zelf ook worden vervangen?", "Dan komen de meter en de filters in één levering."], tip: "Vraag naar merk, type en hoe vaak ze worden vervangen.",
+    en: ["Do the filters or filter elements themselves also need replacing?", "Then the gauge and the filters arrive in one delivery."],
+    de: ["Müssen die Filter oder Filterelemente selbst auch ersetzt werden?", "Dann kommen das Messgerät und die Filter in einer Lieferung."] },
+};
+
+/* Samen kijken voor alle Ebora-configuratoren (Frank 26-12-2026): klant en medewerker doorlopen samen de stappen.
+   - Meekijk-ID van 4 cijfers, van beide kanten te maken; staat bovenaan in het blauwe vlak, de vragen onderaan.
+   - Intern: vragen per stap met uitleg, vinkje "Toon bij de klant", teksten in de taal van de klant, na afloop "Verder in gesprek".
+   Een configurator koppelt zichzelf met een klein stukje code, zie README.md in deze map. Alles wat binnenkomt gaat door o.zet():
+   die mag alleen waarden overnemen die in de configurator bestaan. Werkt ook zonder dit bestand (dan is er geen samen kijken). */
+window.EBORA_SAMEN = function (o) {
+  "use strict";
+  const S = o.S || {}, TEL = S.telefoon || S.contactTelefoon || "+31 26 370 68 30", TALEN = o.talen || ["nl", "en", "de"], $ = (id) => document.getElementById(id);
+  const TEKST = {
+    nl: { id: "Meekijk-ID", titel: "Samen kijken met Ebora", uitleg: "Bel ons eerst op {t}. Daarna lopen we de configurator samen met u door.", knop: "Nummer krijgen", vul: "Of vul het nummer in dat u van ons kreeg", ph: "4 cijfers", mee: "Meedoen", cijfers: "Vul de 4 cijfers in die u van ons kreeg.", verbinden: "Verbinden…",
+      noem: "Noem dit nummer aan de telefoon. Nog niet gebeld? Bel ons eerst op {t}. Alleen uw keuzes worden gedeeld, niet wat u in het formulier invult.", wacht: "Wacht op Ebora", wachtKlant: "Wacht op de klant", er: "Ebora kijkt mee", klant: "U kijkt mee met de klant", weg: "De ander is niet verbonden",
+      niet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", stop: "Stoppen", fout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", vraagt: "Ebora vraagt", zeg: "Geef uw antwoord aan de telefoon.", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet" },
+    en: { id: "Session ID", titel: "View together with Ebora", uitleg: "Please call us first on {t}. We will then go through the configurator together with you.", knop: "Get a number", vul: "Or enter the number you received from us", ph: "4 digits", mee: "Join", cijfers: "Enter the 4 digits you received from us.", verbinden: "Connecting…",
+      noem: "Mention this number on the phone. Not called yet? Please call us first on {t}. Only your choices are shared, not what you enter in the form.", wacht: "Waiting for Ebora", wachtKlant: "Waiting for the customer", er: "Ebora is viewing with you", klant: "You are viewing with the customer", weg: "The other side is not connected",
+      niet: "Not found. Is the number correct and is the page still open on the other side?", stop: "Stop", fout: "Viewing together is not possible right now. Call {t} and we will help you.", vraagt: "Ebora asks", zeg: "Please answer on the phone.", ja: "Yes", nee: "No", onbekend: "I do not know" },
+    de: { id: "Sitzungs-ID", titel: "Gemeinsam mit Ebora ansehen", uitleg: "Rufen Sie uns zuerst unter {t} an. Danach gehen wir den Konfigurator gemeinsam mit Ihnen durch.", knop: "Nummer erhalten", vul: "Oder geben Sie die Nummer ein, die Sie von uns erhalten haben", ph: "4 Ziffern", mee: "Teilnehmen", cijfers: "Geben Sie die 4 Ziffern ein, die Sie von uns erhalten haben.", verbinden: "Verbinden…",
+      noem: "Nennen Sie diese Nummer am Telefon. Noch nicht angerufen? Rufen Sie uns zuerst unter {t} an. Nur Ihre Auswahl wird geteilt, nicht Ihre Eingaben im Formular.", wacht: "Warten auf Ebora", wachtKlant: "Warten auf den Kunden", er: "Ebora sieht mit", klant: "Sie sehen beim Kunden mit", weg: "Die andere Seite ist nicht verbunden",
+      niet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", stop: "Beenden", fout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", vraagt: "Ebora fragt", zeg: "Bitte antworten Sie am Telefon.", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht" },
+  };
+  const VRAGEN = Object.assign({}, window.EBORA_VRAGEN || {}, o.teksten || {});
+  const heeft = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
+  const t = (k) => (TEKST[o.taal()] || TEKST.nl)[k];
+  const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
+  const klein = (x) => x[0].toLowerCase() + x.slice(1);
+  const tekst = (x) => JSON.stringify(x);
+
+  // ── plek in het blauwe vlak ──
+  const paneel = document.querySelector(".beeldpaneel");
+  paneel.removeAttribute("aria-hidden"); paneel.classList.add("met-samen");
+  document.body.classList.toggle("intern", !!S.intern);
+  if (!$("samen")) { const b = el("div", "samen"); b.id = "samen"; paneel.prepend(b); }
+  if ($("held") && !$("held").closest(".held-plek")) { const p = el("div", "held-plek"); paneel.append(p); p.append($("held")); }
+  if (!$("slim")) { const b = el("div", "slim"); b.id = "slim"; b.hidden = true; paneel.append(b); }
+
+  // ── verbinding en gelijk houden ──
+  const leeg = () => ({ n: 0, laatst: "", online: false, anderen: {}, fout: false, hoi: 0, vraag: null, vraagKlaar: 0, antw: null, beantwoord: {}, klantTaal: "", taalWeg: "" });
+  const sm = Object.assign(leeg(), { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), gast: false, bezig: false, klok: 0, sinds: 0, tweede: true });
+  const eigen = () => (o.eigen && o.eigen()) || "";          // tekst als dit scherm niet gedeeld kan worden
+  const klaarVoor = () => !o.klaar || o.klaar();             // gegevens geladen?
+  const erbij = () => !!sm.kanaal && Object.keys(sm.anderen).length > 0;
+  const sleutel = (id) => (heeft(VRAGEN, id) ? id : (o.sleutel && o.sleutel(id, VRAGEN)) || null);
+  const vraagTekst = (id, taal, n) => { const v = VRAGEN[sleutel(id)]; return (v[taal] || v.nl).map((x) => x.replace("{n}", n == null ? "" : n)); };
+  const knoppenVoor = (id) => (id.startsWith("v-") ? ["ja", "nee"] : (o.knoppen && o.knoppen(id)) || []);
+  const antwoordTekst = (w) => (["ja", "nee", "onbekend"].includes(w) ? t(w) : (o.antwoordTekst && o.antwoordTekst(w)) || w);
+  // elk bericht: wie (i), rol (r: e = Ebora, k = klant), taal (l) en, van Ebora, de vraag die de klant te zien krijgt (q)
+  function stuur(soort, extra) {
+    if (!sm.kanaal) return;
+    sm.taalWeg = o.taal();
+    sm.kanaal.stuur(Object.assign({ i: sm.ik, a: soort, r: S.intern ? "e" : "k", l: o.taal() }, S.intern ? { q: sm.vraag } : {}, soort === "staat" ? { n: sm.n, d: o.staat() } : {}, extra || {}));
+  }
+  function overnemen(d) {              // half ingevuld formulier niet kwijtraken als het scherm opnieuw wordt opgebouwd
+    const vak = {}, oud = tekst(o.stap ? o.stap() : "");
+    document.querySelectorAll("#opties [id^='f-']").forEach((i) => { vak[i.id] = i.type === "checkbox" ? i.checked : i.value; });
+    let goed = false; try { goed = o.zet(d); } catch (e) { console.warn("samen kijken: bericht geweigerd", e); }
+    if (!goed) return false;
+    Object.keys(vak).forEach((i) => { const v = $(i); if (v) { if (v.type === "checkbox") v.checked = vak[i]; else v.value = vak[i]; } });
+    if (o.stap && tekst(o.stap()) !== oud) document.querySelector(".configpaneel").scrollTop = 0;
+    return true;
+  }
+  function bericht(d) {
+    if (typeof d.i !== "string" || d.i.length > 12 || d.i === sm.ik || !klaarVoor()) return;
+    const nieuw = !sm.anderen[d.i];
+    if (d.a === "weg") delete sm.anderen[d.i]; else sm.anderen[d.i] = Date.now();
+    if (d.a === "hoi") stuur(sm.n && !eigen() ? "staat" : "leef");
+    else if (d.a === "staat" && nieuw) stuur("leef");
+    if (S.intern && d.r === "k" && TALEN.includes(d.l) && d.l !== sm.klantTaal) { sm.klantTaal = d.l; o.teken(); }
+    // nieuwste wijziging wint; tegelijk gewijzigd: vaste volgorde, zodat beide kanten op hetzelfde uitkomen
+    if (d.a === "staat" && d.d && typeof d.d === "object" && Number.isInteger(d.n) && d.n > 0 && d.n < 1e9 && (d.n > sm.n || d.n === sm.n && d.i > sm.ik)) {
+      if (sm.gast && !S.intern && !sm.n && o.begin(d.d) && !o.begin(o.staat())) { sm.n = d.n; sm.laatst = ""; }      // klant had al gekozen en Ebora begint net: keuzes van de klant houden
+      else if (tekst(d.d) === tekst(o.staat()) || overnemen(d.d)) { sm.n = d.n; sm.laatst = tekst(o.staat()); }
+    }
+    if (!S.intern && d.r === "e" && "q" in d) {        // vraag van Ebora: alleen een naam uit de vaste lijst, de tekst komt uit onze eigen bestanden
+      const q = d.q, goed = q && typeof q === "object" && typeof q.i === "string" && q.i.length < 60 && Number.isInteger(q.s) && sleutel(q.i) ? { i: q.i, s: q.s, n: Number.isInteger(q.n) && q.n >= 0 && q.n < 1000 ? q.n : "" } : null;
+      if ((goed && goed.s) !== (sm.vraag && sm.vraag.s) && !(goed && goed.s <= sm.vraagKlaar)) { sm.vraag = goed; tekenVragen(); if (goed) $("slim").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    }
+    if (S.intern && d.a === "antwoord" && sm.vraag && d.s === sm.vraag.s && knoppenVoor(sm.vraag.i).concat("onbekend").includes(d.w)) { sm.antw = { id: sm.vraag.i, n: sm.vraag.n, w: d.w }; sm.beantwoord[sm.vraag.i] = d.w; sm.vraag = null; stuur("leef"); tekenVragen(); }
+    tekenSamen();
+  }
+  function tik() {                     // eigen wijziging doorgeven; elke 6 s laten weten dat we er nog zijn
+    if (!sm.kanaal || !klaarVoor()) return;
+    const nu = tekst(o.staat()), tijd = Date.now(), oud = erbij();
+    if (sm.online && nu !== sm.laatst && (sm.n || !sm.gast) && !eigen()) { sm.laatst = nu; sm.n++; stuur("staat"); }
+    if (sm.online && (tijd - sm.hoi > 6000 || sm.taalWeg !== o.taal())) { sm.hoi = tijd; stuur(sm.n ? "leef" : "hoi"); }
+    Object.keys(sm.anderen).forEach((i) => { if (tijd - sm.anderen[i] > 20000) delete sm.anderen[i]; });
+    if (oud !== erbij()) tekenVragen();
+    tekenSamen();
+  }
+  function open(nr, gast) {
+    if (sm.kanaal) stop();
+    Object.assign(sm, leeg(), { nr, gast, sinds: Date.now() });
+    sm.kanaal = window.EBORA_KANAAL(o.onderwerp, nr, bericht, (aan) => { const eerst = aan && !sm.online; sm.online = aan; if (eerst) { sm.hoi = Date.now(); stuur("hoi"); } tekenSamen(); });
+    clearInterval(sm.klok); sm.klok = setInterval(tik, 300);
+    tekenSamen();
+  }
+  async function begin() {             // vrij nummer zoeken: reageert er iemand, dan is het in gebruik
+    sm.bezig = true; sm.fout = false; tekenSamen();
+    const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (let p = 0; p < 5; p++) {
+      const nr = String(1000 + Math.floor(Math.random() * 9000)), tot = Date.now() + 9000;
+      let bezet = false, aan = false;
+      const proef = window.EBORA_KANAAL(o.onderwerp, nr, () => { bezet = true; }, (x) => { if (x && !aan) { aan = true; proef.stuur({ i: sm.ik, a: "hoi" }); } });
+      while (!aan && Date.now() < tot) await wacht(100);
+      if (aan) await wacht(900);
+      proef.stop();
+      if (!aan) break;
+      if (!bezet) { sm.bezig = false; return open(nr, false); }
+    }
+    sm.bezig = false; sm.fout = true; tekenSamen();
+  }
+  function stop() {
+    if (sm.kanaal) { sm.vraag = null; stuur("weg"); sm.kanaal.stop(); }
+    clearInterval(sm.klok); const tweede = !!andereTaal();
+    sm.kanaal = null; sm.nr = ""; Object.assign(sm, leeg(), { beantwoord: sm.beantwoord });      // antwoorden uit het gesprek blijven staan na ophangen
+    tekenSamen(true); if (tweede) o.teken(); else tekenVragen();
+  }
+  window.addEventListener("pagehide", () => { if (sm.kanaal) stuur("weg"); });
+
+  // ── bovenaan: Meekijk-ID ──
+  const isNummer = (x) => /^\s*\d{4}\s*$/.test(x);
+  const metTel = (k) => { const p = el("p", "samen-noot"), [a, b] = t(k).split("{t}"), l = el("a", null, TEL); l.href = "tel:" + TEL.replace(/[^+\d]/g, ""); p.append(a); if (b != null) p.append(l, b); return p; };
+  let beeldOud = "";
+  function tekenSamen(altijd) {
+    const b = $("samen"), er = erbij(), zoekt = sm.kanaal && sm.gast && !sm.n, lang = zoekt && Date.now() - sm.sinds > 7000, ander = S.intern && er && sm.klantTaal && sm.klantTaal !== o.taal();
+    const extra = sm.fout && o.bijFout && klaarVoor() ? o.bijFout() : null;
+    const beeld = [o.taal(), sm.nr, sm.bezig, sm.online, er, zoekt, lang, sm.fout, extra && extra.textContent, !!sm.kanaal, klaarVoor() && eigen(), ander && sm.klantTaal].join("|");
+    if (!altijd && beeld === beeldOud) return;         // niet hertekenen terwijl iemand typt
+    beeldOud = beeld; b.textContent = ""; b.className = "samen" + (sm.kanaal ? " aan" : "") + (er && !zoekt ? " samen-er" : "");
+    const knop = (cls, x, doe) => { const q = el("button", cls, x); q.type = "button"; q.onclick = doe; return q; };
+    const invul = (label, ph, naam, anders) => {
+      const f = el("form", "meekijken"), l = el("label", null, label), i = el("input", "form-invoer"), k2 = el("button", "samen-knop", naam), fout = el("p", "meekijk-fout");
+      i.type = "text"; i.id = l.htmlFor = "meekijk-invoer"; i.placeholder = ph; i.autocomplete = "off"; i.spellcheck = false; k2.type = "submit"; fout.setAttribute("role", "alert");
+      f.onsubmit = (ev) => { ev.preventDefault(); fout.textContent = ""; if (!i.value.trim()) return i.focus(); if (isNummer(i.value)) return open(i.value.trim(), true); fout.textContent = anders(i.value) || ""; };
+      f.append(l, i, k2, fout); return f;
+    };
+    if (sm.kanaal) {
+      const st = el("span", "samen-stand", t(!sm.online ? "verbinden" : lang ? "niet" : zoekt ? "verbinden" : er ? (S.intern ? "klant" : "er") : sm.gast ? "weg" : S.intern ? "wachtKlant" : "wacht")), rij = el("div", "samen-rij");
+      st.setAttribute("role", "status"); rij.append(el("strong", "samen-nr", sm.nr), knop("link-knop", t("stop"), stop));
+      b.append(el("span", "samen-kop", t("id")), rij, st);
+      if (!sm.gast && !er) b.append(S.intern ? el("p", "samen-noot", "Geef dit nummer door aan de klant. De klant vult het op de website in, bovenaan in het blauwe vlak.") : metTel("noem"));
+      if (ander) { const l = el("label", "samen-taal"), v = el("input"); v.type = "checkbox"; v.checked = sm.tweede; v.onchange = () => { sm.tweede = v.checked; o.teken(); }; l.append(v, "De klant kijkt in het " + { nl: "Nederlands", en: "Engels", de: "Duits" }[sm.klantTaal] + ". Toon ook die teksten."); b.append(l); }
+      if (S.intern && eigen()) b.append(el("p", "let-op", eigen()));
+      return;
+    }
+    b.append(el("span", "samen-kop", S.intern ? "Samen kijken met de klant" : t("titel")));
+    const maak = knop(S.intern ? "samen-los" : "samen-knop", sm.bezig ? t("verbinden") : S.intern ? "Of maak een nummer voor de klant" : t("knop"), begin); maak.disabled = sm.bezig;
+    if (S.intern) {
+      b.append(invul("Nummer van de klant", "Meekijk-ID, 4 cijfers", "Meekijken", (w) => (o.anders ? o.anders(w) : "Dit klopt niet. Een Meekijk-ID heeft 4 cijfers.")), maak);
+      if (sm.fout) b.append(el("p", "meekijk-fout", "Verbinden lukt nu niet. Probeer het zo nog eens."));
+    } else {
+      b.append(metTel(sm.fout ? "fout" : "uitleg"), maak, invul(t("vul"), t("ph"), t("mee"), () => t("cijfers")));
+      if (extra) b.append(extra);
+    }
+  }
+
+  // ── intern: kijkt de klant in een andere taal, dan staat die tekst er klein onder ──
+  const andereTaal = () => (S.intern && sm.kanaal && sm.tweede && sm.klantTaal && sm.klantTaal !== o.taal() ? sm.klantTaal : "");
+  let dubbel = false;                  // bezig met tekenen in de tweede taal: dan niet nog eens
+  const letters = (x) => x.replace(/[^\p{L}]/gu, "").toLowerCase();
+  function tekenTweede() {
+    const a = andereTaal(); if (!a) return;
+    const mij = o.taal(); let k = null;
+    dubbel = true;
+    try { o.zetTaal(a); if (o.tweede) k = o.tweede(); else { o.teken(); const u = $("stap-uitleg"); k = { titel: $("stap-titel").textContent, uitleg: u && !u.hidden ? u.textContent : "", doos: $("opties").cloneNode(true) }; } }
+    catch (e) { console.warn("tweede taal", e); }
+    finally { o.zetTaal(mij); if (!o.tweede) o.teken(); dubbel = false; }
+    if (!k) return;
+    const bij = (na, x) => { const s = el("span", "andere-taal", x.trim()); s.lang = a; na.after(s); }, werk = [];
+    const paar = (x, y) => {
+      if (x.nodeType === 3 && y.nodeType === 3) { if (letters(y.textContent) && letters(x.textContent) !== letters(y.textContent)) werk.push([x, y.textContent]); return; }
+      if (x.nodeType !== 1 || y.nodeType !== 1 || x.tagName !== y.tagName || /^(INPUT|SELECT|TEXTAREA|SVG|IMG)$/i.test(x.tagName) || x.classList.contains("ai-vak")) return;
+      const p = [...x.childNodes], q = [...y.childNodes]; if (p.length === q.length) p.forEach((c, n) => paar(c, q[n]));
+    };
+    const deel = k.deel ? [$("opties").querySelector(k.deel), k.doos.querySelector(k.deel)] : [$("opties"), k.doos];
+    if (deel[0] && deel[1]) paar(deel[0], deel[1]);
+    werk.forEach(([x, y]) => bij(x, y));
+    const kop = $("stap-titel"), u = $("stap-uitleg");
+    if (kop.firstChild && letters(k.titel) !== letters(kop.textContent)) bij(kop.firstChild, k.titel);
+    if (k.uitleg && u && !u.hidden && u.lastChild && letters(k.uitleg) !== letters(u.textContent)) bij(u.lastChild, k.uitleg);
+  }
+
+  // ── onderaan: vragen ──
+  function verwerk(id, w) {            // antwoord van de klant, of een klik van de medewerker
+    if (id.startsWith("v-")) { if (!S.intern) return; sm.beantwoord[id] = w; if (sm.vraag && sm.vraag.i === id) { sm.vraag = null; stuur("leef"); } return tekenVragen(); }
+    if (w !== "onbekend" && o.antwoord) o.antwoord(id, w);
+  }
+  function lijst() {                   // [{id, n, controle, knoppen, label(w), naar, extra, verder}]
+    const l = (o.vragen() || []).filter((v) => sleutel(v.id)), v = (o.verder && o.verder()) || [];
+    return v.length ? l.concat(["v-storing"].concat(v, "v-project").filter((id) => heeft(VRAGEN, id)).map((id) => ({ id, verder: true, knoppen: ["ja", "nee"] }))) : l;
+  }
+  function notitie() {
+    const r = Object.keys(sm.beantwoord).filter((id) => id.startsWith("v-")).map((id) => "- " + vraagTekst(id, "nl")[0] + " " + { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[sm.beantwoord[id]]);
+    return ["Gespreksnotitie " + (o.naam || "configurator") + ", " + new Date().toLocaleDateString("nl-NL")].concat((o.notitie && o.notitie()) || [], r).join(String.fromCharCode(10));
+  }
+  async function kopieer(kn) {
+    const x = notitie();
+    try { await navigator.clipboard.writeText(x); } catch (e) { const h = el("textarea"); h.value = x; document.body.append(h); h.select(); document.execCommand("copy"); h.remove(); }
+    kn.textContent = "Gekopieerd";
+  }
+  let klok = 0;
+  function tekenVragen() {
+    const b = $("slim");
+    clearTimeout(klok);
+    if (!klaarVoor()) return;
+    if (!S.intern) {                   // website: de vraag die Ebora nu laat zien, met antwoordknoppen
+      const q = sm.kanaal && sm.vraag; b.textContent = ""; b.hidden = !q; if (!q) return;
+      const kn = el("div", "slim-knoppen"), l = knoppenVoor(q.i), [v, w] = vraagTekst(q.i, o.taal(), q.n);
+      const klaar = (x) => { sm.vraagKlaar = q.s; sm.vraag = null; stuur("antwoord", { s: q.s, w: x }); tekenVragen(); verwerk(q.i, x); };
+      if (l.length) l.concat("onbekend").forEach((x) => { const k2 = el("button", "slim-knop", antwoordTekst(x)); k2.type = "button"; k2.onclick = () => klaar(x); kn.append(k2); });
+      b.append(el("h3", null, t("vraagt")), el("strong", "slim-vraag", v), el("p", "klein", w), l.length ? kn : el("p", "slim-noot", t("zeg")));
+      b.setAttribute("role", "status"); return;
+    }
+    klok = setTimeout(() => {          // na het tekenen: het scherm mag er niet op wachten
+      const l = lijst(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = erbij();
+      if (sm.vraag && !l.some((v) => v.id === sm.vraag.i)) { sm.vraag = null; stuur("leef"); }      // niet meer van belang: ook bij de klant weg
+      b.textContent = ""; b.hidden = !l.length && !sm.antw;
+      if (sm.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(sm.antw.w)), el("span", "klein", vraagTekst(sm.antw.id, o.taal(), sm.antw.n)[0])); b.append(p); }
+      l.forEach((v) => {
+        const li = el("li"), [vr, wr] = vraagTekst(v.id, o.taal(), v.n), tip = VRAGEN[sleutel(v.id)].tip;
+        li.append(el("strong", null, v.controle ? "Even controleren: " + klein(vr) : vr), el("span", "klein", wr + (v.extra ? " " + v.extra : "")), ...(tip ? [el("span", "klein slim-tip", "Tip: " + tip)] : []));
+        if (a) { const x = vraagTekst(v.id, a, v.n), s = el("span", "andere-taal"); s.lang = a; s.append(el("strong", null, x[0]), " " + x[1]); li.append(s); }
+        const kv = el("div", "slim-knoppen");
+        (v.knoppen || []).forEach((w) => { const kn = el("button", "slim-knop" + (v.verder && sm.beantwoord[v.id] === w ? " gekozen" : ""), (v.label && v.label(w)) || antwoordTekst(w)); kn.type = "button"; kn.onclick = () => verwerk(v.id, w); kv.append(kn); });
+        if (v.naar) { const kn = el("button", "slim-knop", "Invullen"); kn.type = "button"; kn.onclick = v.naar; kv.append(kn); }
+        if (er) {                      // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant
+          const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = !!sm.vraag && sm.vraag.i === v.id;
+          c.onchange = () => { sm.antw = null; sm.vraag = c.checked ? { i: v.id, n: v.n == null ? "" : v.n, s: Date.now() % 1e9 } : null; stuur("leef"); tekenVragen(); };
+          lb.append(c, "Toon bij de klant"); kv.append(lb);
+        }
+        if (v.verder && sm.beantwoord[v.id] === "onbekend") kv.append(el("span", "klein", "Klant weet het niet"));
+        if (kv.childNodes.length) li.append(kv);
+        (v.verder ? ol2 : ol).append(li);
+      });
+      if (ol.childNodes.length) b.append(el("h3", null, "Vraag dit aan de klant"), el("p", "slim-noot", er ? "De klant ziet een vraag alleen als u het vinkje zet." : "Alleen u ziet deze vragen."), ol);
+      if (ol2.childNodes.length) {
+        b.append(el("h3", "slim-verder", "Verder in gesprek"), el("p", "slim-noot", "De configuratie is klaar. Met deze vragen hoort u wat de klant nog meer nodig heeft."), ol2);
+        if (Object.keys(sm.beantwoord).some((id) => id.startsWith("v-"))) { const kn = el("button", "link-knop", "Kopieer gespreksnotitie"); kn.type = "button"; kn.onclick = () => kopieer(kn); b.append(kn); }
+      }
+    }, 30);
+  }
+  tekenSamen();
+  return {
+    naTeken() { if (dubbel) return; tekenSamen(); tekenVragen(); tekenTweede(); },      // aanroepen aan het eind van elke teken()
+    open: (nr) => open(nr, true), isNummer,
+    wisAntwoorden() { sm.antw = null; sm.beantwoord = {}; },                              // bij opnieuw beginnen
+    beantwoord: (id) => sm.beantwoord[id],
+    vragen: () => lijst().map((v) => { const [vraag, waarom] = vraagTekst(v.id, o.taal(), v.n); return { id: v.id, vraag, waarom, knoppen: v.knoppen || [] }; }),
+    info: () => ({ nr: sm.nr, n: sm.n, online: sm.online, anderen: Object.keys(sm.anderen).length, klantTaal: sm.klantTaal, vraag: sm.vraag && sm.vraag.i }),
+  };
+};

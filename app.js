@@ -700,6 +700,12 @@
     doos.textContent = "";
     doos.className = "laatste-stap";
 
+    if (S.intern) {                    // lokale versie: geen aanvraagformulier, dat verstuurt de klant op de website
+      const k = el("div", "aanvraag-kaart");
+      k.append(el("h3", null, "Aanvraag"), el("p", null, "Kijkt u samen met de klant? Dan kan de klant de aanvraag op de website versturen. Of maak de offerte met de gegevens hiernaast; de gespreksnotitie staat onder de vragen."));
+      doos.append(samenvattingKaart(), k);
+      return;
+    }
     const kaart = el("div", "aanvraag-kaart");
     kaart.append(el("h3", null, t("aanvraagTitel")), el("p", null, t("aanvraagIntro")));
 
@@ -958,7 +964,36 @@
     $("terug").hidden = huidig === 0;
     if (stap.isFinal) tekenAanvraag(); else tekenOpties(stap);
     tekenHeld();
+    if (samen) samen.naTeken();
   }
+
+  // ── Samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──────
+  function zetStaat(d) {               // alleen keuzes die hier bestaan en mogelijk zijn; de eerste die niet kan, stopt de rij
+    if (!d || !Array.isArray(d.k) || !Array.isArray(d.f)) return false;
+    const typen = Object.values((stapMet("type") || {}).options || {}).filter(Array.isArray).flat();
+    const wil = new Map(d.k.slice(0, 40).filter((x) => Array.isArray(x) && typeof x[0] === "string" && typeof x[1] === "string"));
+    vastType = typen.some((x) => x.id === d.v) ? d.v : null;
+    keuzes = {}; vooraf.clear();
+    for (const s of config.steps) {
+      if (s.isFinal || !wil.has(s.key)) continue;
+      const o = optiesVoor(s).find((x) => x.id === wil.get(s.key) && kiesbaar(x));
+      if (!o) break;
+      keuzes[s.key] = o;
+      if (d.f.includes(s.key)) vooraf.add(s.key);
+    }
+    const p = config.steps.findIndex((s) => s.key === d.p), eerst = config.steps.findIndex((s) => s.isFinal || (!keuzes[s.key] && !overslaan(s.key)));
+    huidig = Math.max(0, p < 0 ? eerst : Math.min(p, eerst));
+    teken();
+    return true;
+  }
+  const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
+    onderwerp: "aci", naam: "kijkglas-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!config && !$("app").hidden,
+    staat: () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), p: config.steps[huidig].key }),
+    zet: zetStaat, begin: (d) => !(d.k || []).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
+    vragen: () => { const s = config.steps[huidig]; return (s.isFinal ? ["stuks", "wanneer", "mail"] : s.key === "category" ? ["k-category", "product", "vervang"] : ["k-" + s.key]).map((id) => ({ id })); },
+    verder: () => (!config.steps[huidig].isFinal ? [] : keuzes.category && keuzes.category.id.startsWith("durchfluss") ? ["v-flow", "v-leiding", "v-filter"] : ["v-niveau", "v-druktemp", "v-veilig"]),
+    notitie: () => { const bc = bestelcode(); return [keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean); },
+  }) : null;
 
   function vorige() {
     let i = huidig - 1;
@@ -1019,7 +1054,7 @@
     }
     $("app").hidden = false;
     $("terug").addEventListener("click", vorige);
-    $("opnieuw").addEventListener("click", () => { keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
+    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
     $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); teken(); });
     const gevraagd = (URLP.get("type") || "").toLowerCase();
     const typeStap = stapMet("type");

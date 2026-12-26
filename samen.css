@@ -1,0 +1,31 @@
+/* Gedeeld door alle configuratoren (configurator_samen.py). Blauwe vlak: samen kijken bovenaan, foto in het midden, vragen onderaan (Frank 26-12) */
+.beeldpaneel.met-samen { display: flex; flex-direction: column; gap: 16px; padding: 18px 16px; overflow-y: auto; color: #fff; }
+.beeldpaneel.met-samen > * { flex: none; }
+.held-plek { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; } .held-plek:has(> .held[hidden]), .held-plek:has(> .held:empty) { flex: 0; }
+.held-plek .held { position: relative; top: auto; left: auto; transform: none; width: min(340px, 100%); height: auto; aspect-ratio: 1; z-index: 1; }
+.beeldpaneel:has(> .slim:not([hidden])) .held { width: min(210px, 80%); }
+body.intern:has(.met-samen) { --beeld-breedte: 30%; }
+.samen { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 14px; background: #1b3c5e; }
+.samen.aan { position: sticky; top: 0; z-index: 3; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); } .samen-noot { margin: 0; color: #dbe8f4; font-size: .86rem; line-height: 1.4; } .samen a { color: #fff; font-weight: 700; white-space: nowrap; }
+.samen-kop { font-weight: 700; } .samen-rij { display: flex; width: 100%; align-items: center; justify-content: space-between; } .samen-nr { font-size: 2.1rem; letter-spacing: .14em; line-height: 1.1; } .samen .link-knop { color: #fff; margin: 0; }
+.samen-stand { font-size: .92rem; } .samen-stand::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #fbbf24; } .samen-er .samen-stand::before { background: #34d399; }
+.samen-knop { font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--primair); color: #fff; cursor: pointer; } .samen-knop:disabled { opacity: .6; cursor: default; }
+.samen-los { font: inherit; font-size: .9rem; padding: 0; border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; }
+.samen-taal { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; cursor: pointer; } .samen-taal input, .toon-klant input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--primair); flex: none; }
+.samen button:focus-visible, .samen a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.meekijken { display: flex; flex-wrap: wrap; gap: 6px 8px; width: 100%; } .meekijken label { flex-basis: 100%; font-size: .88rem; color: #dbe8f4; } .meekijken .form-invoer { flex: 1 1 90px; min-width: 0; width: auto; padding: 9px 12px; }
+.meekijk-fout { margin: 0; flex-basis: 100%; color: #fecdd3; font-size: .9rem; } .meekijk-fout:empty { display: none; } .samen .kenmerk-code { color: #fff; } .samen .let-op { margin: 0; color: var(--donker); }
+.met-samen button, .met-samen input { font-family: inherit; } .met-samen .link-knop { background: none; border: 0; padding: 0; font-weight: 600; cursor: pointer; text-decoration: underline; color: var(--primair); font-size: inherit; } .met-samen .samen .link-knop { color: #fff; }
+.slim { position: relative; z-index: 2; padding: 14px 16px; border-radius: 14px; background: #fffbeb; color: var(--donker); } .slim[hidden] { display: none; } .slim h3 { margin: 0; font-size: 1.05rem; } .slim-noot { margin: 2px 0 6px; font-size: .84rem; color: #57534e; } .slim ol { margin: 0; padding-left: 19px; } .slim li { margin: 0 0 14px; font-size: .95rem; }
+.slim .klein { display: block; margin: 2px 0 0; font-size: .86rem; color: #57534e; } .slim-vraag { display: block; margin-top: 6px; font-size: 1.08rem; }
+.slim-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 7px; } .slim-knop { font: inherit; font-size: .9rem; font-weight: 600; padding: 6px 13px; border: 1px solid var(--primair); border-radius: 9px; background: #fff; color: var(--primair); cursor: pointer; } .slim-knop:hover { background: var(--primair-zacht); }
+.toon-klant { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; cursor: pointer; } .klant-antwoord { margin: 0 0 12px; padding: 9px 12px; border-radius: 10px; background: #d1fae5; }
+.andere-taal { display: block; margin-top: 2px; font-size: .86em; font-weight: 500; font-style: italic; color: #6d4c9f; } .bereik-suggesties button.actief .andere-taal, .knop-verder .andere-taal, .advies-label .andere-taal, .stapblok .andere-taal { color: inherit; } .link-knop .andere-taal { text-align: left; } .slim .andere-taal strong { font-weight: 700; }
+@media (max-width: 760px) {
+  .beeldpaneel.met-samen { height: auto; max-height: none; padding: 16px 16px 58px; } .held-plek .held, .beeldpaneel:has(> .slim:not([hidden])) .held { width: 150px; } .samen.aan { position: static; }
+}
+@media (max-width: 760px) { .taal-menu { left: 4px; right: auto; } .zijbalk { z-index: 70; } }      /* taalknop staat links: menu naar rechts open, anders buiten beeld (Frank 26-12) */
+.slim-knop.gekozen { background: var(--primair); color: #fff; } .slim .slim-verder { margin-top: 18px; padding-top: 14px; border-top: 1px solid #fcd34d; }
+.slim .slim-tip { color: #92400e; }
+@media (min-width: 761px) { .beeldpaneel.met-samen ~ .configpaneel { padding-left: 52px; } }      /* de foto steekt niet meer over de rand */
+@media (max-width: 760px) { .zijbalk .taal-keuze { position: static; } .taal-menu { left: 12px; right: auto; top: calc(100% + 4px); } .zijbalk { z-index: 70; } }      /* taalmenu altijd in beeld, waar de knop ook staat */
