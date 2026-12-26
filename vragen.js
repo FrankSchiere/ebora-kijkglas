@@ -9,6 +9,14 @@ window.ACI_VRAGEN = {
     nl: ["Is het product helder, of donker of troebel?", "Dit bepaalt welk glas het beste is, en of er extra licht nodig is."],
     en: ["Is the product clear, or dark or cloudy?", "This determines which glass is best, and whether extra light is needed."],
     de: ["Ist das Produkt klar, oder dunkel oder trüb?", "Das bestimmt, welches Glas am besten ist und ob zusätzliches Licht nötig ist."] },
+  "zicht": {
+    nl: ["Hoe groot moet het zicht minstens zijn?", "Dit is het deel waar u doorheen kijkt. De aansluitmaat is vaak anders; die zoeken wij erbij."],
+    en: ["How large must the viewing area be at least?", "This is the part you look through. The connection size is often different; we will match it for you."],
+    de: ["Wie groß muss die Sicht mindestens sein?", "Das ist der Teil, durch den Sie schauen. Die Anschlussgröße ist oft anders; wir suchen sie passend aus."] },
+  "dn": {
+    nl: ["Welke maat heeft de leiding (DN)?", "Het kijkglas moet dezelfde maat hebben. De maat van de leiding bepaalt ook hoe groot het zicht is."],
+    en: ["What size is the pipe (DN)?", "The sight glass must have the same size. The pipe size also determines how large the view is."],
+    de: ["Welche Größe hat die Leitung (DN)?", "Das Schauglas muss dieselbe Größe haben. Die Leitungsgröße bestimmt auch, wie groß die Sicht ist."] },
   "cert": {
     nl: ["Is een materiaalcertificaat nodig?", "Bij drukvaten is dat vaak verplicht. Het moet vooraf worden besteld, want achteraf kan het meestal niet."], tip: "Niets toezeggen: ACI kijkt per order na of het kan. Weet de klant het niet, klik dan op 'Weet ik niet' en reken het samen uit.",
     en: ["Is a material certificate required?", "For pressure vessels it is often mandatory. It must be ordered in advance, because afterwards it is usually not possible."],
@@ -159,4 +167,27 @@ window.ACI_TYPEN = {
   "typ-335": {"plus": ["niveau", "groot", "licht"], "min": ["lassen"]},
   "typ-336": {"plus": ["groot"], "min": ["lassen"]},
   "typ-337": {"plus": ["niveau"], "min": ["lassen"]},
+};
+
+/* Zichtmaat in mm per type en aansluitmaat, uit ACI's databladen (Di; bij langwerpige glazen de zichthoogte SL). De zichtmaat is vaak anders dan de DN-maat. */
+window.ACI_ZICHT = {
+  "typ-317": {"dn-50": 80, "dn-80": 100, "dn-100": 125, "dn-125": 150, "dn-150": 175, "dn-200": 225, "dn-300": 300, "dn-400": 370},
+  "typ-318": {"dn-50": 80, "dn-80": 100, "dn-100": 125, "dn-125": 150, "dn-150": 175, "dn-200": 225, "dn-300": 305, "dn-400": 390},
+  "typ-318v": {"dn-50": 80, "dn-80": 100, "dn-100": 125, "dn-125": 150, "dn-150": 175, "dn-200": 225, "dn-300": 305},
+  "typ-320": {"dn-25": 48, "dn-40": 65, "dn-50": 80, "dn-80": 100, "dn-100": 125, "dn-125": 150, "dn-150": 175, "dn-200": 225, "dn-250": 280, "dn-300": 325},
+  "typ-321": {"dn-40": 48, "dn-50": 65, "dn-80": 80, "dn-100": 100, "dn-125": 125, "dn-150": 125, "dn-200": 150},
+  "typ-321a": {"nps-2": 65, "nps-3": 80, "nps-4": 100, "nps-5": 125, "nps-6": 125, "nps-8": 150},
+  "typ-322": {"dn-40": 40, "dn-50": 50, "dn-80": 80, "dn-100": 100},
+  "typ-322a": {"nps-1-1-2": 40, "nps-2": 50, "nps-3": 80, "nps-4": 100},
+  "typ-325": {"dn-300": 175, "dn-350": 225, "dn-400": 280, "dn-450": 280, "dn-500": 325, "dn-600": 325, "dn-700": 325, "dn-800": 325},
+  "typ-327": {"dn-25": 26, "dn-32": 32, "dn-40": 38, "dn-50": 50, "dn-65": 66, "dn-80": 81, "dn-100": 100, "dn-125": 125, "dn-150": 150},
+  "typ-392": {"g-1-2": 15, "g-1": 25, "g-1-1-2": 40, "g-2": 40},
+  "typ-394": {"g-1-2": 15, "g-1": 25, "g-1-1-2": 40, "g-2": 40},
+  "typ-330": {"baulaenge-140-mm": 79, "baulaenge-170-mm": 124, "baulaenge-220-mm": 174, "baulaenge-250-mm": 204, "baulaenge-300-mm": 264, "baulaenge-310-mm": 264, "baulaenge-350-mm": 304, "baulaenge-370-mm": 324, "baulaenge-400-mm": 354, "baulaenge-500-mm": 454, "baulaenge-600-mm": 564, "baulaenge-620-mm": 564, "baulaenge-700-mm": 654, "baulaenge-740-mm": 694, "baulaenge-800-mm": 754, "baulaenge-930-mm": 884, "baulaenge-1000-mm": 954},
+  "typ-334": {"baulaenge-270-mm": 200, "baulaenge-340-mm": 270, "baulaenge-410-mm": 340, "baulaenge-480-mm": 410, "baulaenge-550-mm": 480, "baulaenge-620-mm": 550, "baulaenge-690-mm": 620},
+  "typ-335": {"baulaenge-270-mm": 200, "baulaenge-340-mm": 270, "baulaenge-410-mm": 340, "baulaenge-480-mm": 410, "baulaenge-550-mm": 480, "baulaenge-620-mm": 550, "baulaenge-690-mm": 620},
+  "typ-336": {"baulaenge-250-mm": 180, "baulaenge-310-mm": 240, "baulaenge-370-mm": 300, "baulaenge-430-mm": 360, "baulaenge-490-mm": 420, "baulaenge-550-mm": 480, "baulaenge-610-mm": 540, "baulaenge-670-mm": 600},
+  "typ-337": {"baulaenge-176-mm": 124, "baulaenge-226-mm": 174, "baulaenge-256-mm": 204, "baulaenge-316-mm": 264, "baulaenge-376-mm": 324, "baulaenge-436-mm": 384, "baulaenge-496-mm": 444, "baulaenge-536-mm": 484},
+  "typ-390": {"21-3": 17, "26-9": 22, "33-7": 28, "42-2": 37, "48-3": 43, "60-3": 54, "76-1": 70, "88-9": 83, "114-3": 107, "139-7": 132, "168-3": 160, "219-1": 207, "273": 260, "323-9": 310, "355-6": 340},
+  "typ-390v": {"21-3": 17, "26-9": 22, "33-7": 28, "42-2": 37, "48-3": 43, "60-3": 54, "76-1": 70, "88-9": 83, "114-3": 107, "139-7": 132, "168-3": 160, "219-1": 207, "273": 260, "323-9": 310, "355-6": 340},
 };

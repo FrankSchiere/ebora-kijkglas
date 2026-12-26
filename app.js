@@ -41,18 +41,18 @@
   const TALEN = Object.assign({ nl: "Nederlands", en: "English", de: "Deutsch" }, TL.LIJST);
   // teksten bij het materiaalcertificaat (Frank 26-12)
   const CT = {
-    nl: { help: "Help mij bepalen", c22: "2.2, verklaring van de fabrikant", c31: "3.1, keuring van deze partij", c32: "3.2, met onafhankelijke keuring", inhoud: "Hoeveel liter past er in de tank?", dn: "Welke maat heeft de leiding (DN)?", liter: "liter", reken: "Bereken", m3: "1 m³ is 1000 liter",
-      mist: "Beantwoord ook deze vragen, dan rekenen wij het uit:", mDruk: "de hoogste druk", mProduct: "het product", mTemp: "de hoogste temperatuur", mPlek: "leiding of tank",
+    nl: { help: "Help mij bepalen", c22: "2.2, verklaring van de fabrikant", c31: "3.1, keuring van deze partij", c32: "3.2, met onafhankelijke keuring", inhoud: "Hoeveel liter past er in de tank?", liter: "liter", reken: "Bereken", m3: "1 m³ is 1000 liter",
+      mist: "Beantwoord ook deze vragen, dan rekenen wij het uit:", mDruk: "de hoogste druk", mProduct: "het product", mTemp: "de hoogste temperatuur", mMaat: "de maat van de leiding", mPlek: "leiding of tank",
       laag: "Tot 0,5 bar geldt de Europese richtlijn voor drukapparatuur niet. Een certificaat is dan niet wettelijk verplicht.", k0: "Dit valt onder de laagste klasse van de Europese richtlijn. Een certificaat is dan niet wettelijk verplicht.", k1: "Categorie I: een 3.1 is niet verplicht. Meestal is een 2.2 genoeg.",
       k2: "Categorie {c}: een 3.1 is verplicht voor de metalen delen die de druk dragen.", als: "Gerekend als: {x}.", g1: "gevaarlijk gas of damp", g2: "ander gas of damp", v1: "gevaarlijke vloeistof", v2: "andere vloeistof", ketel: "stoomketel", twijfel: "Of dit product als gevaarlijk telt, hangt van de samenstelling af. Wij rekenen veilig: alsof het zo is.",
       indicatie: "Dit is een indicatie. De bouwer van de tank of leiding bepaalt de categorie.", neem: "Neem {x} over", geen: "Geen certificaat", te: "Volgens de berekening is een {x} nodig. Controleer dit bij de bouwer van de tank of leiding.", vraag: "Wij vragen bij ACI na of dit kan. Het kan extra kosten en een langere levertijd geven.", kort: "Materiaalcertificaat", navraag: "wij vragen dit na bij ACI", open: "Nog te bepalen", ind: "indicatie: {x}" },
-    en: { help: "Help me decide", c22: "2.2, manufacturer's declaration", c31: "3.1, inspection of this batch", c32: "3.2, with independent inspection", inhoud: "How many litres does the tank hold?", dn: "What size is the pipe (DN)?", liter: "litres", reken: "Calculate", m3: "1 m³ is 1000 litres",
-      mist: "Please also answer these questions, then we can calculate it:", mDruk: "the highest pressure", mProduct: "the product", mTemp: "the highest temperature", mPlek: "pipe or tank",
+    en: { help: "Help me decide", c22: "2.2, manufacturer's declaration", c31: "3.1, inspection of this batch", c32: "3.2, with independent inspection", inhoud: "How many litres does the tank hold?", liter: "litres", reken: "Calculate", m3: "1 m³ is 1000 litres",
+      mist: "Please also answer these questions, then we can calculate it:", mDruk: "the highest pressure", mProduct: "the product", mTemp: "the highest temperature", mMaat: "the pipe size", mPlek: "pipe or tank",
       laag: "Up to 0.5 bar the European Pressure Equipment Directive does not apply. A certificate is then not required by law.", k0: "This falls in the lowest class of the European directive. A certificate is then not required by law.", k1: "Category I: a 3.1 is not mandatory. A 2.2 is usually sufficient.",
       k2: "Category {c}: a 3.1 is mandatory for the metal parts that bear the pressure.", als: "Calculated as: {x}.", g1: "hazardous gas or vapour", g2: "other gas or vapour", v1: "hazardous liquid", v2: "other liquid", ketel: "steam boiler", twijfel: "Whether this product counts as hazardous depends on its composition. We calculate on the safe side, as if it does.",
       indicatie: "This is an indication. The manufacturer of the tank or pipe determines the category.", neem: "Use {x}", geen: "No certificate", te: "According to the calculation a {x} is needed. Please check this with the manufacturer of the tank or pipe.", vraag: "We will ask ACI whether this is possible. It may mean extra cost and a longer delivery time.", kort: "Material certificate", navraag: "we will check this with ACI", open: "Still to be determined", ind: "indication: {x}" },
-    de: { help: "Helfen Sie mir bei der Entscheidung", c22: "2.2, Erklärung des Herstellers", c31: "3.1, Prüfung dieser Charge", c32: "3.2, mit unabhängiger Prüfung", inhoud: "Wie viele Liter fasst der Behälter?", dn: "Welche Größe hat die Leitung (DN)?", liter: "Liter", reken: "Berechnen", m3: "1 m³ sind 1000 Liter",
-      mist: "Beantworten Sie bitte auch diese Fragen, dann berechnen wir es:", mDruk: "der höchste Druck", mProduct: "das Produkt", mTemp: "die höchste Temperatur", mPlek: "Leitung oder Behälter",
+    de: { help: "Helfen Sie mir bei der Entscheidung", c22: "2.2, Erklärung des Herstellers", c31: "3.1, Prüfung dieser Charge", c32: "3.2, mit unabhängiger Prüfung", inhoud: "Wie viele Liter fasst der Behälter?", liter: "Liter", reken: "Berechnen", m3: "1 m³ sind 1000 Liter",
+      mist: "Beantworten Sie bitte auch diese Fragen, dann berechnen wir es:", mDruk: "der höchste Druck", mProduct: "das Produkt", mTemp: "die höchste Temperatur", mMaat: "die Größe der Leitung", mPlek: "Leitung oder Behälter",
       laag: "Bis 0,5 bar gilt die europäische Druckgeräterichtlinie nicht. Ein Zeugnis ist dann nicht gesetzlich vorgeschrieben.", k0: "Das fällt in die niedrigste Klasse der europäischen Richtlinie. Ein Zeugnis ist dann nicht gesetzlich vorgeschrieben.", k1: "Kategorie I: Ein 3.1 ist nicht vorgeschrieben. Meist genügt ein 2.2.",
       k2: "Kategorie {c}: Ein 3.1 ist für die drucktragenden Metallteile vorgeschrieben.", als: "Berechnet als: {x}.", g1: "gefährliches Gas oder Dampf", g2: "anderes Gas oder Dampf", v1: "gefährliche Flüssigkeit", v2: "andere Flüssigkeit", ketel: "Dampfkessel", twijfel: "Ob dieses Produkt als gefährlich gilt, hängt von der Zusammensetzung ab. Wir rechnen sicherheitshalber so.",
       indicatie: "Dies ist ein Richtwert. Der Hersteller des Behälters oder der Leitung bestimmt die Kategorie.", neem: "{x} übernehmen", geen: "Kein Zeugnis", te: "Laut Berechnung ist ein {x} nötig. Bitte klären Sie das mit dem Hersteller des Behälters oder der Leitung.", vraag: "Wir fragen bei ACI nach, ob das möglich ist. Es kann Mehrkosten und eine längere Lieferzeit bedeuten.", kort: "Werkstoffzeugnis", navraag: "wir klären das mit ACI", open: "Noch zu klären", ind: "Richtwert: {x}" },
@@ -79,7 +79,7 @@
       bedankt: "Bedankt voor uw aanvraag!", bedanktTekst: "Wij hebben uw aanvraag ontvangen (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       offlineTitel: "Tijdelijk niet beschikbaar", offlineTekst: "De kijkglas-configurator wordt bijgewerkt. Wij helpen u graag persoonlijk verder.",
       voet: "Productgegevens: ACI Industriearmaturen GmbH",
-      situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", kortVuil: "Glas wordt vuil of beslaat", geenType: "Nee, of type niet bekend",
+      situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", kortVuil: "Glas wordt vuil of beslaat", kortZicht: "Zicht minstens", kortDn: "Maat van de leiding", zichtBij: "Zicht van {n} mm bij {x}", zichtMm: "Zicht {n} mm", geenType: "Nee, of type niet bekend",
       vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", rvsNiet: "RVS is meestal niet geschikt voor {m}. Overleg met ons over het materiaal.", rvsMits: "Of RVS geschikt is voor {m}, hangt af van de concentratie en temperatuur. Laat dit toetsen.", pakKies: "Kies als pakking: {x}", reflexGoed: "Bij een helder product ziet u het niveau hiermee het duidelijkst. U ziet niet het product zelf.", transparantGoed: "Bij een donker of troebel product: er kan licht doorheen vallen", glasBescherm: "Het glas heeft hier bescherming nodig. Overleg met ons wat bij dit type kan", advFep: "FEP-scherm: beschermt het glas tegen loog en een hoge pH, tot 120 °C", advMica: "Mica: beschermt het glas tegen stoom, hitte en aantasting, tot 320 °C", advWisser: "Wisser: het glas schoonmaken zonder de installatie te openen", advSproei: "Sproei-inrichting: spoelt het glas schoon waar een wisser niet kan", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
     },
     de: {
@@ -103,7 +103,7 @@
       bedankt: "Vielen Dank für Ihre Anfrage!", bedanktTekst: "Wir haben Ihre Anfrage erhalten (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       offlineTitel: "Vorübergehend nicht verfügbar", offlineTekst: "Der Schauglas-Konfigurator wird aktualisiert. Gerne helfen wir Ihnen persönlich weiter.",
       voet: "Produktdaten: ACI Industriearmaturen GmbH",
-      situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", kortVuil: "Glas verschmutzt oder beschlägt", geenType: "Nein, oder Typ nicht bekannt",
+      situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", kortVuil: "Glas verschmutzt oder beschlägt", kortZicht: "Sicht mindestens", kortDn: "Größe der Leitung", zichtBij: "Sicht von {n} mm bei {x}", zichtMm: "Sicht {n} mm", geenType: "Nein, oder Typ nicht bekannt",
       vacNiet: "Keine Standardausführung, die auch Vakuum aushält", rvsNiet: "Edelstahl ist für {m} meist nicht geeignet. Bitte sprechen Sie den Werkstoff mit uns ab.", rvsMits: "Ob Edelstahl für {m} geeignet ist, hängt von Konzentration und Temperatur ab. Bitte prüfen lassen.", pakKies: "Als Dichtung wählen: {x}", reflexGoed: "Bei einem klaren Produkt sehen Sie damit den Füllstand am deutlichsten. Das Produkt selbst sehen Sie nicht.", transparantGoed: "Bei einem dunklen oder trüben Produkt: Licht kann hindurchfallen", glasBescherm: "Das Glas braucht hier einen Schutz. Fragen Sie uns, was bei diesem Typ möglich ist", advFep: "FEP-Scheibe: schützt das Glas vor Lauge und hohem pH-Wert, bis 120 °C", advMica: "Glimmer: schützt das Glas vor Dampf, Hitze und Angriff, bis 320 °C", advWisser: "Wischer: das Glas reinigen, ohne die Anlage zu öffnen", advSproei: "Sprühvorrichtung: spült das Glas sauber, wo ein Wischer nicht möglich ist", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
     },
     en: {
@@ -127,7 +127,7 @@
       bedankt: "Thank you for your request!", bedanktTekst: "We have received your request (reference {r}). You will receive a quotation from us as soon as possible.",
       offlineTitel: "Temporarily unavailable", offlineTekst: "The sight glass configurator is being updated. We are happy to help you personally.",
       voet: "Product data: ACI Industriearmaturen GmbH",
-      situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", kortVuil: "Glass gets dirty or fogs up", geenType: "No, or type unknown",
+      situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", kortVuil: "Glass gets dirty or fogs up", kortZicht: "Viewing area at least", kortDn: "Pipe size", zichtBij: "Viewing area of {n} mm with {x}", zichtMm: "Viewing area {n} mm", geenType: "No, or type unknown",
       vacNiet: "No standard version that also withstands vacuum", rvsNiet: "Stainless steel is usually not suitable for {m}. Please discuss the material with us.", rvsMits: "Whether stainless steel is suitable for {m} depends on concentration and temperature. Please have this checked.", pakKies: "Choose as gasket: {x}", reflexGoed: "With a clear product this shows the level most clearly. You do not see the product itself.", transparantGoed: "For a dark or cloudy product: light can pass through", glasBescherm: "The glass needs protection here. Ask us what is possible with this type", advFep: "FEP disc: protects the glass against alkali and a high pH, up to 120 °C", advMica: "Mica: protects the glass against steam, heat and attack, up to 320 °C", advWisser: "Wiper: clean the glass without opening the installation", advSproei: "Spray device: rinses the glass clean where a wiper is not possible", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
     },
   };
@@ -290,29 +290,43 @@
   let eis = {};
   const EIS = { plek: ["leiding", "tank"], vorm: ["rond", "lang"], montage: ["lassen", "schroeven"], product: [], helder: ["helder", "troebel"], vacuum: ["ja", "nee"],
     druk: ["drucklos-max-0-49-bar", "bis-2-5-bar", "bis-6-bar", "bis-10-bar", "bis-16-bar", "bis-25-bar", "bis-40-bar", "bis-100-bar", "bis-160-bar", "bis-400-bar"], temp: ["bis-80-c", "bis-130-c", "bis-200-c", "bis-300-c", "bis-400-c"],
-    aansluit: ["flanschanschluss-en-1092-1", "flanschanschluss-asme-b-16-5", "zwischenflansch", "gewinde-bsp", "gewinde-npt", "schweissende"], vuil: ["ja", "nee"], cert: ["nee", "c22", "c31", "c32"], inhoud: [], dn: ["15", "25", "32", "50", "65", "80", "100", "150", "200", "250", "300", "350", "400", "500"] };      // volgorde ligt vast (referentie): alleen aanvullen, ook in aci_kijkglas_publiceer.py
+    aansluit: ["flanschanschluss-en-1092-1", "flanschanschluss-asme-b-16-5", "zwischenflansch", "gewinde-bsp", "gewinde-npt", "schweissende"], vuil: ["ja", "nee"], cert: ["nee", "c22", "c31", "c32"], inhoud: [], dn: ["15", "25", "32", "50", "65", "80", "100", "150", "200", "250", "300", "350", "400", "500", "20", "40"], zicht: ["z40", "z50", "z80", "z100", "z125", "z150", "z200", "z300", "z400", "z500", "z600", "z800"] };      // volgorde ligt vast (referentie): alleen aanvullen, ook in aci_kijkglas_publiceer.py
   const EIS_STAP = { druk: "pressure_ps", temp: "temperature", aansluit: "connection" };
-  const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum", druk: "k-pressure_ps", temp: "k-temperature", aansluit: "k-connection", vuil: "k-wisser", cert: "cert" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
+  const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum", druk: "k-pressure_ps", temp: "k-temperature", aansluit: "k-connection", vuil: "k-wisser", cert: "cert", dn: "dn", zicht: "zicht" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
   let sitGezien = false;               // stap "Uw situatie" (rechts, zoals bij Dinel) doorlopen
   let viaAdvies = false, adviesGezien = false, codeWens = {}, melding = "";      // type gekozen uit ons advies; advies overgeslagen; keuzes uit een ingevulde bestelcode
   const eisMag = (k, w) => (k === "inhoud" ? typeof w === "string" && /^[1-9]\d{0,6}$/.test(w) : EIS[k].includes(w)) || w === "onbekend";
-  const geldt = (k) => (["inhoud", "dn"].includes(k) ? false : k === "vuil" ? (vastType && !viaAdvies ? !!(bcExtra[vastType] || {}).wisser : eis.plek === "tank") : vastType && !viaAdvies ? !["plek", "vorm", "montage", "aansluit"].includes(k) : k === "aansluit" ? eis.plek === "leiding" : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
+  // volgorde op het scherm, en welke maten er bij de vorm passen
+  const EIS_SCHERM = ["plek", "vorm", "zicht", "montage", "aansluit", "dn", "product", "helder", "vuil", "vacuum", "druk", "temp", "cert"];
+  const eisKeuzes = (k) => (k === "dn" ? EIS.dn.slice().sort((a, b) => a - b) : k !== "zicht" ? EIS[k] : EIS.zicht.filter((w) => (eis.vorm === "lang" || vastType && !viaAdvies && /^typ-33/.test(vastType) ? +w.slice(1) >= 100 && !["z125", "z150"].includes(w) : +w.slice(1) <= 300)));
+  const geldt = (k) => (k === "inhoud" ? false : k === "dn" ? inLeiding() : k === "zicht" ? (vastType && !viaAdvies ? !!(window.ACI_ZICHT || {})[vastType] : eis.plek === "tank") : k === "vuil" ? (vastType && !viaAdvies ? !!(bcExtra[vastType] || {}).wisser : eis.plek === "tank") : vastType && !viaAdvies ? !["plek", "vorm", "montage", "aansluit"].includes(k) : k === "aansluit" ? eis.plek === "leiding" : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
   const EIS_TEKST = {
     nl: { leiding: "In een leiding", tank: "In een tank", rond: "Rond", lang: "Langwerpig", lassen: "Lassen", schroeven: "Schroeven", helder: "Helder", troebel: "Donker of troebel", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", niet: "Past niet bij uw antwoord" },
     en: { leiding: "Into a pipe", tank: "Into a tank", rond: "Round", lang: "Oblong", lassen: "Welding", schroeven: "Screwing", helder: "Clear", troebel: "Dark or cloudy", ja: "Yes", nee: "No", onbekend: "I do not know", niet: "Does not match your answer" },
     de: { leiding: "In eine Leitung", tank: "In einen Behälter", rond: "Rund", lang: "Länglich", lassen: "Schweißen", schroeven: "Schrauben", helder: "Klar", troebel: "Dunkel oder trüb", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", niet: "Passt nicht zu Ihrer Antwort" } };
   const X = window.EBORA_EXTRA({ taal: () => taal, prefix: "KG", tabel: { lijst: {}, bits: {} }, codePh: "11-550-4-2-3-1-4-000 / KG-…", open: (x) => openInvoer(x) });
-  const eisTekst = (k) => TL.scherm(EIS_TEKST, taal)[k] || (/^c\d\d$/.test(k) ? ct(k) : "") || X.naam(k) || naamVan("pressure_ps", k) || naamVan("temperature", k) || naamVan("connection", k);
+  const eisTekst = (k) => TL.scherm(EIS_TEKST, taal)[k] || (/^c\d\d$/.test(k) ? ct(k) : /^z\d+$/.test(k) ? k.slice(1) + " mm" : /^\d+$/.test(k) ? "DN " + k : "") || X.naam(k) || naamVan("pressure_ps", k) || naamVan("temperature", k) || naamVan("connection", k);
   // hoe goed een pakking of glas tegen het product kan (media_bestendig.py, indicatie van Ebora): 0, 1, 2 of null
   const PAKKING_MAT = { "novaflon-500": "novaflon", ptfe: "ptfe", fkm: "fkm", nbr: "nbr", "klingersil-c4400": "klinger", silikon: "sil", epdm: "epdm", "graphit-edelstahl": "graf" };
   const bestendig = (stap, id) => { const p = eisBekend().product; if (!p) return null; return stap === "gasket" ? X.oordeel(p, PAKKING_MAT[id]) : stap === "glass" ? X.oordeel(p, id === "acrylglas" ? "acryl" : "glas") : null; };
   const eisBekend = () => Object.fromEntries(Object.entries(eis).filter(([, w]) => w !== "onbekend"));
   // antwoorden als regels in het overzicht, de aanvraag en de offerte
-  const eisRegels = () => [["product", "kortProduct"], ["helder", "kortHelder"], ["vacuum", "kortVacuum"], ["vuil", "kortVuil"]].filter(([k]) => eis[k] && eis[k] !== "onbekend").map(([k, n]) => [t(n), eisTekst(eis[k])]).concat(certRegel());
+  const eisRegels = () => [["product", "kortProduct"], ["helder", "kortHelder"], ["vacuum", "kortVacuum"], ["vuil", "kortVuil"], ["zicht", "kortZicht"], ["dn", "kortDn"]].filter(([k]) => eis[k] && eis[k] !== "onbekend").map(([k, n]) => [t(n), eisTekst(eis[k])]).concat(certRegel());
   // ── Materiaalcertificaat (Frank 26-12: "help me bepalen of dit nodig is"). Richtlijn 2014/68/EU: artikel 4 en 13, bijlage I punt 4.3 en de
   // diagrammen van bijlage II. Vanaf categorie II is voor de drukdragende metalen delen een 3.1 verplicht; een kijkglas met houder is een onderdeel
   // van het drukvat (leidraad A-08), dus de tank of leiding bepaalt de categorie. Altijd een indicatie; ACI kijkt per order na of een certificaat kan ──
   const ct = (k, v) => { let x = TL.scherm(CT, taal)[k]; Object.keys(v || {}).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
+  // ── Zichtmaat (tank) of leidingmaat: welke aansluitmaten van een type voldoen. undefined = niet gevraagd of niet bekend, null = kan niet ──
+  const DN_MAAT = { 15: ["1-2", "21-3"], 20: ["3-4", "26-9"], 25: ["1", "33-7"], 32: ["1-1-4", "42-2"], 40: ["1-1-2", "48-3"], 50: ["2", "60-3"], 65: ["2-1-2", "76-1"], 80: ["3", "88-9"], 100: ["4", "114-3"], 125: ["5", "139-7"], 150: ["6", "168-3"], 200: ["8", "219-1"], 250: ["10", "273"], 300: ["12", "323-9"], 350: ["14", "355-6"], 400: ["16", ""], 500: ["20", ""] };
+  const zichtVan = (type, id) => ((window.ACI_ZICHT || {})[type] || {})[id] || null;
+  function maatVoor(type, ids) {
+    const e = eisBekend(), tb = (window.ACI_ZICHT || {})[type];
+    if (e.zicht && tb) {               // kleinste maat die groot genoeg is
+      const w = +e.zicht.slice(1), l = ids.filter((id) => tb[id] >= w).sort((a, b) => tb[a] - tb[b] || ids.indexOf(a) - ids.indexOf(b)); return l.length ? l : null;
+    }
+    if (e.dn) { const [i, od] = DN_MAAT[e.dn] || ["", ""], l = ids.filter((id) => ["dn-" + e.dn, "dn" + e.dn, "nps-" + i, "g-" + i, "npt-" + i, od].includes(id)); return l.length ? l : null; }
+    return undefined;
+  }
   const inLeiding = () => (vastType && !viaAdvies ? ((Object.entries(stapMet("type").options).find(([, l]) => Array.isArray(l) && l.some((o) => o.id === vastType)) || [""])[0]).startsWith("durchfluss") : eis.plek === "leiding");
   function categorie(leiding, ketel, gas, g1, ps, m) {      // m = liter of DN; 0 = onder de grens van artikel 4 (lid 3)
     const p = ps * m;
@@ -332,7 +346,7 @@
     const e = eisBekend(), m = X.medium(e.product), lei = inLeiding(), mist = [];
     if (!lei && !(vastType && !viaAdvies) && e.plek !== "tank") mist.push("mPlek"); if (!e.druk) mist.push("mDruk");
     if (e.druk && drukBar(e.druk) <= 0.5) return { laag: true, nodig: "nee" };
-    if (!m) mist.push("mProduct"); if (!e.temp) mist.push("mTemp"); if (mist.length) return { mist };
+    if (!m) mist.push("mProduct"); if (!e.temp) mist.push("mTemp"); if (lei && !e.dn) mist.push("mMaat"); if (mist.length) return { mist };
     const maat = +(lei ? e.dn : e.inhoud); if (!maat) return { mist: [] };
     const w = graden(e.temp), [groep, vlam, damp] = m.ped || [0, null, 0], gas = damp != null && w > damp, g1 = groep !== 2 || vlam != null && w > vlam, ketel = !lei && m.id === "ketelwater";
     const cat = categorie(lei, ketel, gas, g1, drukBar(e.druk), maat);
@@ -346,15 +360,12 @@
     const r = certOordeel(); return [[ct("kort"), ct("open") + (r.nodig ? " (" + ct("ind", { x: r.nodig === "nee" ? ct("geen") : ct(r.nodig) }) + ")" : "")]];
   }
   function certHulp(v) {
-    const c = eis.cert, r = certOordeel(), maat = inLeiding() ? eis.dn : eis.inhoud, open = c === "onbekend";
+    const c = eis.cert, r = certOordeel(), open = c === "onbekend";
     if (!c) return v.append(X.knop("link-knop cert-help", ct("help"), () => zetEis("cert", "onbekend")));
     if (c !== "nee" && !open) v.append(el("p", "vraag-waarom", ct("vraag")));
     if (!open) { if (r.nodig && r.nodig !== "nee" && (c === "nee" || c === "c22" && r.nodig === "c31")) v.append(el("p", "let-op", ct("te", { x: nummer(r.nodig) }))); return; }
     const b = el("div", "cert-vak"); v.append(b);
-    if (!r.laag && inLeiding()) {
-      const rij = el("div", "bereik-suggesties"); b.append(el("h5", null, ct("dn")), rij);
-      EIS.dn.forEach((d) => rij.append(X.knop(eis.dn === d ? "actief" : "", "DN " + d, () => zetEis("dn", d))));
-    } else if (!r.laag) {
+    if (!r.laag && !inLeiding()) {
       const f2 = el("form", "code-rij"), i = el("input", "form-invoer"), k = el("button", "knop-verder", ct("reken")), l = el("label", "cert-label", ct("inhoud"));
       i.type = "text"; i.inputMode = "numeric"; i.id = l.htmlFor = "cert-inhoud"; i.value = eis.inhoud || ""; k.type = "submit"; i.autocomplete = "off";
       f2.onsubmit = (ev) => { ev.preventDefault(); const n = String(Math.round(parseFloat(i.value.replace(/[.\s](?=\d{3}(\D|$))/g, "").replace(",", ".")) || 0)); if (eisMag("inhoud", n)) eis.inhoud = n; else delete eis.inhoud; zetStaat(staatNu()); };
@@ -395,6 +406,7 @@
       const buis = o.id.startsWith("durchfluss"), lang = o.id.startsWith("laengs"), schroef = o.id.includes("aufschrauben");
       if (eis.plek && (eis.plek === "leiding") !== buis || !buis && (eis.vorm && (eis.vorm === "lang") !== lang || !lang && eis.montage && (eis.montage === "schroeven") !== schroef)) return eisTekst("niet");
     }
+    if (eis.vacuum === "nee" && (stap.key === "type" && VACUUM_BAR[o.id] || o.id === "vakuum")) return eisTekst("niet");      // Frank 26-12: "Nee" is ook echt geen vacuümuitvoering
     if (metVacuum() && ["temperature", "glass", "gasket"].includes(stap.key)) {      // ACI noemt vacuüm niet bij deze temperatuur, dit glas of deze pakking
       const r = (o.visibleWhen || {}).pressure_ps; if (Array.isArray(r) && r.length && !r.includes("vakuum")) return t("vacNiet");
     }
@@ -522,7 +534,9 @@
     if (keus || top >= 0 && mogelijk.length) { keuzes.gasket = keus || mogelijk[0]; vooraf.add("gasket"); }
   }
 
-  const wensVan = (stap) => { const k = Object.keys(EIS_STAP).find((x) => EIS_STAP[x] === stap), w = k && eisBekend()[k]; return (codeWens[stap] || []).concat(w ? [w] : []); };
+  const wensVan = (stap) => { const k = Object.keys(EIS_STAP).find((x) => EIS_STAP[x] === stap), w = k && eisBekend()[k];
+    const maat = stap === "nominal_size" && vastType ? maatVoor(vastType, optiesVoor(stapMet(stap)).filter(kiesbaar).map((o) => o.id)) : null;
+    return (codeWens[stap] || []).concat(w ? [w] : [], maat || []); };
   function vulUit() {
     for (const s of config.steps) {
       if (s.isFinal) break;
@@ -636,7 +650,7 @@
   function tekenSituatie() {
     const doos = $("opties"); doos.textContent = ""; doos.className = "situatie";
     doos.append(X.codeVak(), el("p", "situatie-uitleg", t("situatieUitleg")));
-    Object.keys(EIS).filter(geldt).forEach((k) => {
+    EIS_SCHERM.filter(geldt).forEach((k) => {
       if (k === "product") {           // zoeken in alle media, zoals bij Dinel
         const v = vraagBlok("product", [], null, null); v.append(X.zoekvak(eis.product, (id) => { if (id) eis.product = id; else delete eis.product; zetStaat(staatNu()); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
         const m = X.medium(eis.product), rvs = m && X.oordeel(m.id, "rvs");
@@ -645,7 +659,7 @@
         if (m) v.append(el("p", "vraag-waarom", X.t("bron")));
         return doos.append(v);
       }
-      const v = vraagBlok(EIS_VRAAG[k], EIS[k].concat("onbekend").map((w) => [w, eisTekst(w)]), eis[k], (w) => zetEis(k, w));
+      const v = vraagBlok(EIS_VRAAG[k], eisKeuzes(k).concat("onbekend").map((w) => [w, eisTekst(w)]), eis[k], (w) => zetEis(k, w));
       if (k === "helder" && eis.helder === "troebel") v.append(el("p", "let-op", t("licht")));
       if (k === "cert") certHulp(v);
       if (k === "vacuum" && vastType && eis.vacuum === "ja" && !VACUUM_BAR[vastType]) v.append(el("p", "let-op", t("vacNiet") + "."));
@@ -660,7 +674,7 @@
   }
   function zetEis(k, w) {              // nog een keer klikken = antwoord weg; wat niet meer past, valt weg
     if (eis[k] === w) delete eis[k]; else eis[k] = w;
-    if (k === "plek") { delete eis.vorm; delete eis.montage; delete eis.aansluit; delete eis.vuil; } else if (k === "vorm" && eis.vorm === "lang") delete eis.montage;
+    if (k === "plek") { delete eis.vorm; delete eis.montage; delete eis.aansluit; delete eis.vuil; delete eis.zicht; delete eis.dn; } else if (k === "vorm") { delete eis.zicht; if (eis.vorm === "lang") delete eis.montage; }
     zetStaat(staatNu());
   }
   function naarAdvies() {              // terug naar ons advies: het gekozen type en alles daarna vervalt
@@ -677,7 +691,8 @@
   function typeOordeel(o, cat) {       // null = past niet
     const e = eisBekend(), v = o.visibleWhen || {}, ps = v.pressure_ps || [], ts = v.temperature || [], kn = (window.ACI_TYPEN || {})[o.id] || { plus: [], min: [] };
     if (eisReden(stapMet("category"), { id: cat })) return null;
-    if (e.vacuum === "ja" && !VACUUM_BAR[o.id]) return null;
+    if (e.vacuum === "ja" && !VACUUM_BAR[o.id] || e.vacuum === "nee" && VACUUM_BAR[o.id]) return null;
+    const maat = maatVoor(o.id, v.nominal_size || []); if (maat === null) return null;
     const pmax = VACUUM_BAR[o.id] || maxVan(ps, barVan), tmax = maxVan(ts, graden);
     if (e.druk && pmax < barVan(e.druk) || e.temp && tmax < graden(e.temp) || e.aansluit && !(v.connection || []).includes(e.aansluit)) return null;
     const pak = stapMet("gasket").options.filter((g) => PAKKING_MAT[g.id] && klopt(g, { type: o, category: { id: cat }, temperature: e.temp ? { id: e.temp } : null }, false)
@@ -691,6 +706,7 @@
     if (glas) plus.unshift(glas === "reflexGoed" ? "reflex" : "transparant");
     if (pmax <= 6 && pmax > 0.5) min.unshift("lagedruk");
     if (inShop) plus.push("webshop");
+    const zichtMm = maat && e.zicht ? zichtVan(o.id, maat[0]) : null;
     if (e.product && best > 0 && (best === 1 || cijfer.some((x) => x[0] !== best))) vw.push(t("pakKies", { x: cijfer.filter((x) => x[0] === best).map((x) => vertaal(x[1].name_i18n, x[1].name)).join(", ") }) + (best === 1 ? ". " + X.t("mits", { m: X.inZin(e.product) }) : ""));
     const rvs = e.product ? X.oordeel(e.product, "rvs") : 2; if (rvs < 2) vw.push(t(rvs ? "rvsMits" : "rvsNiet", { m: X.inZin(e.product) }));
     const extra = Object.values(bcExtra[o.id] || {}).flat(), b = bescherming(), heeft = b === "fep" ? extra.some((x) => x.startsWith("fep")) : extra.some((x) => x.startsWith("glimmer")) || stapMet("glass").options.some((g) => g.id.endsWith("mit-glimmer") && ((g.visibleWhen || {}).type || []).includes(o.id));
@@ -701,7 +717,7 @@
     const straf = Math.max(0, Math.log2(Math.max(pmax, 0.5) / nodig)) * 0.4 + (inShop ? 0 : 0.8) + (kn.apart ? 3 : 0) + (VACUUM_BAR[o.id] && e.vacuum !== "ja" ? 2 : 0) + (e.product && best === 1 ? 1 : 0)
       + (e.helder === "troebel" && min.includes("enkelglas") ? 0.6 : 0) + (kn.hygienisch ? (voedsel ? -1.5 : 1) : 0) + (!e.druk ? (pmax < 1 ? 0.8 : pmax < 6 ? 0.5 : 0) : 0)
       + (!e.vorm && cat.startsWith("laengs") ? 0.6 : 0) - (glas ? 0.3 : 0) + (b && !heeft ? 0.6 : 0) + (e.vuil === "ja" && !metWisser && !sproei ? 0.6 : 0) + (X.medium(e.product) && X.medium(e.product).brandbaar && min.includes("buis") ? 0.8 : 0);      // brandbaar: liever geen glazen buis
-    return { o, cat, straf, pmax, tmax, plus: plus.map(tekst), min: min.map(tekst), vw };
+    return { o, cat, straf, pmax, tmax, plus: (zichtMm ? [t("zichtBij", { n: zichtMm, x: naamVan("nominal_size", maat[0]) })] : []).concat(plus.map(tekst)), min: min.map(tekst), vw };
   }
   function adviesLijst() {
     const uit = [];
@@ -726,7 +742,7 @@
     KM_EIS.forEach((k) => w.uit("eis_" + k, eisBekend()[k])); [sitGezien, viaAdvies, adviesGezien].forEach((x) => w.zet(x ? 1 : 0, 1));
     w.uit("type", vastType); KM_STAP.forEach((k) => w.uit(k, keuzes[k] && !vooraf.has(k) ? keuzes[k].id : null));
     w.uit("eis_vuil", eisBekend().vuil);      // later toegevoegd: altijd achteraan
-    w.uit("eis_cert", eis.cert); w.zet(eis.inhoud ? 1 : 0, 1); if (eis.inhoud) w.zet(+eis.inhoud, 24); w.uit("eis_dn", eis.dn);
+    w.uit("eis_cert", eis.cert); w.zet(eis.inhoud ? 1 : 0, 1); if (eis.inhoud) w.zet(+eis.inhoud, 24); w.uit("eis_dn", eisBekend().dn); w.uit("eis_zicht", eisBekend().zicht);
     return w.klaar();
   }
   function openKenmerk(code) {         // "" = gelukt, anders de foutmelding
@@ -736,7 +752,7 @@
       d = { e: {}, k: [], f: [], p: "contact" };
       KM_EIS.forEach((k) => { const w = r.uit("eis_" + k); if (w) d.e[k] = w; }); d.g = !!r.lees(1); d.a = [!!r.lees(1), !!r.lees(1)];
       d.v = r.uit("type") || null; KM_STAP.forEach((k) => { const w = r.uit(k); if (w) d.k.push([k, w]); });
-      try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; const c = r.uit("eis_cert"); if (c) d.e.cert = c; if (r.lees(1)) d.e.inhoud = String(r.lees(24)); const n = r.uit("eis_dn"); if (n) d.e.dn = n; } catch (e) { /* referentie van voor deze vraag */ }
+      try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; const c = r.uit("eis_cert"); if (c) d.e.cert = c; if (r.lees(1)) d.e.inhoud = String(r.lees(24)); const n = r.uit("eis_dn"); if (n) d.e.dn = n; const zi = r.uit("eis_zicht"); if (zi) d.e.zicht = zi; } catch (e) { /* referentie van voor deze vraag */ }
     } catch (e) { return X.t("fout"); }
     codeWens = {}; zetStaat(d);
     if (d.k.some(([k, w]) => !keuzes[k] || keuzes[k].id !== w)) { melding = X.t("oud"); teken(); }
@@ -808,9 +824,10 @@
     if (o.toebehoren) tekst.append(el("div", "oms", t("apart")));
     const ga = stap.key === "glass" ? glasAdvies(o.id) : stap.isExtra && kiesbaar(o) ? extraAdvies(stap.key, o.id) : "";
     if (ga) { tekst.prepend(el("span", "label-standaard", X.t("onsAdvies"))); tekst.append(el("div", "bestendig bestendig-2", t(ga))); }
+    const typeNu = keuzes.type ? keuzes.type.id : vastType;
+    if (stap.key === "nominal_size" && zichtVan(typeNu, o.id)) tekst.append(el("div", "bestendig bestendig-2", t("zichtMm", { n: zichtVan(typeNu, o.id) })));
     const best = bestendig(stap.key, o.id);
     if (best) tekst.append(el("div", "bestendig bestendig-" + best, X.t(best === 2 ? "goed" : "mits", { m: X.inZin(eis.product) })));
-    const typeNu = keuzes.type ? keuzes.type.id : vastType;
     if (typeNu && (bcWerksstandaard[typeNu] || {})[stap.key] === o.id) tekst.prepend(el("span", "label-standaard", t("werksstandaard")));
     if (typeNu && (bcMeestVerkocht[typeNu] || {})[stap.key] === o.id) tekst.prepend(el("span", "label-standaard label-verkocht", t("meestVerkocht")));
     if (stap.isExtra && bcCatalogus[o.id] && bcCatalogus[o.id].standaard) tekst.prepend(el("span", "label-standaard", t("standaardKeuze")));
