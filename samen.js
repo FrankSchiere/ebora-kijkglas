@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "d556771cec", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "43f5cf0e18", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
@@ -203,6 +203,113 @@ window.EBORA_VRAGEN = {
     nl: ["Moeten de filters of filterelementen zelf ook worden vervangen?", "Dan komen de meter en de filters in één levering."], tip: "Vraag naar merk, type en hoe vaak ze worden vervangen.",
     en: ["Do the filters or filter elements themselves also need replacing?", "Then the gauge and the filters arrive in one delivery."],
     de: ["Müssen die Filter oder Filterelemente selbst auch ersetzt werden?", "Dann kommen das Messgerät und die Filter in einer Lieferung."] },
+};
+
+/* Wat Dinel al had, nu gedeeld voor de andere configuratoren (Frank 26-12-2026: "Alle 4"): advies met uitleg, medium zoeken, referentie en
+   bestelcode invullen. Gebruik: const X = window.EBORA_EXTRA({ taal: () => taal, prefix: "KG", tabel, codePh, open(tekst) -> "" of foutmelding }).
+   - X.media(data): lijst uit data/media.json (media_bestendig.py); X.zoekvak(nu, kies), X.medium(id), X.oordeel(id, materiaal) 0/1/2
+   - X.schrijver() / X.lezer(code): bits van de referentie, in de vaste volgorde van de tabel (configurator_kenmerk.py)
+   - X.advies(doos, lijst): [{titel, oms, foto, meta, plus, min, voorwaarden, kies}], beste eerst
+   - X.codeVak(), X.kenmerkRegel(code) */
+window.EBORA_EXTRA = function (o) {
+  "use strict";
+  const TL = window.EBORA_TALEN, taal = o.taal;
+  const TEKST = {
+    nl: { zoek: "Zoek uw product, bijvoorbeeld melk of diesel", zoekLeeg: "Niet gevonden. Kies wat er het meest op lijkt, of mail ons.", anders: "Ander product kiezen", goed: "Goed bestand tegen {m}", mits: "Onder voorwaarden bij {m}", niet: "Niet geschikt voor {m}",
+      bron: "Of een materiaal tegen uw product kan, is een indicatie van Ebora. Laat het bij agressieve producten altijd toetsen.", voedsel: "Bij voeding is voor de afdichting een voedselverklaring nodig. Vermeld dit in uw aanvraag.", onsAdvies: "Ons advies", waarom: "Waarom deze?", min: "Nadelen",
+      voorwaarden: "Alleen onder deze voorwaarden", rest: "Andere mogelijkheden, in onze volgorde van voorkeur", kies: "Kies {s}", wijzig: "Situatie wijzigen", codeVraag: "Hebt u al een bestelcode of referentie?", codeKnop: "Openen", codeFout: "Deze code herkennen wij niet. Controleer de code.",
+      codeDeel: "Nog niet compleet: kies wat er ontbreekt.", kenmerk: "Referentie", uitleg: "Bewaar deze referentie om later met deze keuzes verder te gaan.", kopieer: "Kopieer referentie", gekopieerd: "Gekopieerd", product: "Product", fout: "Deze referentie klopt niet. Controleer de letters en cijfers; de O, 0, I en 1 komen er niet in voor.",
+      oud: "Deze referentie bevat een keuze die niet meer leverbaar is. De rest is overgenomen." },
+    en: { zoek: "Search your product, for example milk or diesel", zoekLeeg: "Not found. Choose the closest match, or mail us.", anders: "Choose another product", goed: "Resists {m} well", mits: "Conditional with {m}", niet: "Not suitable for {m}",
+      bron: "Whether a material can withstand your product is an indication by Ebora. With aggressive products, always have it checked.", voedsel: "For food, the seal needs a declaration for food contact. Mention this in your request.", onsAdvies: "Our advice", waarom: "Why this one?", min: "Disadvantages",
+      voorwaarden: "Only under these conditions", rest: "Other options, in our order of preference", kies: "Choose {s}", wijzig: "Change situation", codeVraag: "Do you already have an order code or reference?", codeKnop: "Open", codeFout: "We do not recognise this code. Please check it.",
+      codeDeel: "Not complete yet: choose what is missing.", kenmerk: "Reference", uitleg: "Keep this reference to continue with these choices later.", kopieer: "Copy reference", gekopieerd: "Copied", product: "Product", fout: "This reference is not correct. Check the letters and digits; O, 0, I and 1 are never used.",
+      oud: "This reference contains a choice that is no longer available. The rest has been restored." },
+    de: { zoek: "Suchen Sie Ihr Produkt, zum Beispiel Milch oder Diesel", zoekLeeg: "Nicht gefunden. Wählen Sie das ähnlichste Produkt oder mailen Sie uns.", anders: "Anderes Produkt wählen", goed: "Gut beständig gegen {m}", mits: "Bedingt geeignet für {m}", niet: "Nicht geeignet für {m}",
+      bron: "Ob ein Werkstoff Ihrem Produkt standhält, ist ein Richtwert von Ebora. Bei aggressiven Produkten bitte immer prüfen lassen.", voedsel: "Bei Lebensmitteln braucht die Dichtung eine Konformitätserklärung. Bitte in der Anfrage angeben.", onsAdvies: "Unsere Empfehlung", waarom: "Warum diese?", min: "Nachteile",
+      voorwaarden: "Nur unter diesen Bedingungen", rest: "Weitere Möglichkeiten, in unserer Reihenfolge", kies: "{s} wählen", wijzig: "Situation ändern", codeVraag: "Haben Sie schon einen Bestellcode oder eine Referenz?", codeKnop: "Öffnen", codeFout: "Diesen Code erkennen wir nicht. Bitte prüfen Sie ihn.",
+      codeDeel: "Noch nicht vollständig: Bitte wählen Sie, was fehlt.", kenmerk: "Referenz", uitleg: "Bewahren Sie diese Referenz auf, um später mit dieser Auswahl weiterzumachen.", kopieer: "Referenz kopieren", gekopieerd: "Kopiert", product: "Produkt", fout: "Diese Referenz stimmt nicht. Prüfen Sie Buchstaben und Ziffern; O, 0, I und 1 kommen nicht vor.",
+      oud: "Diese Referenz enthält eine Auswahl, die nicht mehr lieferbar ist. Der Rest wurde übernommen." },
+  };
+  const t = (k, v) => { let x = (TL ? TL.scherm(TEKST, taal()) : TEKST[taal()] || TEKST.nl)[k]; Object.keys(v || {}).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
+  const lab = (x) => (TL ? TL.label(x, taal()) : (x && (x[taal()] || x.nl)) || "");
+  const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
+  const knop = (cls, x, doe) => { const b = el("button", cls, x); b.type = "button"; b.onclick = doe; return b; };
+
+  // ── medium ──
+  let lijst = [], klasse = {}, term = "";
+  const medium = (id) => lijst.find((m) => m.id === id) || null;
+  const naam = (id) => { const m = medium(id); return m ? lab(m.naam) : ""; };
+  const inZin = (id) => { const n = naam(id); return taal() === "de" || /^[A-Z][a-z]*[A-Z]/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+  const oordeel = (id, mat) => { const m = medium(id), k = m && klasse[m.klasse]; return k && k[mat] != null ? k[mat] : null; };
+  const kaal = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  function zoekvak(nu, kies) {         // gekozen: naam met 'ander product'; anders zoeken in alle geladen talen
+    const doos = el("div", "medium-vak");
+    if (nu && medium(nu)) { doos.append(el("span", "medium-gekozen", naam(nu)), knop("link-knop", t("anders"), () => kies(null))); return doos; }
+    const i = el("input", "form-invoer"), uit = el("div", "bereik-suggesties"); i.type = "search"; i.placeholder = t("zoek"); i.setAttribute("aria-label", t("zoek")); i.value = term;
+    const teken = () => {
+      term = i.value; uit.textContent = ""; const q = kaal(term.trim()); if (!q) return;
+      const talen = ["nl", "en", "de"].concat(TL ? Object.keys(TL.LIJST) : []), s = q.length > 4 ? q.slice(0, -1) : q;
+      const l = lijst.filter((m) => talen.some((c) => kaal(TL ? TL.label(m.naam, c) : m.naam[c]).includes(s)));
+      l.slice(0, 10).forEach((m) => uit.append(knop("", lab(m.naam), () => { term = ""; kies(m.id); })));
+      if (!l.length) uit.append(el("p", "prijs-noot", t("zoekLeeg")));
+    };
+    i.oninput = teken; doos.append(i, uit); teken(); return doos;
+  }
+
+  // ── referentie: zelfde tekens en controle als bij Dinel, zonder O, 0, I en 1 ──
+  const KM = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const controle = (x) => { let s = 7; for (const c of o.prefix + x) s = (s * 33 + c.charCodeAt(0)) % 1021; return KM[s >> 5] + KM[s & 31]; };
+  function schrijver() {
+    let b = "001";                     // versie 1
+    const zet = (n, l) => { b += n.toString(2).padStart(l, "0"); };
+    return {
+      zet,
+      uit(naam, w) { const l = o.tabel.lijst[naam] || [], n = w == null ? -1 : l.indexOf(w); zet(n < 0 ? 0 : 1, 1); if (n >= 0) zet(n, o.tabel.bits[naam.split(":")[0]]); return w == null || n >= 0; },
+      klaar() { while (b.length % 5) b += "0"; let x = ""; for (let n = 0; n < b.length; n += 5) x += KM[parseInt(b.slice(n, n + 5), 2)]; return o.prefix + "-" + (x + controle(x)).match(/.{1,4}/g).join("-"); },
+    };
+  }
+  const lijkt = (x) => new RegExp("^\\s*" + o.prefix + "[-\\s]?[2-9A-Z]", "i").test(x);
+  function lezer(code) {               // null als het niet klopt
+    const x = String(code).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(new RegExp("^" + o.prefix), ""), rest = x.slice(0, -2);
+    if (x.length < 4 || [...x].some((c) => !KM.includes(c)) || controle(rest) !== x.slice(-2)) return null;
+    const b = [...rest].map((c) => KM.indexOf(c).toString(2).padStart(5, "0")).join(""); let p = 0;
+    const lees = (l) => { const v = b.slice(p, p + l); p += l; if (v.length < l) throw new Error("te kort"); return parseInt(v, 2); };
+    if (lees(3) !== 1) return null;
+    return { lees, uit(naam) { if (!lees(1)) return undefined; const n = lees(o.tabel.bits[naam.split(":")[0]]); const w = (o.tabel.lijst[naam] || [])[n]; if (w === undefined) throw new Error("onbekend"); return w; } };
+  }
+  function kenmerkRegel(code) {
+    const p = el("p", "kenmerk-regel prijs-noot"), c = el("strong", "kenmerk-code", code);
+    const k = knop("link-knop", t("kopieer"), async () => { try { await navigator.clipboard.writeText(code); k.textContent = t("gekopieerd"); } catch (e) { const s = getSelection(), g = document.createRange(); g.selectNodeContents(c); s.removeAllRanges(); s.addRange(g); } });
+    p.append(t("kenmerk") + ": ", c, " ", k, el("span", "klein", t("uitleg"))); return p;
+  }
+  function codeVak() {
+    const f = el("form", "code-vak"), l = el("label", null, t("codeVraag")), rij = el("div", "code-rij"), i = el("input", "form-invoer"), b = el("button", "knop-verder", t("codeKnop")), uit = el("p", "code-uit");
+    i.type = "text"; i.id = l.htmlFor = "code-invoer"; i.placeholder = o.codePh; i.autocomplete = "off"; i.spellcheck = false; b.type = "submit"; uit.setAttribute("role", "alert");
+    f.onsubmit = (ev) => { ev.preventDefault(); uit.textContent = ""; if (!i.value.trim()) return i.focus(); uit.textContent = o.open(i.value) || ""; };
+    rij.append(i, b); f.append(l, rij, uit); return f;
+  }
+
+  // ── advies ──
+  const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "adv-regel adv-" + cls); r.append(el("span", "adv-teken", teken), el("span", null, x)); return r; });
+  const vwBlok = (l) => { if (!l.length) return []; const v = el("div", "adv-voorwaarden"); v.append(el("span", "adv-kop", t("voorwaarden") + ":"), ...regels("min", "!", l)); return [v]; };
+  const beeld = (x, cls) => { const m = el("div", cls), i = el("img"); i.src = x.foto; i.alt = ""; i.loading = "lazy"; m.append(i); return m; };
+  function advies(doos, l) {
+    l.forEach((x, n) => {
+      if (n === 1) doos.append(el("div", "groep", t("rest")));
+      const k = el("div", "adv-kaart" + (n ? "" : " adv-top")), kop = el("div", "adv-hoofd"), d = el("div", "adv-tekst");
+      if (x.foto) kop.append(beeld(x, "adv-foto"));
+      if (!n) d.append(el("span", "adv-label", t("onsAdvies")));
+      d.append(el("h3", null, (n ? n + 1 + ". " : "") + x.titel)); if (x.oms) d.append(el("p", "oms", x.oms)); if (x.meta) d.append(el("p", "model-meta", x.meta));
+      kop.append(d); k.append(kop);
+      const kol = el("div", "adv-kolommen"), a = el("div"), b = el("div");
+      if (!n) { a.append(el("h4", null, t("waarom"))); if (x.min.length) b.append(el("h4", null, t("min"))); }
+      a.append(...regels("plus", n ? "+" : "✓", x.plus.slice(0, n ? 2 : 6))); b.append(...regels("min", "−", x.min.slice(0, n ? 2 : 6)));
+      kol.append(a, b); k.append(kol, ...vwBlok(x.voorwaarden), knop(n ? "adv-kies" : "knop-verder", t("kies", { s: x.kort || x.titel }), x.kies));
+      doos.append(k);
+    });
+  }
+  return { t, lijst: (n) => o.tabel.lijst[n] || [], tabel(d) { if (d && d.lijst) o.tabel = d; }, media(d) { lijst = d.media || []; klasse = d.klasse || {}; }, alle: () => lijst, medium, naam, inZin, oordeel, zoekvak, schrijver, lezer, lijkt, kenmerkRegel, codeVak, advies, knop };
 };
 
 /* Samen kijken voor alle Ebora-configuratoren (Frank 26-12-2026): klant en medewerker doorlopen samen de stappen.
