@@ -59,6 +59,8 @@
       bedankt: "Bedankt voor uw aanvraag!", bedanktTekst: "Wij hebben uw aanvraag ontvangen (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       offlineTitel: "Tijdelijk niet beschikbaar", offlineTekst: "De kijkglas-configurator wordt bijgewerkt. Wij helpen u graag persoonlijk verder.",
       voet: "Productgegevens: ACI Industriearmaturen GmbH",
+      situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", geenType: "Nee, of type niet bekend",
+      vacVink: "Er kan ook vacuüm ontstaan", vacUitleg: "Naast de hoogste druk. Kijkglazen die niet tegen vacuüm kunnen, vallen dan af.", vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
     },
     de: {
       paginatitel: "Schauglas-Konfigurator — Ebora", titel: "Schauglas-Konfigurator", distributeur: "Vertriebspartner von", sub: "Konfigurieren Sie Ihr individuelles Schauglas nach Maß", alleTypen: "← Alle Schaugläser anzeigen",
@@ -81,6 +83,8 @@
       bedankt: "Vielen Dank für Ihre Anfrage!", bedanktTekst: "Wir haben Ihre Anfrage erhalten (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       offlineTitel: "Vorübergehend nicht verfügbar", offlineTekst: "Der Schauglas-Konfigurator wird aktualisiert. Gerne helfen wir Ihnen persönlich weiter.",
       voet: "Produktdaten: ACI Industriearmaturen GmbH",
+      situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", geenType: "Nein, oder Typ nicht bekannt",
+      vacVink: "Es kann auch Vakuum entstehen", vacUitleg: "Zusätzlich zum höchsten Druck. Schaugläser, die kein Vakuum aushalten, fallen dann weg.", vacNiet: "Keine Standardausführung, die auch Vakuum aushält", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
     },
     en: {
       paginatitel: "Sight glass configurator — Ebora", titel: "Sight glass configurator", distributeur: "Distributor of", sub: "Configure your custom sight glass", alleTypen: "← View all sight glasses",
@@ -103,6 +107,8 @@
       bedankt: "Thank you for your request!", bedanktTekst: "We have received your request (reference {r}). You will receive a quotation from us as soon as possible.",
       offlineTitel: "Temporarily unavailable", offlineTekst: "The sight glass configurator is being updated. We are happy to help you personally.",
       voet: "Product data: ACI Industriearmaturen GmbH",
+      situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", geenType: "No, or type unknown",
+      vacVink: "A vacuum can also occur", vacUitleg: "In addition to the highest pressure. Sight glasses that cannot withstand vacuum are then removed.", vacNiet: "No standard version that also withstands vacuum", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
     },
   };
 
@@ -167,11 +173,23 @@
     && !Array.isArray(o.visibleWhen) && Object.keys(o.visibleWhen).length > 0;
   const gekozenId = (x) => (x && typeof x === "object" ? x.id : (typeof x === "string" ? x : null));
 
+  // Vacuüm naast een bedrijfsdruk (Frank 26-12): alleen typen waarvan het ACI-datablad beide noemt, met de hoogste druk in bar.
+  // 318V: -0,9 tot 2,5 barg; 390V: -0,9 tot 16 barg; 550V: -0,998 tot 40 barg. In ACI's eigen gegevens staan 318V en 390V alleen bij "Vakuum".
+  const VACUUM_BAR = { "typ-318v": 2.5, "typ-390v": 16, "typ-550v": 40 };
+  let zonderVacuum = false;            // even rekenen alsof er geen vacuüm is, om te weten waarom iets afvalt
+  const drukBar = (id) => (id === "vakuum" || id.startsWith("drucklos") ? 0.49 : parseFloat(id.replace(/^bis-/, "").replace(/-bar$/, "").replace("-", ".")));
+  const metVacuum = () => eis.vacuum === "ja" && !zonderVacuum;
+  function vacuumTypen(l) {
+    if (!metVacuum()) return l;
+    const druk = (stapMet("pressure_ps") || {}).options || [];
+    return l.filter((o) => VACUUM_BAR[o.id]).map((o) => Object.assign({}, o, { visibleWhen: Object.assign({}, o.visibleWhen, { pressure_ps: druk.map((d) => d.id).filter((d) => drukBar(d) <= VACUUM_BAR[o.id]) }) }));
+  }
+
   function typePool(sel) {
     const t = stapMet("type");
     if (!t || !t.options) return [];
     const cat = sel.category ? sel.category.id : null;
-    const pool = cat && Array.isArray(t.options[cat]) ? t.options[cat] : Object.values(t.options).filter(Array.isArray).flat();
+    const pool = vacuumTypen(cat && Array.isArray(t.options[cat]) ? t.options[cat] : Object.values(t.options).filter(Array.isArray).flat());
     return vastType ? pool.filter((x) => x.id === vastType) : pool;
   }
 
@@ -250,17 +268,28 @@
   // ── Antwoorden op de vragen (Frank 26-12: "zodat er een deel van het programma afvalt") ─────────────
   // plek/vorm/montage bepalen welke productcategorie overblijft; product welke pakkingen (algemene bestendigheid, toelichting Ebora)
   let eis = {};
-  const EIS = { plek: ["leiding", "tank"], vorm: ["rond", "lang"], montage: ["lassen", "schroeven"], product: ["water", "olie", "stoom", "loog", "zuur"] };
+  const EIS = { plek: ["leiding", "tank"], vorm: ["rond", "lang"], montage: ["lassen", "schroeven"], product: ["water", "olie", "stoom", "loog", "zuur"], helder: ["helder", "troebel"], vacuum: ["ja", "nee"] };
+  const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
+  let sitGezien = false;               // stap "Uw situatie" (rechts, zoals bij Dinel) doorlopen
+  const eisMag = (k, w) => EIS[k].includes(w) || w === "onbekend";
+  const geldt = (k) => (vastType ? !["plek", "vorm", "montage"].includes(k) : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
   const EIS_TEKST = {
-    nl: { leiding: "In een leiding", tank: "In een tank", rond: "Rond", lang: "Langwerpig", lassen: "Lassen", schroeven: "Schroeven", water: "Water of voeding", olie: "Olie of brandstof", stoom: "Stoom of heet water", loog: "Sterk loog", zuur: "Sterk zuur", niet: "Past niet bij uw antwoord", pakking: "Deze pakking is niet geschikt voor" },
-    en: { leiding: "Into a pipe", tank: "Into a tank", rond: "Round", lang: "Oblong", lassen: "Welding", schroeven: "Screwing", water: "Water or food", olie: "Oil or fuel", stoom: "Steam or hot water", loog: "Strong alkali", zuur: "Strong acid", niet: "Does not match your answer", pakking: "This gasket is not suitable for" },
-    de: { leiding: "In eine Leitung", tank: "In einen Behälter", rond: "Rund", lang: "Länglich", lassen: "Schweißen", schroeven: "Schrauben", water: "Wasser oder Lebensmittel", olie: "Öl oder Kraftstoff", stoom: "Dampf oder Heißwasser", loog: "Starke Lauge", zuur: "Starke Säure", niet: "Passt nicht zu Ihrer Antwort", pakking: "Diese Dichtung ist nicht geeignet für" } };
+    nl: { leiding: "In een leiding", tank: "In een tank", rond: "Rond", lang: "Langwerpig", lassen: "Lassen", schroeven: "Schroeven", water: "Water of voeding", olie: "Olie of brandstof", stoom: "Stoom of heet water", loog: "Sterk loog", zuur: "Sterk zuur", helder: "Helder", troebel: "Donker of troebel", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", niet: "Past niet bij uw antwoord", pakking: "Deze pakking is niet geschikt voor" },
+    en: { leiding: "Into a pipe", tank: "Into a tank", rond: "Round", lang: "Oblong", lassen: "Welding", schroeven: "Screwing", water: "Water or food", olie: "Oil or fuel", stoom: "Steam or hot water", loog: "Strong alkali", zuur: "Strong acid", helder: "Clear", troebel: "Dark or cloudy", ja: "Yes", nee: "No", onbekend: "I do not know", niet: "Does not match your answer", pakking: "This gasket is not suitable for" },
+    de: { leiding: "In eine Leitung", tank: "In einen Behälter", rond: "Rund", lang: "Länglich", lassen: "Schweißen", schroeven: "Schrauben", water: "Wasser oder Lebensmittel", olie: "Öl oder Kraftstoff", stoom: "Dampf oder Heißwasser", loog: "Starke Lauge", zuur: "Starke Säure", helder: "Klar", troebel: "Dunkel oder trüb", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", niet: "Passt nicht zu Ihrer Antwort", pakking: "Diese Dichtung ist nicht geeignet für" } };
   const eisTekst = (k) => (EIS_TEKST[taal] || EIS_TEKST.nl)[k];
+  const eisBekend = () => Object.fromEntries(Object.entries(eis).filter(([, w]) => w !== "onbekend"));
   const PAKKING_NIET = { olie: ["epdm", "silikon"], stoom: ["nbr", "fkm", "silikon"], loog: ["fkm", "silikon"], zuur: ["nbr", "silikon", "klingersil-c4400"] };
+  // antwoorden als regels in het overzicht, de aanvraag en de offerte
+  const eisRegels = () => [["product", "kortProduct"], ["helder", "kortHelder"], ["vacuum", "kortVacuum"]].filter(([k]) => eis[k] && eis[k] !== "onbekend").map(([k, n]) => [t(n), eisTekst(eis[k])]);
   function eisReden(stap, o) {
+    const eis = eisBekend();
     if (stap.key === "category") {
       const buis = o.id.startsWith("durchfluss"), lang = o.id.startsWith("laengs"), schroef = o.id.includes("aufschrauben");
       if (eis.plek && (eis.plek === "leiding") !== buis || !buis && (eis.vorm && (eis.vorm === "lang") !== lang || !lang && eis.montage && (eis.montage === "schroeven") !== schroef)) return eisTekst("niet");
+    }
+    if (metVacuum() && ["temperature", "glass", "gasket"].includes(stap.key)) {      // ACI noemt vacuüm niet bij deze temperatuur, dit glas of deze pakking
+      const r = (o.visibleWhen || {}).pressure_ps; if (Array.isArray(r) && r.length && !r.includes("vakuum")) return t("vacNiet");
     }
     if (stap.key === "gasket" && (PAKKING_NIET[eis.product] || []).includes(o.id)) return eisTekst("pakking") + ": " + eisTekst(eis.product).toLowerCase();
     return "";
@@ -292,6 +321,7 @@
   }
 
   function overslaan(stapKey, bezig) {
+    if (stapKey === "situatie") return sitGezien;
     if (!stapKey || stapKey === "type") return false;
     const st = stapMet(stapKey);
     if (st && st.isExtra) {
@@ -313,6 +343,7 @@
       if (!cat || !stap.options || !Array.isArray(stap.options[cat])) return [];
       lijst = stap.options[cat];
     }
+    if (stap.key === "type") lijst = vacuumTypen(lijst);
     if (stap.key === "type" && vastType) lijst = lijst.filter((o) => o.id === vastType);
     const volgorde = stapVolgorde();
     const idx = volgorde.indexOf(stap.key);
@@ -320,6 +351,11 @@
     const uit = [];
     lijst.forEach((o) => {
       if (past(o)) { const r = eisReden(stap, o); uit.push(r ? Object.assign({}, o, { geblokkeerd: ["_eis"], eis: r }) : o); return; }
+      if (metVacuum()) {               // valt af door het vacuüm: grijs laten staan, met de reden
+        zonderVacuum = true;
+        let kon = false; try { kon = past(o); } finally { zonderVacuum = false; }
+        if (kon) return uit.push(Object.assign({}, o, { geblokkeerd: ["_eis"], eis: t("vacNiet") }));
+      }
       // Niet mogelijk: tonen (grijs) als het aan een eerdere keuze ligt, met de toegestane waarden erbij
       const regels = (o && o.visibleWhen && typeof o.visibleWhen === "object") ? o.visibleWhen : {};
       const redenen = verleden.filter((k) => {
@@ -444,21 +480,71 @@
     nav.textContent = "";
     let bereikbaar = true;
     config.steps.forEach((s, i) => {
-      const overgeslagen = !s.isFinal && !keuzes[s.key] && overslaan(s.key);
+      const overgeslagen = !s.isFinal && !s.isSit && !keuzes[s.key] && overslaan(s.key);
       const b = el("button", "stapblok" + (i === huidig ? " actief" : "") + (keuzes[s.key] ? " klaar" : "")
         + (overgeslagen ? " overgeslagen" : ""));
       b.type = "button";
-      b.title = vertaal(s.title_i18n, s.title) + (keuzes[s.key] ? ": " + vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name) : "");
+      if (s.isSit) b.classList.toggle("klaar", sitGezien);
+      b.title = stapNaam(s) + (keuzes[s.key] ? ": " + vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name) : "");
       b.setAttribute("aria-label", b.title);
       b.append(icoon(s.icon));
       b.disabled = !bereikbaar || overgeslagen;
       if (s.isExtra && overgeslagen) b.hidden = true;   // extra stap die bij dit type niet bestaat: niet tonen
       b.addEventListener("click", () => { huidig = i; teken(); });
       nav.append(b);
-      if (!s.isFinal && !keuzes[s.key] && !overgeslagen) bereikbaar = false;
+      if (s.isSit ? !sitGezien : !s.isFinal && !keuzes[s.key] && !overgeslagen) bereikbaar = false;
     });
     const actief = nav.children[huidig];
     if (actief) actief.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  // ── Uw situatie: de vragen staan rechts op het scherm, online en lokaal (Frank 26-12: zoals bij Dinel) ──
+  const stapNaam = (s) => (s.isSit ? t("situatie") : vertaal(s.title_i18n, s.title));
+  const vraagVan = (id) => { const v = (window.ACI_VRAGEN || {})[id] || {}; return { tekst: v[taal] || v.nl || ["", ""], tip: S.intern ? v.tip : "" }; };
+  function vraagBlok(id, opties, nu, zet) {
+    const { tekst: [vraag, waarom], tip } = vraagVan(id), v = el("div", "vraag"), r = el("div", "bereik-suggesties");
+    v.setAttribute("role", "group"); v.setAttribute("aria-label", vraag);
+    opties.forEach(([w, naam]) => { const b = el("button", nu === w ? "actief" : "", naam); b.type = "button"; b.setAttribute("aria-pressed", String(nu === w)); b.onclick = () => zet(w); r.append(b); });
+    v.append(el("h4", null, vraag), el("p", "vraag-waarom", waarom)); if (tip) v.append(el("p", "vraag-tip", "Tip: " + tip));
+    v.append(r); return v;
+  }
+  function tekenSituatie() {
+    const doos = $("opties"); doos.textContent = ""; doos.className = "situatie";
+    doos.append(el("p", "situatie-uitleg", t("situatieUitleg")));
+    Object.keys(EIS).filter(geldt).forEach((k) => {
+      const v = vraagBlok(EIS_VRAAG[k], EIS[k].concat("onbekend").map((w) => [w, eisTekst(w)]), eis[k], (w) => zetEis(k, w));
+      if (k === "helder" && eis.helder === "troebel") v.append(el("p", "let-op", t("licht")));
+      if (k === "vacuum" && vastType && eis.vacuum === "ja" && !VACUUM_BAR[vastType]) v.append(el("p", "let-op", t("vacNiet") + "."));
+      doos.append(v);
+    });
+    const v = vraagBlok("vervang", [], null, null), s = el("select", "form-invoer form-select"), leeg = el("option", null, t("geenType")); leeg.value = ""; s.append(leeg);
+    s.setAttribute("aria-label", vraagVan("vervang").tekst[0]);
+    alleTypen().forEach((o) => { const x = el("option", null, vertaal(o.name_i18n, o.name)); x.value = o.id; x.selected = o.id === vastType; s.append(x); });
+    s.onchange = () => { vastType = s.value || null; keuzes = {}; vooraf.clear(); teken(); };
+    v.append(s); doos.append(v);
+    const verder = el("button", "knop-verder", t("verder")); verder.type = "button"; verder.onclick = naSituatie; doos.append(verder);
+  }
+  function zetEis(k, w) {              // nog een keer klikken = antwoord weg; wat niet meer past, valt weg
+    if (eis[k] === w) delete eis[k]; else eis[k] = w;
+    if (k === "plek") { delete eis.vorm; delete eis.montage; } else if (k === "vorm" && eis.vorm === "lang") delete eis.montage;
+    zetStaat(staatNu());
+  }
+  function naSituatie() {
+    sitGezien = true;
+    const cat = stapMet("category");
+    if (vastType && !Object.keys(keuzes).length) { vulVooraf(); return teken(); }
+    if (!keuzes.category) {            // blijft er een productgroep over, dan die meteen nemen
+      const over = optiesVoor(cat).filter(kiesbaar);
+      if (over.length === 1) keuzes.category = over[0];
+    }
+    huidig = config.steps.findIndex((s) => s.isFinal || !keuzes[s.key] && !overslaan(s.key));
+    vulStandaardExtras(); teken();
+    document.querySelector(".configpaneel").scrollTop = 0;
+  }
+  function vacuumVink() {              // bij de bedrijfsdruk: vacuüm kan er altijd bij
+    const l = el("label", "vacuum-vink"), i = el("input"), x = el("span"); i.type = "checkbox"; i.checked = eis.vacuum === "ja";
+    i.onchange = () => { if (i.checked) eis.vacuum = "ja"; else delete eis.vacuum; zetStaat(staatNu()); };
+    x.append(el("strong", null, t("vacVink")), el("span", "vraag-waarom", t("vacUitleg"))); l.append(i, x); return l;
   }
 
   function optieFoto(o) { return afb((o.images || [])[0] || bcAfbeeldingAci[o.id]); }
@@ -555,6 +641,8 @@
     doos.textContent = "";
     doos.className = "opties" + (stap.optionLayout === "grid-2" ? " raster-2" : "");
     const lijst = optiesVoor(stap);
+    if (stap.key === "pressure_ps") doos.append(vacuumVink());
+    if (stap.key === "type" && eis.helder === "troebel") doos.append(el("p", "let-op", t("licht")));
     if (!lijst.length) {
       const leeg = el("div", "melding");
       leeg.append(el("p", null, t("geenOpties")), contactRegel());
@@ -689,6 +777,7 @@
     const kaart = el("div", "samenvatting-kaart");
     kaart.append(el("h3", null, t("uwConfig")));
     const lijst = el("ul", "samenvatting-lijst");
+    eisRegels().forEach(([a, b]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", a), el("span", "samenvatting-waarde", b)); lijst.append(li); });
     config.steps.forEach((s) => {
       if (!keuzes[s.key]) return;
       const li = el("li", "samenvatting-item");
@@ -820,6 +909,11 @@
       const nl = inTaal("nl", o.name_i18n, o.name), de = inTaal("de", o.name_i18n, o.name);
       regels.push(inTaal("nl", s.title_i18n, s.title) + ": " + nl + (de !== nl ? "  |  ACI: " + de : "") + "  [" + o.id + "]");
     });
+    const oudeTaal = taal; taal = "nl";
+    const er = eisRegels(); taal = oudeTaal;
+    if (er.length) regels.push("", ...er.map(([a, b]) => a + ": " + b));
+    if (eis.vacuum === "ja") regels.push("Let op: er kan vacuüm ontstaan naast de bedrijfsdruk.");
+    if (eis.helder === "troebel") regels.push("Let op: donker of troebel product, verlichting meenemen in het voorstel.");
     const bc = bestelcode();
     if (bc) regels.push("", "ACI-bestelcode (ter controle): " + (bc.compleet ? bc.tekst : bc.tekst + "  (niet compleet: bij offerte bepalen)"));
     const wsArt = webshopArtikel();
@@ -978,21 +1072,23 @@
     const titelType = type || (vastType ? vastTypeNaam() : "");
     $("kop-titel").textContent = (stap.isFinal || vastType) && titelType ? t("titelType", { t: titelType }) : t("titel");
     $("alle-typen").hidden = !vastType;
-    $("stap-titel").textContent = stap.isFinal ? t("laatsteStap") : `${huidig + 1}. ${vertaal(stap.title_i18n, stap.title)}`;
+    $("stap-titel").textContent = stap.isFinal ? t("laatsteStap") : `${huidig + 1}. ${stapNaam(stap)}`;
     $("terug").hidden = huidig === 0;
-    if (stap.isFinal) tekenAanvraag(); else tekenOpties(stap);
+    if (stap.isFinal) tekenAanvraag(); else if (stap.isSit) tekenSituatie(); else tekenOpties(stap);
     tekenHeld();
     if (samen) samen.naTeken();
   }
 
   // ── Samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──────
+  const staatNu = () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), e: Object.fromEntries(Object.keys(EIS).filter((k) => eis[k]).map((k) => [k, eis[k]])), g: sitGezien, p: config.steps[huidig].key });
   function zetStaat(d) {               // alleen keuzes die hier bestaan en mogelijk zijn; de eerste die niet kan, stopt de rij
     if (!d || !Array.isArray(d.k) || !Array.isArray(d.f)) return false;
     const typen = Object.values((stapMet("type") || {}).options || {}).filter(Array.isArray).flat();
     const wil = new Map(d.k.slice(0, 40).filter((x) => Array.isArray(x) && typeof x[0] === "string" && typeof x[1] === "string"));
     vastType = typen.some((x) => x.id === d.v) ? d.v : null;
     keuzes = {}; vooraf.clear(); eis = {};
-    Object.keys(EIS).forEach((k) => { if (d.e && EIS[k].includes(d.e[k])) eis[k] = d.e[k]; });
+    Object.keys(EIS).forEach((k) => { if (d.e && eisMag(k, d.e[k])) eis[k] = d.e[k]; });
+    sitGezien = d.g === true;
     for (const s of config.steps) {
       if (s.isFinal || !wil.has(s.key)) continue;
       const o = optiesVoor(s).find((x) => x.id === wil.get(s.key) && kiesbaar(x));
@@ -1000,6 +1096,7 @@
       keuzes[s.key] = o;
       if (d.f.includes(s.key)) vooraf.add(s.key);
     }
+    vulStandaardExtras();
     const p = config.steps.findIndex((s) => s.key === d.p), eerst = config.steps.findIndex((s) => s.isFinal || (!keuzes[s.key] && !overslaan(s.key)));
     huidig = Math.max(0, p < 0 ? eerst : Math.min(p, eerst));
     teken();
@@ -1008,7 +1105,7 @@
   const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // artikel en offerte in Logic4: configurator_samen/intern.js (alleen lokaal)
     S, prijs: true, bestaand: () => { const w = webshopArtikel(); return w ? { product_id: w.id, artikelcode: w.code } : null; }, sleutel: () => JSON.stringify(keuzeIds()), body: () => ({ keuzes: keuzeIds() }),
     offerte: () => { const bc = bestelcode(); return { code: bc && bc.compleet ? bc.tekst : naamVan("type", keuzes.type.id), gesprek: samen ? samen.gesprek() : [],
-      samenvatting: config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)]) }; },
+      samenvatting: eisRegels().concat(config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)])) }; },
     uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs zodra de nieuwe ACI-prijslijst is ingelezen, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
     pdfMap: "Dashboard\\ACI\\Configuraties bij offertes",
   }) : null;
@@ -1017,16 +1114,17 @@
   function vraagKnoppen(id) {          // mogelijke antwoorden; dezelfde lijst bij de klant en bij Ebora
     if (!config) return [];
     const nu = config.steps[huidig];
-    if (id === "product") return EIS.product;
+    if (["product", "helder", "vacuum"].includes(id)) return EIS[id];
     if (id === "vervang") return nu.key === "category" && !vastType ? alleTypen().map((x) => x.id) : [];
     if (nu.key === "category" && ["k-category", "k-vorm", "k-montage"].includes(id)) return EIS[{ "k-category": "plek", "k-vorm": "vorm", "k-montage": "montage" }[id]];
     return id === "k-" + nu.key && !nu.isFinal ? optiesVoor(nu).filter(kiesbaar).map((o) => o.id) : [];
   }
   function vraagAntwoord(id, w) {
     if (!vraagKnoppen(id).includes(w)) return;
-    const nu = config.steps[huidig], k = { "k-category": "plek", "k-vorm": "vorm", "k-montage": "montage", product: "product" }[id];
+    const nu = config.steps[huidig], k = nu.key === "category" || !id.startsWith("k-") ? VRAAG_EIS[id] : undefined;
     if (id === "vervang") { vastType = w; keuzes = {}; vooraf.clear(); vulVooraf(); return teken(); }
     if (!k) return kies(nu, optiesVoor(nu).find((o) => o.id === w));
+    if (id === "vacuum") return zetEis(k, w);
     eis[k] = eis[k] === w ? undefined : w; if (!eis[k]) delete eis[k];      // nog een keer klikken = antwoord weg
     if (id === "product" && keuzes.gasket && eisReden(stapMet("gasket"), keuzes.gasket)) { delete keuzes.gasket; vooraf.delete("gasket"); wisNa("gasket"); vulStandaardExtras(); if (!keuzes.gasket) huidig = Math.min(huidig, config.steps.indexOf(stapMet("gasket"))); }
     const over = nu.key === "category" && id !== "product" ? optiesVoor(nu).filter(kiesbaar) : [];
@@ -1036,25 +1134,27 @@
   function stapVragen() {
     const s = config.steps[huidig], uit = (id) => ({ id, knoppen: vraagKnoppen(id), gekozen: (w) => w === (id === "product" ? eis.product : keuzes[s.key] && keuzes[s.key].id) });
     if (s.isFinal) return ["stuks", "wanneer", "mail"].map((id) => ({ id }));
+    if (s.isSit) return [];            // de vragen staan rechts op het scherm, bij de klant en bij Ebora
     const pak = config.steps.indexOf(stapMet("gasket")), l = [];
     const al = (id) => samen && samen.beantwoord(id);
     if (s.key === "category") {        // eerst leiding of tank, dan vorm en montage; 'weet ik niet' gaat door naar de volgende vraag
       const q = !eis.plek && !al("k-category") ? "k-category" : eis.plek !== "leiding" && !eis.vorm && !al("k-vorm") ? "k-vorm" : eis.plek !== "leiding" && eis.vorm !== "lang" && !eis.montage && !al("k-montage") ? "k-montage" : "";
       if (q) l.push(q);
     } else l.push("k-" + s.key);
-    if (!al("product") && huidig <= pak) l.push("product");
-    if (s.key === "category" && !vastType) l.push("vervang");
-    return l.map((id) => (["k-category", "k-vorm", "k-montage", "product"].includes(id) && id !== "k-" + (s.key === "category" ? "" : s.key) ? { id, knoppen: vraagKnoppen(id) } : uit(id)));
+    if (!al("product") && !eis.product && huidig <= pak) l.push("product");
+    if (!al("vacuum") && !eis.vacuum && s.key === "pressure_ps") l.push("vacuum");
+    if (!al("helder") && !eis.helder && s.key === "type") l.push("helder");
+    return l.map((id) => (["k-category", "k-vorm", "k-montage", "product", "helder", "vacuum"].includes(id) && id !== "k-" + (s.key === "category" ? "" : s.key) ? { id, knoppen: vraagKnoppen(id) } : uit(id)));
   }
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "aci", naam: "kijkglas-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!config && !$("app").hidden,
-    staat: () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), e: Object.fromEntries(Object.keys(EIS).filter((k) => eis[k]).map((k) => [k, eis[k]])), p: config.steps[huidig].key }),
-    zet: zetStaat, begin: (d) => !(d.k || []).length && !d.v && !Object.keys(d.e || {}).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
+    staat: staatNu,
+    zet: zetStaat, begin: (d) => !(d.k || []).length && !d.v && !d.g && !Object.keys(d.e || {}).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
     vragen: stapVragen, knoppen: vraagKnoppen, antwoord: vraagAntwoord,
-    terug: (id) => { const k = { "k-category": ["plek", "vorm", "montage"], "k-vorm": ["vorm"], "k-montage": ["montage"], product: ["product"] }[id]; if (k) { k.forEach((x) => delete eis[x]); teken(); } },
+    terug: (id) => { const k = { "k-category": ["plek", "vorm", "montage"], "k-vorm": ["vorm"], "k-montage": ["montage"], product: ["product"], helder: ["helder"], vacuum: ["vacuum"] }[id]; if (k) { k.forEach((x) => delete eis[x]); teken(); } },
     antwoordTekst: (w, id) => { if (EIS_TEKST.nl[w]) return eisTekst(w); const o = id === "vervang" ? alleTypen().find((x) => x.id === w) : optiesVoor(config.steps[huidig]).find((x) => x.id === w); return o ? vertaal(o.name_i18n, o.name) : w; },
     verder: () => (!config.steps[huidig].isFinal ? [] : keuzes.category && keuzes.category.id.startsWith("durchfluss") ? ["v-flow", "v-leiding", "v-filter"] : ["v-niveau", "v-druktemp", "v-veilig"]),
-    notitie: () => { const bc = bestelcode(); return [keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean); },
+    notitie: () => { const bc = bestelcode(); return eisRegels().map(([a, b]) => a + ": " + b).concat([keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean)); },
   }) : null;
 
   function vorige() {
@@ -1107,6 +1207,7 @@
       const nlErbij = (de, nl) => { if (de && nl && !(v && Object.prototype.hasOwnProperty.call(v, de))) (v || {})[de] = nl; };
       Object.values((bc && bc.stappen) || {}).forEach((d) => nlErbij(d.de, d.nl));
       Object.values(bcCatalogus).forEach((d) => { nlErbij(d.de, d.nl); if (d.regel) nlErbij(d.regel.de, d.regel.nl); });
+      c.steps.unshift({ key: "situatie", title: "Situation", icon: "sliders", isSit: true, options: [] });      // onze eigen eerste stap, geen keuze voor ACI
       config = c;
       tabel = v || {};
       correcties = k || {};
@@ -1116,8 +1217,8 @@
     }
     $("app").hidden = false;
     $("terug").addEventListener("click", vorige);
-    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
-    $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); teken(); });
+    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; sitGezien = false; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
+    $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); sitGezien = false; huidig = 0; zetDiashow(false); teken(); });
     const gevraagd = (URLP.get("type") || "").toLowerCase();
     const typeStap = stapMet("type");
     if (gevraagd && typeStap && Object.values(typeStap.options || {}).filter(Array.isArray).flat().some((x) => x.id === gevraagd)) {

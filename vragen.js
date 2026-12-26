@@ -2,9 +2,17 @@
    tip = alleen voor de medewerker. Algemene vragen: scripts/configurator_samen/vragen.js. "k-<stap>" = de stap in config.steps. */
 window.ACI_VRAGEN = {
   "product": {
-    nl: ["Welk product stroomt erdoor of zit erin?", "Het product bepaalt welk glas, welke pakking en welk materiaal geschikt zijn."], tip: "Vraag ook of het helder, donker of troebel is.",
+    nl: ["Welk product stroomt erdoor of zit erin?", "Het product bepaalt welk glas, welke pakking en welk materiaal geschikt zijn."],
     en: ["Which product flows through it or is inside it?", "The product determines which glass, gasket and material are suitable."],
     de: ["Welches Produkt fließt hindurch oder ist darin?", "Das Produkt bestimmt, welches Glas, welche Dichtung und welches Material geeignet sind."] },
+  "helder": {
+    nl: ["Is het product helder, of donker of troebel?", "Door een donker of troebel product ziet u weinig zonder extra licht."],
+    en: ["Is the product clear, or dark or cloudy?", "With a dark or cloudy product you see little without extra light."],
+    de: ["Ist das Produkt klar, oder dunkel oder trüb?", "Bei einem dunklen oder trüben Produkt sieht man ohne zusätzliches Licht wenig."] },
+  "vacuum": {
+    nl: ["Kan er ook vacuüm ontstaan?", "Niet elk kijkglas kan zowel tegen druk als tegen vacuüm."], tip: "Dat gebeurt ook bij leegpompen, of als een tank na stomen afkoelt.",
+    en: ["Can a vacuum also occur?", "Not every sight glass can withstand both pressure and vacuum."],
+    de: ["Kann auch Vakuum entstehen?", "Nicht jedes Schauglas hält sowohl Druck als auch Vakuum aus."] },
   "k-category": {
     nl: ["Wilt u in een leiding kijken of in een tank?", "Voor een leiding en voor een tank zijn er verschillende kijkglazen."],
     en: ["Do you want to look into a pipe or into a tank?", "There are different sight glasses for pipes and for tanks."],
@@ -22,7 +30,7 @@ window.ACI_VRAGEN = {
     en: ["Are you replacing an existing ACI sight glass? Which type is it?", "Then only the choices that belong to that type remain."],
     de: ["Ersetzen Sie ein vorhandenes ACI-Schauglas? Welcher Typ ist es?", "Dann bleiben nur die Auswahlmöglichkeiten übrig, die zu diesem Typ gehören."] },
   "k-pressure_ps": {
-    nl: ["Wat is de hoogste druk, ook bij een drukstoot?", "Het kijkglas moet die piek aankunnen, niet alleen de normale druk."], tip: "Vraag ook of er vacuüm kan ontstaan.",
+    nl: ["Wat is de hoogste druk, ook bij een drukstoot?", "Het kijkglas moet die piek aankunnen, niet alleen de normale druk."],
     en: ["What is the highest pressure, including pressure surges?", "The sight glass must withstand that peak, not only the normal pressure."],
     de: ["Wie hoch ist der höchste Druck, auch bei einem Druckstoß?", "Das Schauglas muss diese Spitze aushalten, nicht nur den normalen Druck."] },
   "k-temperature": {
