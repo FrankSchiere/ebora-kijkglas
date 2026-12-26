@@ -49,3 +49,4 @@ p.code-uit { margin: 8px 0 0; color: #b4233c; font-size: .9rem; } p.code-uit:emp
 @media (max-width: 760px) { .keus-kolommen { grid-template-columns: 1fr; } .keus-hoofd { align-items: flex-start; } .keus-foto, .keus-top .keus-foto { width: 72px; height: 72px; } }
 .keus-tekst .model-meta { font-size: .82rem; color: var(--zacht); } .raster-2 > .code-vak, .raster-2 > .prijs-noot { grid-column: 1 / -1; }
 .keus-achter { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--primair-zacht); font-size: .88rem; line-height: 1.45; color: var(--donker); }      /* waarom niet bovenaan (Frank 26-12) */
+.keus-gelijk { grid-column: 1 / -1; margin: 0; font-weight: 600; color: var(--donker); }

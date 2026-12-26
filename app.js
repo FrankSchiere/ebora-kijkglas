@@ -68,7 +68,7 @@
       bel: "Bel", ofMail: "of mail", mail: "Mail",
       uwConfig: "Uw configuratie", code: "ACI-bestelcode", nietMogelijk: "Niet mogelijk door uw keuze", werksstandaard: "Werksstandaard", standaardKeuze: "Standaard", meestVerkocht: "Meest verkocht", alleenBij: "Alleen bij", voorafGekozen: "De standaardkeuze is al geselecteerd. Klik op uw keuze om verder te gaan.", bestellen: "Direct bestellen", inWebshop: "Dit kijkglas staat in onze webshop (art. {c}).", apart: "Toebehoren, apart te offreren", codeControle: "ter controle", codeOpen: "wordt bij de offerte bepaald", prijs: "Prijs:", prijsAanvraag: "Wordt op aanvraag berekend",
       resKop: "Reserveglas meebestellen?", resUitleg: "Glas kan breken en slijt door gebruik. Met een reserveglas op voorraad kunt u het meteen vervangen.", resZit: "In dit kijkglas zitten {n} glazen.", resVe: "Dit glas gaat per {n} stuks.", resJa: "Ja, {n} erbij", resNee: "Toch geen reserveglas", resKort: "Reserveglas", stuk: "stuk", stuks: "stuks", resMeer: "Meer reserveglazen", resMinder: "Minder reserveglazen",
-      aZwaar: "Zwaarder uitgevoerd, tot {n} bar, en daardoor meestal duurder", aShop: "Staat niet in onze webshop, dus alleen op aanvraag", aApart: "Alleen voor een bijzondere toepassing", aVac: "Speciaal voor vacuüm, dat is hier niet gevraagd", aPak: "De pakkingen zijn minder goed bestand tegen {m}", aNietHyg: "Geen hygiënische uitvoering", aHyg: "Hygiënische uitvoering, dat is hier niet nodig", aLang: "Langwerpig, terwijl een rond kijkglas vaak genoeg is", aGlas: "Niet leverbaar met het glas dat hier het beste werkt", aBescherm: "Het glas is niet te beschermen tegen uw product", aBuis: "Glazen buis: bij een brandbaar product liever een ander type",
+      aZwaar: "Zwaarder uitgevoerd, tot {n} bar, en daardoor meestal duurder", aApart: "Alleen voor een bijzondere toepassing", aVac: "Speciaal voor vacuüm, dat is hier niet gevraagd", aPak: "De pakkingen zijn minder goed bestand tegen {m}", aNietHyg: "Geen hygiënische uitvoering", aHyg: "Hygiënische uitvoering, dat is hier niet nodig", aLang: "Langwerpig, terwijl een rond kijkglas vaak genoeg is", aGlas: "Niet leverbaar met het glas dat hier het beste werkt", aBescherm: "Het glas is niet te beschermen tegen uw product", aBuis: "Glazen buis: bij een brandbaar product liever een ander type",
       prijsNoot: "De prijs ontvangt u in de vorm van een persoonlijke, kosteloze offerte van ons.",
       aanvraagTitel: "Aanvraag versturen",
       aanvraagIntro: "Verstuur nu uw aanvraag en ontvang snel een persoonlijke, kosteloze en vrijblijvende offerte van ons.",
@@ -94,7 +94,7 @@
       bel: "Rufen Sie an:", ofMail: "oder schreiben Sie an", mail: "Schreiben Sie an",
       uwConfig: "Ihre Konfiguration", code: "ACI-Bestellcode", nietMogelijk: "Nicht möglich wegen Ihrer Auswahl", werksstandaard: "Werksstandard", standaardKeuze: "Standard", meestVerkocht: "Meistverkauft", alleenBij: "Nur bei", voorafGekozen: "Die Standardauswahl ist bereits markiert. Klicken Sie auf Ihre Auswahl, um fortzufahren.", bestellen: "Direkt bestellen", inWebshop: "Dieses Schauglas finden Sie in unserem Webshop (Art. {c}).", apart: "Zubehör, separat angeboten", codeControle: "zur Kontrolle", codeOpen: "wird im Angebot festgelegt", prijs: "Preis:", prijsAanvraag: "Wird nach Anfrage kalkuliert",
       resKop: "Ersatzglas mitbestellen?", resUitleg: "Glas kann brechen und verschleißt im Betrieb. Mit einem Ersatzglas auf Lager können Sie es sofort austauschen.", resZit: "Diese Armatur enthält {n} Gläser.", resVe: "Dieses Glas gibt es in Packungen zu {n} Stück.", resJa: "Ja, {n} dazu", resNee: "Doch kein Ersatzglas", resKort: "Ersatzglas", stuk: "Stück", stuks: "Stück", resMeer: "Mehr Ersatzgläser", resMinder: "Weniger Ersatzgläser",
-      aZwaar: "Mit bis zu {n} bar schwerer gebaut und dadurch meist teurer", aShop: "Nicht in unserem Webshop, also nur auf Anfrage", aApart: "Nur für eine besondere Anwendung", aVac: "Speziell für Vakuum, das ist hier nicht gefragt", aPak: "Die Dichtungen sind weniger beständig gegen {m}", aNietHyg: "Keine hygienische Ausführung", aHyg: "Hygienische Ausführung, das ist hier nicht nötig", aLang: "Länglich, obwohl ein rundes Schauglas oft genügt", aGlas: "Nicht mit dem Glas lieferbar, das hier am besten passt", aBescherm: "Das Glas lässt sich nicht vor Ihrem Produkt schützen", aBuis: "Glasrohr: bei einem brennbaren Produkt lieber ein anderer Typ",
+      aZwaar: "Mit bis zu {n} bar schwerer gebaut und dadurch meist teurer", aApart: "Nur für eine besondere Anwendung", aVac: "Speziell für Vakuum, das ist hier nicht gefragt", aPak: "Die Dichtungen sind weniger beständig gegen {m}", aNietHyg: "Keine hygienische Ausführung", aHyg: "Hygienische Ausführung, das ist hier nicht nötig", aLang: "Länglich, obwohl ein rundes Schauglas oft genügt", aGlas: "Nicht mit dem Glas lieferbar, das hier am besten passt", aBescherm: "Das Glas lässt sich nicht vor Ihrem Produkt schützen", aBuis: "Glasrohr: bei einem brennbaren Produkt lieber ein anderer Typ",
       prijsNoot: "Den Endpreis erhalten Sie in Form eines individuellen und kostenlosen Angebots von uns.",
       aanvraagTitel: "Anfrage senden",
       aanvraagIntro: "Senden Sie jetzt Ihre Anfrage und erhalten Sie zeitnah ein individuelles, kostenloses und unverbindliches Angebot von uns.",
@@ -120,7 +120,7 @@
       bel: "Call", ofMail: "or email", mail: "Email",
       uwConfig: "Your configuration", code: "ACI order code", nietMogelijk: "Not possible due to your selection", werksstandaard: "Factory standard", standaardKeuze: "Standard", meestVerkocht: "Best seller", alleenBij: "Only with", voorafGekozen: "The standard choice is already selected. Click your choice to continue.", bestellen: "Order now", inWebshop: "This sight glass is available in our webshop (item {c}).", apart: "Accessory, quoted separately", codeControle: "for verification", codeOpen: "determined in the quotation", prijs: "Price:", prijsAanvraag: "Calculated on request",
       resKop: "Add spare glass to your order?", resUitleg: "Glass can break and wears in use. With a spare glass in stock you can replace it straight away.", resZit: "This sight glass contains {n} glasses.", resVe: "This glass is sold in packs of {n}.", resJa: "Yes, add {n}", resNee: "No spare glass after all", resKort: "Spare glass", stuk: "piece", stuks: "pieces", resMeer: "More spare glasses", resMinder: "Fewer spare glasses",
-      aZwaar: "Heavier design, up to {n} bar, and therefore usually more expensive", aShop: "Not in our web shop, so on request only", aApart: "Only for a special application", aVac: "Specially for vacuum, which was not asked for", aPak: "The gaskets are less resistant to {m}", aNietHyg: "Not a hygienic version", aHyg: "Hygienic version, which is not needed here", aLang: "Oblong, while a round sight glass is often enough", aGlas: "Not available with the glass that works best here", aBescherm: "The glass cannot be protected against your product", aBuis: "Glass tube: with a flammable product we prefer another type",
+      aZwaar: "Heavier design, up to {n} bar, and therefore usually more expensive", aApart: "Only for a special application", aVac: "Specially for vacuum, which was not asked for", aPak: "The gaskets are less resistant to {m}", aNietHyg: "Not a hygienic version", aHyg: "Hygienic version, which is not needed here", aLang: "Oblong, while a round sight glass is often enough", aGlas: "Not available with the glass that works best here", aBescherm: "The glass cannot be protected against your product", aBuis: "Glass tube: with a flammable product we prefer another type",
       prijsNoot: "You will receive the final price as a personal, free quotation from us.",
       aanvraagTitel: "Send request",
       aanvraagIntro: "Send your request now and promptly receive a personal, free and non-binding quotation from us.",
@@ -719,10 +719,10 @@
     const extra = Object.values(bcExtra[o.id] || {}).flat(), b = bescherming(), heeft = b === "fep" ? extra.some((x) => x.startsWith("fep")) : extra.some((x) => x.startsWith("glimmer")) || stapMet("glass").options.some((g) => g.id.endsWith("mit-glimmer") && ((g.visibleWhen || {}).type || []).includes(o.id));
     if (b) vw.push(t(heeft ? (b === "fep" ? "advFep" : "advMica") : "glasBescherm")); else if (e.product && X.oordeel(e.product, "glas") === 1) vw.push(t("glasBescherm"));
     const metWisser = e.vuil === "ja" && wisserMag() && extra.includes("ptfe-wischer"), sproei = e.vuil === "ja" && !wisserMag() && b !== "mica" && extra.some((x) => /^sv\d$/.test(x)); if (metWisser) plus.unshift("wisser"); else if (sproei) plus.unshift("sproeier"); else if (e.vuil === "ja") min.push("geenwisser");
-    // volgorde: zo min mogelijk zwaarder dan nodig, geen bijzondere uitvoering als dat niet gevraagd is, liever uit de webshop
+    // volgorde: zo min mogelijk zwaarder dan nodig, geen bijzondere uitvoering als dat niet gevraagd is; alleen techniek, de webshop telt niet mee (Frank 26-12)
     const nodig = Math.max(e.druk ? barVan(e.druk) : 6, 0.5), voedsel = X.medium(e.product) && X.medium(e.product).voedsel;
     const vraagGlas = ["helder", "troebel"].includes(e.helder), med = X.medium(e.product), bar = String(pmax).replace(".", taal === "en" ? "." : ",");
-    const deel = [["zwaar", Math.max(0, Math.log2(Math.max(pmax, 0.5) / nodig)) * 0.4, t("aZwaar", { n: bar })], ["shop", inShop ? 0 : 0.8, t("aShop")], ["apart", kn.apart ? 3 : 0, kn.min.find((x) => x.startsWith("alleen")) ? tekst(kn.min.find((x) => x.startsWith("alleen"))) : t("aApart")],
+    const deel = [["zwaar", Math.max(0, Math.log2(Math.max(pmax, 0.5) / nodig)) * 0.4, t("aZwaar", { n: bar })], ["apart", kn.apart ? 3 : 0, kn.min.find((x) => x.startsWith("alleen")) ? tekst(kn.min.find((x) => x.startsWith("alleen"))) : t("aApart")],
       ["vac", VACUUM_BAR[o.id] && e.vacuum !== "ja" ? 2 : 0, t("aVac")], ["pak", e.product && best === 1 ? 1 : 0, e.product ? t("aPak", { m: X.inZin(e.product) }) : ""], ["licht", e.helder === "troebel" && min.includes("enkelglas") ? 0.6 : 0, tekst("enkelglas")],
       ["hyg", voedsel ? (kn.hygienisch ? 0 : 1.5) : kn.hygienisch ? 1 : 0, t(voedsel ? "aNietHyg" : "aHyg")], ["laag", !e.druk ? (pmax < 1 ? 0.8 : pmax < 6 ? 0.5 : 0) : 0, tekst(pmax < 1 ? "drukloos" : "lagedruk")], ["lang", !e.vorm && cat.startsWith("laengs") ? 0.6 : 0, t("aLang")],
       ["glas", glas ? 0 : 0.3, vraagGlas ? t("aGlas") : ""], ["bescherm", b && !heeft ? 0.6 : 0, t("aBescherm")], ["vuil", e.vuil === "ja" && !metWisser && !sproei ? 0.6 : 0, tekst("geenwisser")], ["buis", med && med.brandbaar && min.includes("buis") ? 0.8 : 0, t("aBuis")]];      // brandbaar: liever geen glazen buis
@@ -734,12 +734,28 @@
     Object.entries(stapMet("type").options).forEach(([cat, l]) => { if (Array.isArray(l)) l.forEach((o) => { const r = typeOordeel(o, cat); if (r) uit.push(r); }); });
     return uit.sort((a, b) => a.straf - b.straf || a.pmax - b.pmax);
   }
+  // alleen lokaal: ligt er iets dat bij deze antwoorden past? null = voldoet niet, anders aandachtspunten
+  function voorraadPast(a) {
+    const c = leesCode(a.code), e = eisBekend(), uit = []; if (!c) return null;
+    const vak = Object.entries(stapMet("type").options).find(([, l]) => Array.isArray(l) && l.some((o) => o.id === c.type)); if (!vak) return null;
+    const o = vak[1].find((x) => x.id === c.type), r = typeOordeel(o, vak[0]), w = c.wens, maat = maatVoor(o.id, (o.visibleWhen || {}).nominal_size || []); if (!r) return null;
+    if (maat && w.nominal_size && !w.nominal_size.some((x) => maat.includes(x))) return null;
+    if (e.druk && w.pressure_ps && !w.pressure_ps.some((x) => barVan(x) >= barVan(e.druk))) return null;
+    const bij = { type: o, category: { id: vak[0] }, temperature: e.temp ? { id: e.temp } : null };
+    for (const k of ["gasket", "glass"]) {
+      if (!w[k]) continue; const mag = w[k].filter((id) => bestendig(k, id) !== 0 && stapMet(k).options.some((x) => x.id === id && klopt(x, bij, false))); if (!mag.length) return null;
+      if (mag.every((id) => bestendig(k, id) === 1)) uit.push(X.t("mits", { m: X.inZin(e.product) }) + " (" + naamVan(k, mag[0]) + ")");
+    }
+    if (e.druk && !w.pressure_ps) uit.push("de drukklasse staat niet in de code, op het typeplaatje nakijken");
+    return uit;
+  }
   function tekenAdvies() {
+    if (S.intern && window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.toon({ past: voorraadPast, kies: (a) => openInvoer(a.code) });
     const doos = $("opties"), l = adviesLijst(), rij = el("div", "advies-links"); doos.textContent = ""; doos.className = "opties";
     rij.append(X.knop("link-knop", X.t("wijzig"), () => { huidig = 0; teken(); }), X.knop("link-knop", t("alleTypen").replace("← ", ""), () => { adviesGezien = true; verderNa(); }));
     doos.append(rij);
     if (!l.length) { const m = el("div", "melding"); m.append(el("p", null, t("geenOpties")), contactRegel()); doos.append(m); return; }
-    X.advies(doos, l.slice(0, 8).map((r, n) => ({ achter: n ? X.achter(r, l[0]) : null, titel: vertaal(r.o.name_i18n, r.o.name), oms: vertaal(r.o.description_i18n), foto: optieFoto(r.o), plus: r.plus, min: r.min, voorwaarden: r.vw,
+    X.advies(doos, l.slice(0, 8).map((r, n) => ({ top: X.evenGoed(r, l[0]), achter: n ? X.achter(r, l[0]) : null, titel: vertaal(r.o.name_i18n, r.o.name), oms: vertaal(r.o.description_i18n), foto: optieFoto(r.o), plus: r.plus, min: r.min, voorwaarden: r.vw,
       meta: naamVan("category", r.cat) + " · " + naamVan("pressure_ps", stapMet("pressure_ps").options.filter((d) => barVan(d.id) <= r.pmax && d.id !== "vakuum").sort((a, b) => barVan(b.id) - barVan(a.id))[0].id) + " · " + naamVan("temperature", "bis-" + r.tmax + "-c"),
       kies: () => { vastType = r.o.id; viaAdvies = true; keuzes = {}; vooraf.clear(); verderNa(); } })));
     if (eisBekend().product) doos.append(el("p", "prijs-noot", X.t("bron")));
@@ -1382,6 +1398,7 @@
   }
 
   function teken() {
+    if (window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.weg();
     const stap = config.steps[huidig];
     tekenStappen();
     tekenBestelcode();
