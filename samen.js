@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "e8b36fd98e", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "bde0c76601", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
@@ -209,7 +209,7 @@ window.EBORA_VRAGEN = {
    bestelcode invullen. Gebruik: const X = window.EBORA_EXTRA({ taal: () => taal, prefix: "KG", tabel, codePh, open(tekst) -> "" of foutmelding }).
    - X.media(data): lijst uit data/media.json (media_bestendig.py); X.zoekvak(nu, kies), X.medium(id), X.oordeel(id, materiaal) 0/1/2
    - X.schrijver() / X.lezer(code): bits van de referentie, in de vaste volgorde van de tabel (configurator_kenmerk.py)
-   - X.advies(doos, lijst): [{titel, oms, foto, meta, plus, min, voorwaarden, kies}], beste eerst
+   - X.advies(doos, lijst): [{titel, oms, foto, meta, plus, min, voorwaarden, achter, kies}], beste eerst; achter = X.achter(x, eerste): redenen waarom hij niet bovenaan staat
    - X.codeVak(), X.kenmerkRegel(code) */
 window.EBORA_EXTRA = function (o) {
   "use strict";
@@ -217,16 +217,19 @@ window.EBORA_EXTRA = function (o) {
   const TEKST = {
     nl: { zoek: "Zoek uw product, bijvoorbeeld melk of diesel", zoekLeeg: "Niet gevonden. Kies wat er het meest op lijkt, of mail ons.", anders: "Ander product kiezen", goed: "Goed bestand tegen {m}", mits: "Onder voorwaarden bij {m}", niet: "Niet geschikt voor {m}",
       bron: "Of een materiaal tegen uw product kan, is een indicatie van Ebora. Laat het bij agressieve producten altijd toetsen.", voedsel: "Bij voeding is voor de afdichting een voedselverklaring nodig. Vermeld dit in uw aanvraag.", onsAdvies: "Ons advies", waarom: "Waarom deze?", min: "Nadelen",
+      achter: "Waarom niet bovenaan?", duurder: "Duurder: {d} meer", goedkoper: "Wel {d} goedkoper", gelijk: "Vrijwel gelijkwaardig aan ons advies",
       voorwaarden: "Alleen onder deze voorwaarden", rest: "Andere mogelijkheden, in onze volgorde van voorkeur", kies: "Kies {s}", wijzig: "Situatie wijzigen", codeVraag: "Hebt u al een bestelcode of referentie?", codeKnop: "Openen", codeFout: "Deze code herkennen wij niet. Controleer de code.",
       codeDeel: "Nog niet compleet: kies wat er ontbreekt.", kenmerk: "Referentie", uitleg: "Bewaar deze referentie om later met deze keuzes verder te gaan.", kopieer: "Kopieer referentie", gekopieerd: "Gekopieerd", product: "Product", fout: "Deze referentie klopt niet. Controleer de letters en cijfers; de O, 0, I en 1 komen er niet in voor.",
       oud: "Deze referentie bevat een keuze die niet meer leverbaar is. De rest is overgenomen." },
     en: { zoek: "Search your product, for example milk or diesel", zoekLeeg: "Not found. Choose the closest match, or mail us.", anders: "Choose another product", goed: "Resists {m} well", mits: "Conditional with {m}", niet: "Not suitable for {m}",
       bron: "Whether a material can withstand your product is an indication by Ebora. With aggressive products, always have it checked.", voedsel: "For food, the seal needs a declaration for food contact. Mention this in your request.", onsAdvies: "Our advice", waarom: "Why this one?", min: "Disadvantages",
+      achter: "Why not at the top?", duurder: "More expensive: {d} more", goedkoper: "But {d} cheaper", gelijk: "Practically equal to our advice",
       voorwaarden: "Only under these conditions", rest: "Other options, in our order of preference", kies: "Choose {s}", wijzig: "Change situation", codeVraag: "Do you already have an order code or reference?", codeKnop: "Open", codeFout: "We do not recognise this code. Please check it.",
       codeDeel: "Not complete yet: choose what is missing.", kenmerk: "Reference", uitleg: "Keep this reference to continue with these choices later.", kopieer: "Copy reference", gekopieerd: "Copied", product: "Product", fout: "This reference is not correct. Check the letters and digits; O, 0, I and 1 are never used.",
       oud: "This reference contains a choice that is no longer available. The rest has been restored." },
     de: { zoek: "Suchen Sie Ihr Produkt, zum Beispiel Milch oder Diesel", zoekLeeg: "Nicht gefunden. Wählen Sie das ähnlichste Produkt oder mailen Sie uns.", anders: "Anderes Produkt wählen", goed: "Gut beständig gegen {m}", mits: "Bedingt geeignet für {m}", niet: "Nicht geeignet für {m}",
       bron: "Ob ein Werkstoff Ihrem Produkt standhält, ist ein Richtwert von Ebora. Bei aggressiven Produkten bitte immer prüfen lassen.", voedsel: "Bei Lebensmitteln braucht die Dichtung eine Konformitätserklärung. Bitte in der Anfrage angeben.", onsAdvies: "Unsere Empfehlung", waarom: "Warum diese?", min: "Nachteile",
+      achter: "Warum nicht ganz oben?", duurder: "Teurer: {d} mehr", goedkoper: "Aber {d} günstiger", gelijk: "Nahezu gleichwertig mit unserer Empfehlung",
       voorwaarden: "Nur unter diesen Bedingungen", rest: "Weitere Möglichkeiten, in unserer Reihenfolge", kies: "{s} wählen", wijzig: "Situation ändern", codeVraag: "Haben Sie schon einen Bestellcode oder eine Referenz?", codeKnop: "Öffnen", codeFout: "Diesen Code erkennen wir nicht. Bitte prüfen Sie ihn.",
       codeDeel: "Noch nicht vollständig: Bitte wählen Sie, was fehlt.", kenmerk: "Referenz", uitleg: "Bewahren Sie diese Referenz auf, um später mit dieser Auswahl weiterzumachen.", kopieer: "Referenz kopieren", gekopieerd: "Kopiert", product: "Produkt", fout: "Diese Referenz stimmt nicht. Prüfen Sie Buchstaben und Ziffern; O, 0, I und 1 kommen nicht vor.",
       oud: "Diese Referenz enthält eine Auswahl, die nicht mehr lieferbar ist. Der Rest wurde übernommen." },
@@ -294,6 +297,13 @@ window.EBORA_EXTRA = function (o) {
   const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "keus-regel keus-" + cls); r.append(el("span", "keus-teken", teken), el("span", null, x)); return r; });
   const vwBlok = (l) => { if (!l.length) return []; const v = el("div", "keus-voorwaarden"); v.append(el("span", "keus-kop", t("voorwaarden") + ":"), ...regels("min", "!", l)); return [v]; };
   const beeld = (x, cls) => { const m = el("div", cls), i = el("img"); i.src = x.foto; i.alt = ""; i.loading = "lazy"; m.append(i); return m; };
+  // waarom staat dit niet bovenaan (Frank 26-12)? deel = [[sleutel, strafpunten, reden]]: dezelfde punten die de volgorde bepalen
+  const som = (deel) => deel.reduce((n, d) => n + d[1], 0);
+  function achter(x, top) {            // de zwaarste redenen eerst, hoogstens drie
+    const l = x.deel.map(([k, v, tekst]) => [v - (top.deel.find((d) => d[0] === k) || [0, 0])[1], tekst]).filter((d) => d[0] > 0.02 && d[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((d) => d[1]);
+    return l.length ? l : [t("gelijk")];
+  }
+  const achterBlok = (l) => { if (!l || !l.length) return []; const v = el("div", "keus-achter"); v.append(el("strong", null, t("achter")), " " + l.join(". ") + "."); return [v]; };
   function advies(doos, l) {
     l.forEach((x, n) => {
       if (n === 1) doos.append(el("div", "groep", t("rest")));
@@ -305,11 +315,11 @@ window.EBORA_EXTRA = function (o) {
       const kol = el("div", "keus-kolommen"), a = el("div"), b = el("div");
       if (!n) { a.append(el("h4", null, t("waarom"))); if (x.min.length) b.append(el("h4", null, t("min"))); }
       a.append(...regels("plus", n ? "+" : "✓", x.plus.slice(0, n ? 2 : 6))); b.append(...regels("min", "−", x.min.slice(0, n ? 2 : 6)));
-      kol.append(a, b); k.append(kol, ...vwBlok(x.voorwaarden), knop(n ? "keus-kies" : "knop-verder", t("kies", { s: x.kort || x.titel }), x.kies));
+      kol.append(a, b); k.append(...(n ? achterBlok(x.achter) : []), kol, ...vwBlok(x.voorwaarden), knop(n ? "keus-kies" : "knop-verder", t("kies", { s: x.kort || x.titel }), x.kies));
       doos.append(k);
     });
   }
-  return { t, lijst: (n) => o.tabel.lijst[n] || [], tabel(d) { if (d && d.lijst) o.tabel = d; }, media(d) { lijst = d.media || []; klasse = d.klasse || {}; }, alle: () => lijst, medium, naam, inZin, oordeel, zoekvak, schrijver, lezer, lijkt, kenmerkRegel, codeVak, advies, knop };
+  return { t, lijst: (n) => o.tabel.lijst[n] || [], tabel(d) { if (d && d.lijst) o.tabel = d; }, media(d) { lijst = d.media || []; klasse = d.klasse || {}; }, alle: () => lijst, medium, naam, inZin, oordeel, zoekvak, schrijver, lezer, lijkt, kenmerkRegel, codeVak, advies, som, achter, knop };
 };
 
 /* Samen kijken voor alle Ebora-configuratoren (Frank 26-12-2026): klant en medewerker doorlopen samen de stappen.
