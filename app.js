@@ -60,7 +60,7 @@
       offlineTitel: "Tijdelijk niet beschikbaar", offlineTekst: "De kijkglas-configurator wordt bijgewerkt. Wij helpen u graag persoonlijk verder.",
       voet: "Productgegevens: ACI Industriearmaturen GmbH",
       situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", geenType: "Nee, of type niet bekend",
-      vacVink: "Er kan ook vacuüm ontstaan", vacUitleg: "Naast de hoogste druk. Kijkglazen die niet tegen vacuüm kunnen, vallen dan af.", vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
+      vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
     },
     de: {
       paginatitel: "Schauglas-Konfigurator — Ebora", titel: "Schauglas-Konfigurator", distributeur: "Vertriebspartner von", sub: "Konfigurieren Sie Ihr individuelles Schauglas nach Maß", alleTypen: "← Alle Schaugläser anzeigen",
@@ -84,7 +84,7 @@
       offlineTitel: "Vorübergehend nicht verfügbar", offlineTekst: "Der Schauglas-Konfigurator wird aktualisiert. Gerne helfen wir Ihnen persönlich weiter.",
       voet: "Produktdaten: ACI Industriearmaturen GmbH",
       situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", geenType: "Nein, oder Typ nicht bekannt",
-      vacVink: "Es kann auch Vakuum entstehen", vacUitleg: "Zusätzlich zum höchsten Druck. Schaugläser, die kein Vakuum aushalten, fallen dann weg.", vacNiet: "Keine Standardausführung, die auch Vakuum aushält", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
+      vacNiet: "Keine Standardausführung, die auch Vakuum aushält", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
     },
     en: {
       paginatitel: "Sight glass configurator — Ebora", titel: "Sight glass configurator", distributeur: "Distributor of", sub: "Configure your custom sight glass", alleTypen: "← View all sight glasses",
@@ -108,7 +108,7 @@
       offlineTitel: "Temporarily unavailable", offlineTekst: "The sight glass configurator is being updated. We are happy to help you personally.",
       voet: "Product data: ACI Industriearmaturen GmbH",
       situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", geenType: "No, or type unknown",
-      vacVink: "A vacuum can also occur", vacUitleg: "In addition to the highest pressure. Sight glasses that cannot withstand vacuum are then removed.", vacNiet: "No standard version that also withstands vacuum", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
+      vacNiet: "No standard version that also withstands vacuum", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
     },
   };
 
@@ -541,11 +541,6 @@
     vulStandaardExtras(); teken();
     document.querySelector(".configpaneel").scrollTop = 0;
   }
-  function vacuumVink() {              // bij de bedrijfsdruk: vacuüm kan er altijd bij
-    const l = el("label", "vacuum-vink"), i = el("input"), x = el("span"); i.type = "checkbox"; i.checked = eis.vacuum === "ja";
-    i.onchange = () => { if (i.checked) eis.vacuum = "ja"; else delete eis.vacuum; zetStaat(staatNu()); };
-    x.append(el("strong", null, t("vacVink")), el("span", "vraag-waarom", t("vacUitleg"))); l.append(i, x); return l;
-  }
 
   function optieFoto(o) { return afb((o.images || [])[0] || bcAfbeeldingAci[o.id]); }
 
@@ -641,7 +636,6 @@
     doos.textContent = "";
     doos.className = "opties" + (stap.optionLayout === "grid-2" ? " raster-2" : "");
     const lijst = optiesVoor(stap);
-    if (stap.key === "pressure_ps") doos.append(vacuumVink());
     if (stap.key === "type" && eis.helder === "troebel") doos.append(el("p", "let-op", t("licht")));
     if (!lijst.length) {
       const leeg = el("div", "melding");
@@ -1142,7 +1136,6 @@
       if (q) l.push(q);
     } else l.push("k-" + s.key);
     if (!al("product") && !eis.product && huidig <= pak) l.push("product");
-    if (!al("vacuum") && !eis.vacuum && s.key === "pressure_ps") l.push("vacuum");
     if (!al("helder") && !eis.helder && s.key === "type") l.push("helder");
     return l.map((id) => (["k-category", "k-vorm", "k-montage", "product", "helder", "vacuum"].includes(id) && id !== "k-" + (s.key === "category" ? "" : s.key) ? { id, knoppen: vraagKnoppen(id) } : uit(id)));
   }

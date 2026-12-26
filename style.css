@@ -305,4 +305,3 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .bereik-suggesties button:focus-visible, .knop-verder:focus-visible { outline: 3px solid var(--primair); outline-offset: 2px; }
 .knop-verder { align-self: flex-start; background: var(--primair); color: #fff; border: 0; padding: 14px 26px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; } .knop-verder:hover { background: #0d5f99; }
 .let-op { background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 10px 0 0; } .opties > .let-op { grid-column: 1 / -1; margin: 0; }
-.vacuum-vink { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border: 1px solid var(--primair); border-radius: 14px; background: var(--primair-zacht); cursor: pointer; } .vacuum-vink input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--primair); flex: none; }
