@@ -262,6 +262,8 @@ window.ACI_SOORT = {
 };
 // Hoogste druk in bar per aansluitmaat (rij PS in het datablad): bij grotere maten mag er minder druk op. Niet genoemd = de grens van het type geldt.
 window.ACI_PS = {
+  // met wisser SGW zit er een gat in het glas: veel minder druk. Glas en grens uit ACI's prijslijst 320 en SGW (08/2025).
+  "typ-320+wisser": { "dn-50": 8, "dn-80": 5, "dn-100": 5, "dn-125": 8, "dn-150": 5, "dn-200": 4, "dn-250": 4, "dn-300": 4 },
   "typ-620": { "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 10, "dn-80": 10, "dn-100": 10, "dn-125": 8, "dn-150": 7, "dn-200": 5 },
   "typ-620a": { "nps-1-2": 16, "nps-3-4": 16, "nps-1": 16, "nps-1-1-2": 16, "nps-2": 16, "nps-3": 10, "nps-4": 10, "nps-6": 7, "nps-8": 5 },
   "typ-640": { "dn-10": 16, "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 16, "dn-80": 16, "dn-100": 16, "dn-125": 16, "dn-150": 16, "dn-200": 16, "dn-250": 10, "dn-300": 10, "dn-350": 10, "dn-400": 10, "dn-450": 10, "dn-500": 10 },
