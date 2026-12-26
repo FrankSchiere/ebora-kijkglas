@@ -67,7 +67,7 @@
       geenOpties: "Met deze keuzes is er geen standaarduitvoering. Wij denken graag mee over een oplossing op maat.",
       bel: "Bel", ofMail: "of mail", mail: "Mail",
       uwConfig: "Uw configuratie", code: "ACI-bestelcode", nietMogelijk: "Niet mogelijk door uw keuze", werksstandaard: "Werksstandaard", standaardKeuze: "Standaard", meestVerkocht: "Meest verkocht", alleenBij: "Alleen bij", voorafGekozen: "De standaardkeuze is al geselecteerd. Klik op uw keuze om verder te gaan.", bestellen: "Direct bestellen", inWebshop: "Dit kijkglas staat in onze webshop (art. {c}).", apart: "Toebehoren, apart te offreren", codeControle: "ter controle", codeOpen: "wordt bij de offerte bepaald", prijs: "Prijs:", prijsAanvraag: "Wordt op aanvraag berekend",
-      resKop: "Reserveglas meebestellen?", resUitleg: "Glas kan breken en slijt door gebruik. Met een reserveglas op voorraad kunt u het meteen vervangen.", resZit: "In dit kijkglas zitten {n} glazen.", resVe: "Dit glas gaat per {n} stuks.", resOpen: "De kleinste bestelhoeveelheid staat in uw offerte.", resMaat: "Wij zoeken de juiste maat voor u uit.", resJa: "Ja, {n} erbij", resNee: "Toch geen reserveglas", resKort: "Reserveglas", stuk: "stuk", stuks: "stuks", resPast: "passend bij dit kijkglas", resMeer: "Meer reserveglazen", resMinder: "Minder reserveglazen",
+      resKop: "Reserveglas meebestellen?", resUitleg: "Glas kan breken en slijt door gebruik. Met een reserveglas op voorraad kunt u het meteen vervangen.", resZit: "In dit kijkglas zitten {n} glazen.", resVe: "Dit glas gaat per {n} stuks.", resJa: "Ja, {n} erbij", resNee: "Toch geen reserveglas", resKort: "Reserveglas", stuk: "stuk", stuks: "stuks", resMeer: "Meer reserveglazen", resMinder: "Minder reserveglazen",
       prijsNoot: "De prijs ontvangt u in de vorm van een persoonlijke, kosteloze offerte van ons.",
       aanvraagTitel: "Aanvraag versturen",
       aanvraagIntro: "Verstuur nu uw aanvraag en ontvang snel een persoonlijke, kosteloze en vrijblijvende offerte van ons.",
@@ -92,7 +92,7 @@
       geenOpties: "Für diese Auswahl gibt es keine Standardausführung. Gerne finden wir gemeinsam mit Ihnen eine individuelle Lösung.",
       bel: "Rufen Sie an:", ofMail: "oder schreiben Sie an", mail: "Schreiben Sie an",
       uwConfig: "Ihre Konfiguration", code: "ACI-Bestellcode", nietMogelijk: "Nicht möglich wegen Ihrer Auswahl", werksstandaard: "Werksstandard", standaardKeuze: "Standard", meestVerkocht: "Meistverkauft", alleenBij: "Nur bei", voorafGekozen: "Die Standardauswahl ist bereits markiert. Klicken Sie auf Ihre Auswahl, um fortzufahren.", bestellen: "Direkt bestellen", inWebshop: "Dieses Schauglas finden Sie in unserem Webshop (Art. {c}).", apart: "Zubehör, separat angeboten", codeControle: "zur Kontrolle", codeOpen: "wird im Angebot festgelegt", prijs: "Preis:", prijsAanvraag: "Wird nach Anfrage kalkuliert",
-      resKop: "Ersatzglas mitbestellen?", resUitleg: "Glas kann brechen und verschleißt im Betrieb. Mit einem Ersatzglas auf Lager können Sie es sofort austauschen.", resZit: "Diese Armatur enthält {n} Gläser.", resVe: "Dieses Glas gibt es in Packungen zu {n} Stück.", resOpen: "Die Mindestbestellmenge steht in Ihrem Angebot.", resMaat: "Wir ermitteln die passende Größe für Sie.", resJa: "Ja, {n} dazu", resNee: "Doch kein Ersatzglas", resKort: "Ersatzglas", stuk: "Stück", stuks: "Stück", resPast: "passend zu dieser Armatur", resMeer: "Mehr Ersatzgläser", resMinder: "Weniger Ersatzgläser",
+      resKop: "Ersatzglas mitbestellen?", resUitleg: "Glas kann brechen und verschleißt im Betrieb. Mit einem Ersatzglas auf Lager können Sie es sofort austauschen.", resZit: "Diese Armatur enthält {n} Gläser.", resVe: "Dieses Glas gibt es in Packungen zu {n} Stück.", resJa: "Ja, {n} dazu", resNee: "Doch kein Ersatzglas", resKort: "Ersatzglas", stuk: "Stück", stuks: "Stück", resMeer: "Mehr Ersatzgläser", resMinder: "Weniger Ersatzgläser",
       prijsNoot: "Den Endpreis erhalten Sie in Form eines individuellen und kostenlosen Angebots von uns.",
       aanvraagTitel: "Anfrage senden",
       aanvraagIntro: "Senden Sie jetzt Ihre Anfrage und erhalten Sie zeitnah ein individuelles, kostenloses und unverbindliches Angebot von uns.",
@@ -117,7 +117,7 @@
       geenOpties: "There is no standard version for this selection. We are happy to work out a custom solution with you.",
       bel: "Call", ofMail: "or email", mail: "Email",
       uwConfig: "Your configuration", code: "ACI order code", nietMogelijk: "Not possible due to your selection", werksstandaard: "Factory standard", standaardKeuze: "Standard", meestVerkocht: "Best seller", alleenBij: "Only with", voorafGekozen: "The standard choice is already selected. Click your choice to continue.", bestellen: "Order now", inWebshop: "This sight glass is available in our webshop (item {c}).", apart: "Accessory, quoted separately", codeControle: "for verification", codeOpen: "determined in the quotation", prijs: "Price:", prijsAanvraag: "Calculated on request",
-      resKop: "Add spare glass to your order?", resUitleg: "Glass can break and wears in use. With a spare glass in stock you can replace it straight away.", resZit: "This sight glass contains {n} glasses.", resVe: "This glass is sold in packs of {n}.", resOpen: "Your quotation will state the minimum order quantity.", resMaat: "We will work out the right size for you.", resJa: "Yes, add {n}", resNee: "No spare glass after all", resKort: "Spare glass", stuk: "piece", stuks: "pieces", resPast: "to fit this sight glass", resMeer: "More spare glasses", resMinder: "Fewer spare glasses",
+      resKop: "Add spare glass to your order?", resUitleg: "Glass can break and wears in use. With a spare glass in stock you can replace it straight away.", resZit: "This sight glass contains {n} glasses.", resVe: "This glass is sold in packs of {n}.", resJa: "Yes, add {n}", resNee: "No spare glass after all", resKort: "Spare glass", stuk: "piece", stuks: "pieces", resMeer: "More spare glasses", resMinder: "Fewer spare glasses",
       prijsNoot: "You will receive the final price as a personal, free quotation from us.",
       aanvraagTitel: "Send request",
       aanvraagIntro: "Send your request now and promptly receive a personal, free and non-binding quotation from us.",
@@ -1035,40 +1035,38 @@
     if (art) doos.append(bestelLink(art));
   }
 
-  // ── Reserveglas (Frank 26-12): glas breekt en slijt. Maat alleen waar ACI's datablad hem geeft (ACI_GLAS in vragen.js), besteleenheid uit
-  // ACI's glaslijst (data/glas.json). Een glas met wisser heeft een gat en is dus geen gewoon los glas: dan bepalen wij de maat ──
-  function reserveInfo() {             // null = geen glas; {maat, code, ve, zit, eerste}
+  // ── Reserveglas (Frank 26-12): glas breekt en slijt. Alleen aanbieden als het glas bij ons een artikelnummer heeft ("anders de optie niet
+  // weergeven"). Maat uit ACI_GLAS in vragen.js, besteleenheid uit ACI's glaslijst (data/glas.json). Een glas met wisser heeft een gat ──
+  function reserveInfo() {             // null = niet aanbieden; {maat, code, ve, zit, eerste, art, naam}
     if (!keuzes.type || !keuzes.glass) return null;
-    const uit = { maat: "", code: "", ve: 0, zit: 1, eerste: 1 }, glas = keuzes.glass.id, wis = keuzes.wisser && !/^(ohne|kein|geen)/.test(keuzes.wisser.id);
-    const g = ((window.ACI_GLAS || {})[keuzes.type.id] || {})[keuzes.nominal_size && keuzes.nominal_size.id];
-    if (!g || wis || keuzes.variante && keuzes.variante.id === "doppelverglasung") return uit;
+    const glas = keuzes.glass.id, wis = keuzes.wisser && !/^(ohne|kein|geen)/.test(keuzes.wisser.id), g = ((window.ACI_GLAS || {})[keuzes.type.id] || {})[keuzes.nominal_size && keuzes.nominal_size.id];
+    if (!g || wis || keuzes.variante && keuzes.variante.id === "doppelverglasung") return null;
+    const uit = { zit: g.n || 1, naam: keuzes.glass };
     if (g.d) {
       const w = keuzes.pressure_ps ? drukBar(keuzes.pressure_ps.id) : 99, s = w <= 10 ? g.s10 || g.s16 : w <= 16 ? g.s16 : 0;      // 320 heeft geen PN-keuze: de druk bepaalt de dikte
-      if (!s) return uit;
-      uit.maat = "Ø " + g.d + " × " + s + " mm";
-      if (glas === "borosilikatglas-din-7080") { uit.ve = (glasLijst.rond || {})[g.d + "x" + s] || 0; if (uit.ve) uit.code = "12-7080-" + String(g.d).padStart(3, "0") + "-" + String(s).padStart(3, "0") + "-0000"; }
+      if (!s || glas !== "borosilikatglas-din-7080") return null;
+      Object.assign(uit, { maat: "Ø " + g.d + " × " + s + " mm", ve: (glasLijst.rond || {})[g.d + "x" + s], code: "12-7080-" + String(g.d).padStart(3, "0") + "-" + String(s).padStart(3, "0") + "-0000" });
     } else {
-      const reflex = glas.endsWith("reflex"); uit.zit = uit.eerste = g.n; uit.maat = g.l + " × 34 × 17 mm";
-      if (reflex || /din-7081-transparent/.test(glas)) { uit.ve = (glasLijst[reflex ? "reflex" : "transparant"] || {})[g.l + "x34x17"] || 0; if (uit.ve) uit.code = "12-7081-" + g.l + "-34-17-" + (reflex ? "01" : "00"); }
+      const reflex = glas.endsWith("reflex"); if (!reflex && !/din-7081-transparent/.test(glas)) return null;
+      if (glas.endsWith("mit-glimmer")) uit.naam = optiesVoor(stapMet("glass")).find((x) => x.id === "borosilikatglas-din-7081-transparent") || uit.naam;      // het losse glas is zonder mica
+      Object.assign(uit, { maat: g.l + " × 34 × 17 mm", ve: (glasLijst[reflex ? "reflex" : "transparant"] || {})[g.l + "x34x17"], code: "12-7081-" + g.l + "-34-17-" + (reflex ? "01" : "00") });
     }
-    if (uit.ve > 1) uit.eerste = Math.ceil(uit.zit / uit.ve) * uit.ve;
+    uit.art = webshop[codeSleutel(uit.code)]; if (!uit.ve || !uit.art) return null;
+    uit.eerste = Math.ceil(uit.zit / uit.ve) * uit.ve; uit.oms = uit.maat + ", " + vertaal(uit.naam.name_i18n, uit.naam.name);
     return uit;
   }
-  const reserveAantal = (r) => Math.ceil(reserve / (r.ve || 1)) * (r.ve || 1);
+  const reserveAantal = (r) => Math.ceil(reserve / r.ve) * r.ve;
   const stuks = (n) => n + " " + t(n === 1 ? "stuk" : "stuks");
-  const reserveArtikel = (r) => (r.code && webshop[r.code.split("-").map((x, i, a) => (i === a.length - 1 && /^0+$/.test(x) ? "000" : /^[0-9]+$/.test(x) && i < a.length - 1 ? String(+x) : x)).join("-")]) || null;
   function reserveRegel() {            // regel in het overzicht, de aanvraag en de offerte
-    const r = reserve ? reserveInfo() : null; if (!r) return [];
-    const art = S.intern ? reserveArtikel(r) : null;
-    return [[t("resKort"), stuks(reserveAantal(r)) + ", " + (r.maat || t("resPast")) + ", " + vertaal(keuzes.glass.name_i18n, keuzes.glass.name) + (S.intern && r.code ? " (" + r.code + (art ? ", art. " + art.code : "") + ")" : "")]];
+    const r = reserve ? reserveInfo() : null; return r ? [[t("resKort"), stuks(reserveAantal(r)) + ", " + r.oms + (S.intern ? " (art. " + r.art.code + ")" : "")]] : [];
   }
   function reserveBlok() {
     const r = reserveInfo(); if (!r) return null;
-    const v = el("div", "reserve-blok"), stap = r.ve || 1, n = reserve ? reserveAantal(r) : 0;
-    const zet = (x, focus) => { reserve = Math.max(0, Math.min(990, x)); const oud = document.querySelector(".samenvatting-kaart"), nw = samenvattingKaart(); if (oud) oud.replaceWith(nw); const f = nw.querySelector(focus); if (f) f.focus({ preventScroll: true }); if (samen) samen.naTeken(); };
+    const v = el("div", "reserve-blok"), stap = r.ve, n = reserve ? reserveAantal(r) : 0;
+    const zet = (x, focus) => { reserve = Math.max(0, Math.min(990, x)); const oud = document.querySelector(".samenvatting-kaart"), nw = samenvattingKaart(); if (oud) oud.replaceWith(nw); if (l4) l4.kaart(); const f = nw.querySelector(focus); if (f) f.focus({ preventScroll: true }); if (samen) samen.naTeken(); };
     v.append(el("h4", null, t("resKop")), el("p", null, t("resUitleg")));
-    if (r.maat) v.append(el("p", "reserve-maat", r.maat + ", " + vertaal(keuzes.glass.name_i18n, keuzes.glass.name)));
-    v.append(el("p", null, [r.zit > 1 ? t("resZit", { n: r.zit }) : "", r.maat ? "" : t("resMaat"), r.ve > 1 ? t("resVe", { n: r.ve }) : r.ve ? "" : t("resOpen")].filter(Boolean).join(" ")));
+    v.append(el("p", "reserve-maat", r.oms));
+    v.append(el("p", null, [r.zit > 1 ? t("resZit", { n: r.zit }) : "", r.ve > 1 ? t("resVe", { n: r.ve }) : ""].filter(Boolean).join(" ")));
     if (!n) { v.append(X.knop("keus-kies reserve-ja", t("resJa", { n: stuks(r.eerste) }), () => zet(r.eerste, ".reserve-meer"))); return v; }
     const rij = el("div", "reserve-rij"), min = X.knop("keus-kies reserve-min", "−", () => zet(n - stap, n - stap > 0 ? ".reserve-min" : ".reserve-ja")), meer = X.knop("keus-kies reserve-meer", "+", () => zet(n + stap, ".reserve-meer"));
     min.setAttribute("aria-label", t("resMinder")); meer.setAttribute("aria-label", t("resMeer"));
@@ -1220,9 +1218,9 @@
     if (eis.vacuum === "ja") regels.push("Let op: er kan vacuüm ontstaan naast de bedrijfsdruk.");
     if (eis.helder === "troebel") regels.push("Let op: donker of troebel product, verlichting meenemen in het voorstel.");
     const res = reserve ? reserveInfo() : null;
-    if (res) { taal = "nl"; const [[a, b]] = reserveRegel(), art = reserveArtikel(res); taal = oudeTaal;
-      regels.push("", a + " meebestellen: " + b, res.code ? "Glascode ACI: " + res.code + (art ? ", ons artikel " + art.code : "") + ". Besteleenheid: " + res.ve + "." + (/7081/.test(res.code) ? " Maat afgeleid uit de zichtlengte in het datablad, bij de bestelling controleren." : " Dikte volgens het datablad bij de gekozen druk (PN 10 of PN 16), bij de bestelling controleren.")
-        : "LET OP: " + (res.maat ? "" : "glasmaat en ") + "besteleenheid nog navragen voor de offerte.");
+    if (res) { taal = "nl"; const [[a, b]] = reserveRegel(); taal = oudeTaal;
+      regels.push("", a + " meebestellen: " + b, "Ons artikel " + res.art.code + ", glascode ACI " + res.code + ", besteleenheid " + res.ve + "."
+        + (/7081/.test(res.code) ? " Maat afgeleid uit de zichtlengte in het datablad, bij de bestelling controleren." : " Dikte volgens het datablad bij de gekozen druk (PN 10 of PN 16), bij de bestelling controleren."));
       if (/glimmer/.test(keuzes.glass.id) || keuzes.variante && keuzes.variante.id === "glimmer") regels.push("Uitvoering met mica: ook een los mica-plaatje aanbieden.");
       regels.push(""); }
     regels.push("Referentie: " + maakKenmerk());
@@ -1420,6 +1418,7 @@
     S, prijs: true, bestaand: () => { const w = webshopArtikel(); return w ? { product_id: w.id, artikelcode: w.code } : null; }, sleutel: () => JSON.stringify(keuzeIds()), body: () => ({ keuzes: keuzeIds() }),
     offerte: () => { const bc = bestelcode(); return { code: bc && bc.compleet ? bc.tekst : naamVan("type", keuzes.type.id), gesprek: samen ? samen.gesprek() : [],
       samenvatting: eisRegels().concat(config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)]), reserveRegel()) }; },
+    los: () => { const r = reserve ? reserveInfo() : null; return r ? [{ product_id: r.art.id, code: r.art.code, naam: "Reserveglas " + r.oms, aantal: reserveAantal(r) }] : []; },      // bestaand artikel, eigen regel op de offerte
     uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs zodra de nieuwe ACI-prijslijst is ingelezen, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
     pdfMap: "Dashboard\\ACI\\Configuraties bij offertes",
   }) : null;
