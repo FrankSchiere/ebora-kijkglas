@@ -36,7 +36,9 @@
   };
 
   // ── Taal ────────────────────────────────────────────────────────────────────────────────────────
-  const TALEN = { nl: "Nederlands", de: "Deutsch", en: "English" };
+  // extra talen (Frans, Spaans, Italiaans, Pools): configurator_samen/talen.js; zonder dat bestand blijft het bij Nederlands, Engels en Duits
+  const TL = window.EBORA_TALEN || { LIJST: {}, is: () => false, laad: () => Promise.resolve(), scherm: (T, x) => T[x] || T.nl, label: (o, x) => (o && (o[x] || o.nl || o.en)) || "", tekst: (x) => x, begin: (x) => (["nl", "en", "de"].includes(x) ? x : "en"), noot() {}, bel: () => "" };
+  const TALEN = Object.assign({ nl: "Nederlands", en: "English", de: "Deutsch" }, TL.LIJST);
   const UI = {
     nl: {
       paginatitel: "Kijkglas-configurator — Ebora", titel: "Kijkglas-configurator", distributeur: "Distributeur van", sub: "Stel uw kijkglas op maat samen", alleTypen: "← Alle kijkglazen bekijken",
@@ -116,13 +118,12 @@
     const uitUrl = new URLSearchParams(location.search).get("lang");
     if (TALEN[uitUrl]) return uitUrl;
     try { const b = localStorage.getItem("kijkglas_taal"); if (TALEN[b]) return b; } catch (e) { /* geen opslag */ }
-    const nav = (navigator.language || "nl").slice(0, 2).toLowerCase();
-    return TALEN[nav] ? nav : "nl";
+    return TL.begin("");
   }
   let taal = begintaal();
 
   function t(sleutel, vars) {
-    let s = (UI[taal] && UI[taal][sleutel]) ?? UI.nl[sleutel];
+    let s = TL.scherm(UI, taal)[sleutel] ?? UI.nl[sleutel];
     if (typeof s === "string" && vars) Object.keys(vars).forEach((k) => { s = s.replace("{" + k + "}", vars[k]); });
     return s;
   }
@@ -149,6 +150,7 @@
   // het losse veld (bv. "Flanschanschluss EN 1092-1" terwijl name_i18n.de alleen "Flansch" is), dus dat is
   // onze bron — ook als sleutel voor de NL-tabel en de correcties (zelfde als bron_de() in aci_kijkglas_sync.py).
   function vertaal(i18n, vrij) {
+    if (TL.is(taal)) return TL.tekst(inTaal("en", i18n, vrij), taal);
     i18n = i18n || {};
     const bron = norm(vrij || i18n.de);
     if (!bron) return "";
@@ -277,7 +279,7 @@
     nl: { leiding: "In een leiding", tank: "In een tank", rond: "Rond", lang: "Langwerpig", lassen: "Lassen", schroeven: "Schroeven", water: "Water of voeding", olie: "Olie of brandstof", stoom: "Stoom of heet water", loog: "Sterk loog", zuur: "Sterk zuur", helder: "Helder", troebel: "Donker of troebel", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", niet: "Past niet bij uw antwoord", pakking: "Deze pakking is niet geschikt voor" },
     en: { leiding: "Into a pipe", tank: "Into a tank", rond: "Round", lang: "Oblong", lassen: "Welding", schroeven: "Screwing", water: "Water or food", olie: "Oil or fuel", stoom: "Steam or hot water", loog: "Strong alkali", zuur: "Strong acid", helder: "Clear", troebel: "Dark or cloudy", ja: "Yes", nee: "No", onbekend: "I do not know", niet: "Does not match your answer", pakking: "This gasket is not suitable for" },
     de: { leiding: "In eine Leitung", tank: "In einen Behälter", rond: "Rund", lang: "Länglich", lassen: "Schweißen", schroeven: "Schrauben", water: "Wasser oder Lebensmittel", olie: "Öl oder Kraftstoff", stoom: "Dampf oder Heißwasser", loog: "Starke Lauge", zuur: "Starke Säure", helder: "Klar", troebel: "Dunkel oder trüb", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", niet: "Passt nicht zu Ihrer Antwort", pakking: "Diese Dichtung ist nicht geeignet für" } };
-  const eisTekst = (k) => (EIS_TEKST[taal] || EIS_TEKST.nl)[k];
+  const eisTekst = (k) => TL.scherm(EIS_TEKST, taal)[k];
   const eisBekend = () => Object.fromEntries(Object.entries(eis).filter(([, w]) => w !== "onbekend"));
   const PAKKING_NIET = { olie: ["epdm", "silikon"], stoom: ["nbr", "fkm", "silikon"], loog: ["fkm", "silikon"], zuur: ["nbr", "silikon", "klingersil-c4400"] };
   // antwoorden als regels in het overzicht, de aanvraag en de offerte
@@ -500,7 +502,7 @@
 
   // ── Uw situatie: de vragen staan rechts op het scherm, online en lokaal (Frank 26-12: zoals bij Dinel) ──
   const stapNaam = (s) => (s.isSit ? t("situatie") : vertaal(s.title_i18n, s.title));
-  const vraagVan = (id) => { const v = (window.ACI_VRAGEN || {})[id] || {}; return { tekst: v[taal] || v.nl || ["", ""], tip: S.intern ? v.tip : "" }; };
+  const vraagVan = (id) => { const v = (window.ACI_VRAGEN || {})[id] || {}; return { tekst: TL.label(v, taal) || ["", ""], tip: S.intern ? v.tip : "" }; };
   function vraagBlok(id, opties, nu, zet) {
     const { tekst: [vraag, waarom], tip } = vraagVan(id), v = el("div", "vraag"), r = el("div", "bereik-suggesties");
     v.setAttribute("role", "group"); v.setAttribute("aria-label", vraag);
@@ -676,7 +678,7 @@
     } else p.append(t("mail") + " ");
     const m = el("a", null, email);
     m.href = "mailto:" + email;
-    p.append(m);
+    p.append(m); if (S.contactTelefoon && TL.is(taal)) p.append(". " + TL.bel(taal));
     return p;
   }
 
@@ -741,7 +743,7 @@
     return bc && bc.compleet ? webshop[codeSleutel(bc.tekst)] || null : null;
   }
   function bestelLink(art) {
-    const pad = taal === "en" ? "/en/product/" : taal === "de" ? "/de/artikel/" : "/artikel/";
+    const pad = taal === "en" || TL.is(taal) ? "/en/product/" : taal === "de" ? "/de/artikel/" : "/artikel/";
     const a = el("a", "knop-bestellen", t("bestellen") + "  →");
     a.href = "https://ebora.nl" + pad + art.id + "/kijkglas.html";
     a.target = "_top";   // in het venster/iframe op ebora.nl: de hele pagina naar het artikel
@@ -1028,12 +1030,13 @@
     document.title = t("paginatitel");
     document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll("[data-t-label]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.tLabel)); });
-    $("taal-code").textContent = taal.toUpperCase();
+    $("taal-code").textContent = taal.toUpperCase(); TL.noot(taal);
     $("taal-menu").querySelectorAll("button").forEach((b) => b.classList.toggle("actief", b.dataset.taal === taal));
   }
 
-  function zetTaal(nieuw) {
+  async function zetTaal(nieuw) {
     if (!TALEN[nieuw]) return;
+    await TL.laad(nieuw);
     taal = nieuw;
     try { localStorage.setItem("kijkglas_taal", taal); } catch (e) { /* geen opslag */ }
     vasteTeksten();
@@ -1166,6 +1169,7 @@
 
   async function start() {
     if (S.contactEmail) $("zij-mail").href = "mailto:" + S.contactEmail;
+    await TL.laad(taal);
     taalMenu();
     vasteTeksten();
     $("afspelen").addEventListener("click", () => zetDiashow(true));

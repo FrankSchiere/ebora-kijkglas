@@ -1,3 +1,61 @@
+/* Extra talen voor alle configuratoren (Frank 26-12-2026: Frans, Spaans, Italiaans en Pools eerst). Nederlands, Engels en Duits staan in de
+   configurator zelf; de andere talen zijn een woordenlijst met de Engelse tekst als sleutel (talen/<taal>.json, gemaakt door configurator_talen.py).
+   Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
+window.EBORA_TALEN = (function () {
+  "use strict";
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "d556771cec", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
+  const BIJ = {
+    fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
+    es: { bel: "Por teléfono solo hablamos inglés, alemán y neerlandés.", engels: "En caso de duda, prevalece el texto en inglés." },
+    it: { bel: "Al telefono parliamo solo inglese, tedesco e olandese.", engels: "In caso di dubbio fa fede il testo inglese." },
+    pl: { bel: "Przez telefon rozmawiamy tylko po angielsku, niemiecku i niderlandzku.", engels: "W razie wątpliwości obowiązuje tekst angielski." },
+  };
+  const NAAM_NL = { nl: "Nederlands", en: "Engels", de: "Duits", fr: "Frans", es: "Spaans", it: "Italiaans", pl: "Pools" };
+  const woorden = {}, bezig = {}, mist = new Set(), diepte = {}, GETAL = /#|\d+(?:[.,]\d+)*/g;
+  const EENHEID = /(\d)\.(\d+)(?=\s?(?:mm|cm|m|bar|barg|mbar|°C|%|V|mA|A|W|kg|l)(?![\p{L}\d]))/gu;
+  const is = (t) => Object.prototype.hasOwnProperty.call(LIJST, t);
+  function laad(t) {                   // altijd een geslaagde belofte: lukt het niet, dan blijft de tekst Engels
+    if (!is(t) || woorden[t]) return Promise.resolve();
+    return bezig[t] = bezig[t] || fetch(new URL("talen/" + t + ".json?v=" + VERSIE, BASIS)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((w) => { woorden[t] = w; }).catch((e) => { console.warn("taal niet geladen", t, e); }).then(() => { delete bezig[t]; });
+  }
+  function tekst(en, t) {
+    if (typeof en !== "string" || !is(t) || !woorden[t]) return en;
+    const w = woorden[t][en.replace(GETAL, "#")];
+    if (w === undefined) { if (/\p{L}{3}/u.test(en)) mist.add(en); return en.replace(EENHEID, "$1,$2"); }
+    const l = en.match(GETAL) || []; let n = 0;
+    return w.replace(/#/g, () => l[n++]).replace(EENHEID, "$1,$2");
+  }
+  function diep(x, t) {                // hetzelfde voor een lijst of een object met teksten
+    if (typeof x === "string") return tekst(x, t);
+    if (Array.isArray(x)) return x.map((y) => diep(y, t));
+    if (x && typeof x === "object") return Object.fromEntries(Object.keys(x).map((k) => [k, diep(x[k], t)]));
+    return x;
+  }
+  // schermteksten van een configurator {nl, en, de}: een keer vertalen en bewaren
+  function scherm(T, t) {
+    if (T[t]) return T[t];
+    if (!is(t) || !woorden[t]) return T.en || T.nl;
+    const l = diepte[t] = diepte[t] || new Map(); if (!l.has(T)) l.set(T, diep(T.en, t)); return l.get(T);
+  }
+  // label {nl, en, de}
+  const label = (o, t) => (o ? o[t] || (is(t) && o.en ? diep(o.en, t) : o.nl || o.en) || "" : "");
+  // begintaal: wat in het adres staat (de pagina op ebora.nl), anders de taal van de browser, anders Engels
+  function begin(gevraagd) {
+    const kan = (x) => ["nl", "en", "de"].includes(x) || is(x), eigen = String(navigator.language || "").slice(0, 2).toLowerCase();
+    return kan(gevraagd) ? gevraagd : kan(eigen) ? eigen : "en";
+  }
+  function noot(t) {                   // onderaan de pagina
+    const v = document.querySelector(".voet"); if (!v) return;
+    let p = document.getElementById("taal-noot");
+    if (!is(t)) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement("span"); p.id = "taal-noot"; v.append(p); }
+    p.textContent = BIJ[t].engels + " " + BIJ[t].bel;
+  }
+  return { LIJST, NAAM_NL, is, laad, tekst, diep, scherm, label, begin, noot, bel: (t) => (is(t) ? BIJ[t].bel : ""), mist: () => [...mist] };
+})();
+
 /* Verbinding voor samen kijken: twee openbare MQTT-diensten tegelijk (valt er een uit, dan loopt het door). Pas verbinding na een klik;
    er gaan alleen keuzes uit de configurator overheen en er wordt niets bewaard (geen 'retain'). Iedereen kan meelezen of iets sturen:
    de configurator accepteert daarom alleen waarden die daar bestaan. Ander doorgeefpunt: ADRESSEN wijzigen. */
@@ -154,7 +212,7 @@ window.EBORA_VRAGEN = {
    die mag alleen waarden overnemen die in de configurator bestaan. Werkt ook zonder dit bestand (dan is er geen samen kijken). */
 window.EBORA_SAMEN = function (o) {
   "use strict";
-  const S = o.S || {}, TEL = S.telefoon || S.contactTelefoon || "+31 26 370 68 30", TALEN = o.talen || ["nl", "en", "de"], $ = (id) => document.getElementById(id);
+  const S = o.S || {}, TEL = S.telefoon || S.contactTelefoon || "+31 26 370 68 30", TL = window.EBORA_TALEN, TALEN = o.talen || ["nl", "en", "de"].concat(TL ? Object.keys(TL.LIJST) : []), $ = (id) => document.getElementById(id);
   const TEKST = {
     nl: { id: "Meekijk-ID", titel: "Samen kijken met Ebora", uitleg: "Bel ons eerst op {t}. Daarna lopen we de configurator samen met u door.", knop: "Nummer krijgen", vul: "Of vul het nummer in dat u van ons kreeg", ph: "4 cijfers", mee: "Meedoen", cijfers: "Vul de 4 cijfers in die u van ons kreeg.", verbinden: "Verbinden…",
       noem: "Noem dit nummer aan de telefoon. Nog niet gebeld? Bel ons eerst op {t}. Alleen uw keuzes worden gedeeld, niet wat u in het formulier invult.", wacht: "Wacht op Ebora", wachtKlant: "Wacht op de klant", er: "Ebora kijkt mee", klant: "U kijkt mee met de klant", weg: "De ander is niet verbonden",
@@ -168,7 +226,7 @@ window.EBORA_SAMEN = function (o) {
   };
   const VRAGEN = Object.assign({}, window.EBORA_VRAGEN || {}, o.teksten || {});
   const heeft = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
-  const t = (k) => (TEKST[o.taal()] || TEKST.nl)[k];
+  const t = (k) => (TL ? TL.scherm(TEKST, o.taal()) : TEKST[o.taal()] || TEKST.nl)[k];
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
   const klein = (x) => x[0].toLowerCase() + x.slice(1);
   const tekst = (x) => JSON.stringify(x);
@@ -188,7 +246,7 @@ window.EBORA_SAMEN = function (o) {
   const klaarVoor = () => !o.klaar || o.klaar();             // gegevens geladen?
   const erbij = () => !!sm.kanaal && Object.keys(sm.anderen).length > 0;
   const sleutel = (id) => (heeft(VRAGEN, id) ? id : (o.sleutel && o.sleutel(id, VRAGEN)) || null);
-  const vraagTekst = (id, taal, n) => { const v = VRAGEN[sleutel(id)]; return (v[taal] || v.nl).map((x) => x.replace("{n}", n == null ? "" : n)); };
+  const vraagTekst = (id, taal, n) => { const v = VRAGEN[sleutel(id)]; return (TL ? TL.label(v, taal) : v[taal] || v.nl).map((x) => x.replace("{n}", n == null ? "" : n)); };
   const knoppenVoor = (id) => (id.startsWith("v-") ? ["ja", "nee"] : (o.knoppen && o.knoppen(id)) || []);
   const antwoordTekst = (w, id) => (["ja", "nee", "onbekend"].includes(w) ? t(w) : (o.antwoordTekst && o.antwoordTekst(w, id)) || w);
   function antwoorden(doos, l, id, naam, kies, gekozen) {      // knoppen, en bij veel antwoorden een keuzelijst
@@ -218,7 +276,7 @@ window.EBORA_SAMEN = function (o) {
     if (d.a === "weg") delete sm.anderen[d.i]; else sm.anderen[d.i] = Date.now();
     if (d.a === "hoi") stuur(sm.n && !eigen() ? "staat" : "leef");
     else if (d.a === "staat" && nieuw) stuur("leef");
-    if (S.intern && d.r === "k" && TALEN.includes(d.l) && d.l !== sm.klantTaal) { sm.klantTaal = d.l; o.teken(); }
+    if (S.intern && d.r === "k" && TALEN.includes(d.l) && d.l !== sm.klantTaal) { sm.klantTaal = d.l; if (TL && TL.is(d.l)) TL.laad(d.l).then(() => o.teken()); else o.teken(); }
     // nieuwste wijziging wint; tegelijk gewijzigd: vaste volgorde, zodat beide kanten op hetzelfde uitkomen
     if (d.a === "staat" && d.d && typeof d.d === "object" && Number.isInteger(d.n) && d.n > 0 && d.n < 1e9 && (d.n > sm.n || d.n === sm.n && d.i > sm.ik)) {
       if (sm.gast && !S.intern && !sm.n && o.begin(d.d) && !o.begin(o.staat())) { sm.n = d.n; sm.laatst = ""; }      // klant had al gekozen en Ebora begint net: keuzes van de klant houden
@@ -276,7 +334,7 @@ window.EBORA_SAMEN = function (o) {
 
   // ── bovenaan: Meekijk-ID ──
   const isNummer = (x) => /^\s*\d{4}\s*$/.test(x);
-  const metTel = (k) => { const p = el("p", "samen-noot"), [a, b] = t(k).split("{t}"), l = el("a", null, TEL); l.href = "tel:" + TEL.replace(/[^+\d]/g, ""); p.append(a); if (b != null) p.append(l, b); return p; };
+  const metTel = (k) => { const p = el("p", "samen-noot"), [a, b] = t(k).split("{t}"), l = el("a", null, TEL); l.href = "tel:" + TEL.replace(/[^+\d]/g, ""); p.append(a); if (b != null) p.append(l, b); if (TL && TL.is(o.taal())) p.append(" " + TL.bel(o.taal())); return p; };
   let beeldOud = "";
   function tekenSamen(altijd) {
     const b = $("samen"), er = erbij(), zoekt = sm.kanaal && sm.gast && !sm.n, lang = zoekt && Date.now() - sm.sinds > 7000, ander = S.intern && er && sm.klantTaal && sm.klantTaal !== o.taal();
@@ -296,7 +354,7 @@ window.EBORA_SAMEN = function (o) {
       st.setAttribute("role", "status"); rij.append(el("strong", "samen-nr", sm.nr), knop("link-knop", t("stop"), stop));
       b.append(el("span", "samen-kop", t("id")), rij, st);
       if (!sm.gast && !er) b.append(S.intern ? el("p", "samen-noot", "Geef dit nummer door aan de klant. De klant vult het op de website in, bovenaan in het blauwe vlak.") : metTel("noem"));
-      if (ander) { const l = el("label", "samen-taal"), v = el("input"); v.type = "checkbox"; v.checked = sm.tweede; v.onchange = () => { sm.tweede = v.checked; o.teken(); }; l.append(v, "De klant kijkt in het " + { nl: "Nederlands", en: "Engels", de: "Duits" }[sm.klantTaal] + ". Toon ook die teksten."); b.append(l); }
+      if (ander) { const l = el("label", "samen-taal"), v = el("input"); v.type = "checkbox"; v.checked = sm.tweede; v.onchange = () => { sm.tweede = v.checked; o.teken(); }; l.append(v, "De klant kijkt in het " + (TL ? TL.NAAM_NL : { nl: "Nederlands", en: "Engels", de: "Duits" })[sm.klantTaal] + ". Toon ook die teksten."); b.append(l); }
       if (S.intern && eigen()) b.append(el("p", "let-op", eigen()));
       return;
     }
