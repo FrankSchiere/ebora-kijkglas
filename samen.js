@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "01eba5270b", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "0a47bf8cd1", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
@@ -217,6 +217,7 @@ window.EBORA_EXTRA = function (o) {
   const TEKST = {
     nl: { zoek: "Zoek uw product, bijvoorbeeld melk of diesel", zoekLeeg: "Niet gevonden. Kies wat er het meest op lijkt, of mail ons.", anders: "Ander product kiezen", goed: "Goed bestand tegen {m}", mits: "Onder voorwaarden bij {m}", niet: "Niet geschikt voor {m}",
       bron: "Of een materiaal tegen uw product kan, is een indicatie van Ebora. Laat het bij agressieve producten altijd toetsen.", voedsel: "Bij voeding is voor de afdichting een voedselverklaring nodig. Vermeld dit in uw aanvraag.", onsAdvies: "Ons advies", waarom: "Waarom deze?", min: "Nadelen",
+vast: "Met uw antwoorden is hier geen keuze mogelijk. Wijzig uw situatie, of mail ons. Wij denken graag mee.",       eerstVraag: "Voor een goed advies willen wij dit nog weten.", gelijkVraag: "Er passen nog {n} even goed. Met één antwoord maken wij het advies scherper.", maaktNiet: "Adviseer mij",
       gelijken: "Deze {n} zijn voor uw situatie even geschikt. Bekijk de verschillen en kies wat u het beste uitkomt.",
       achter: "Waarom niet bovenaan?", duurder: "Duurder: {d} meer", goedkoper: "Wel {d} goedkoper", gelijk: "Vrijwel gelijkwaardig aan ons advies",
       voorwaarden: "Alleen onder deze voorwaarden", rest: "Andere mogelijkheden, in onze volgorde van voorkeur", kies: "Kies {s}", wijzig: "Situatie wijzigen", codeVraag: "Hebt u al een bestelcode of referentie?", codeKnop: "Openen", codeFout: "Deze code herkennen wij niet. Controleer de code.",
@@ -224,6 +225,7 @@ window.EBORA_EXTRA = function (o) {
       oud: "Deze referentie bevat een keuze die niet meer leverbaar is. De rest is overgenomen." },
     en: { zoek: "Search your product, for example milk or diesel", zoekLeeg: "Not found. Choose the closest match, or mail us.", anders: "Choose another product", goed: "Resists {m} well", mits: "Conditional with {m}", niet: "Not suitable for {m}",
       bron: "Whether a material can withstand your product is an indication by Ebora. With aggressive products, always have it checked.", voedsel: "For food, the seal needs a declaration for food contact. Mention this in your request.", onsAdvies: "Our advice", waarom: "Why this one?", min: "Disadvantages",
+vast: "Your answers leave no option here. Change your situation, or mail us. We are happy to help.",       eerstVraag: "To advise you well, we would like to know this.", gelijkVraag: "{n} are still equally suitable. One answer lets us sharpen our advice.", maaktNiet: "Advise me",
       gelijken: "These {n} are equally suitable for your situation. Look at the differences and choose what suits you best.",
       achter: "Why not at the top?", duurder: "More expensive: {d} more", goedkoper: "But {d} cheaper", gelijk: "Practically equal to our advice",
       voorwaarden: "Only under these conditions", rest: "Other options, in our order of preference", kies: "Choose {s}", wijzig: "Change situation", codeVraag: "Do you already have an order code or reference?", codeKnop: "Open", codeFout: "We do not recognise this code. Please check it.",
@@ -231,6 +233,7 @@ window.EBORA_EXTRA = function (o) {
       oud: "This reference contains a choice that is no longer available. The rest has been restored." },
     de: { zoek: "Suchen Sie Ihr Produkt, zum Beispiel Milch oder Diesel", zoekLeeg: "Nicht gefunden. Wählen Sie das ähnlichste Produkt oder mailen Sie uns.", anders: "Anderes Produkt wählen", goed: "Gut beständig gegen {m}", mits: "Bedingt geeignet für {m}", niet: "Nicht geeignet für {m}",
       bron: "Ob ein Werkstoff Ihrem Produkt standhält, ist ein Richtwert von Ebora. Bei aggressiven Produkten bitte immer prüfen lassen.", voedsel: "Bei Lebensmitteln braucht die Dichtung eine Konformitätserklärung. Bitte in der Anfrage angeben.", onsAdvies: "Unsere Empfehlung", waarom: "Warum diese?", min: "Nachteile",
+vast: "Mit Ihren Antworten ist hier keine Auswahl möglich. Ändern Sie Ihre Situation oder mailen Sie uns. Wir helfen gern.",       eerstVraag: "Für eine gute Empfehlung möchten wir das noch wissen.", gelijkVraag: "Noch {n} passen gleich gut. Mit einer Antwort wird unsere Empfehlung genauer.", maaktNiet: "Beraten Sie mich",
       gelijken: "Diese {n} sind für Ihre Situation gleich gut geeignet. Vergleichen Sie die Unterschiede und wählen Sie, was Ihnen am besten passt.",
       achter: "Warum nicht ganz oben?", duurder: "Teurer: {d} mehr", goedkoper: "Aber {d} günstiger", gelijk: "Nahezu gleichwertig mit unserer Empfehlung",
       voorwaarden: "Nur unter diesen Bedingungen", rest: "Weitere Möglichkeiten, in unserer Reihenfolge", kies: "{s} wählen", wijzig: "Situation ändern", codeVraag: "Haben Sie schon einen Bestellcode oder eine Referenz?", codeKnop: "Öffnen", codeFout: "Diesen Code erkennen wir nicht. Bitte prüfen Sie ihn.",
@@ -308,9 +311,23 @@ window.EBORA_EXTRA = function (o) {
   }
   const evenGoed = (x, top) => som(x.deel) - som(top.deel) < 0.0005;      // geen onderscheid in techniek of prijs: dan adviseren wij ze allemaal
   const achterBlok = (l) => { if (!l || !l.length) return []; const v = el("div", "keus-achter"); v.append(el("strong", null, t("achter")), " " + l.join(". ") + "."); return [v]; };
-  function advies(doos, l) {
+  // Welke open vraag maakt het beste onderscheid tussen de gelijk geeindigde producten (Frank 26-12)? kandidaten = [[sleutel, [antwoorden]]],
+  // tel(sleutel, antwoord) = hoeveel er dan nog gelijk staan, 0 = geen van deze. Geeft { k, opties } of null als geen enkele vraag helpt
+  function verschilVraag(n, kandidaten, tel) {
+    let beste = null;
+    kandidaten.forEach(([k, l]) => {
+      const u = l.map((w) => tel(k, w)), telt = u.filter((x) => x > 0); if (!telt.length || Math.min(...telt) >= n) return;
+      const gem = telt.reduce((a, b) => a + b, 0) / telt.length; if (!beste || gem < beste.gem - 0.001) beste = { k, gem, opties: l, over: u };
+    });
+    return beste;
+  }
+  function vast(doos, terug) {         // alles in deze stap is geblokkeerd: nooit een dood spoor laten staan
+    const k = [...doos.querySelectorAll(".kaart")]; if (!k.length || k.some((x) => !x.disabled && !x.classList.contains("geblokkeerd"))) return;
+    const p = el("p", "let-op", t("vast") + " "); p.append(knop("link-knop", t("wijzig"), terug)); doos.prepend(p);
+  }
+  function advies(doos, l, vraag) {     // vraag: element met de vraag die het verschil maakt, of met .eerst = een onmisbaar gegeven dat nog ontbreekt
     const top = l.filter((x, n) => !n || x.top).length;                    // meer dan een: gelijke stand
-    if (top > 1) doos.append(el("p", "keus-gelijk", t("gelijken", { n: top })));
+    if (vraag) { const v = el("div", "keus-vraag"); v.append(el("p", "keus-gelijk", vraag.eerst ? t("eerstVraag") : t("gelijkVraag", { n: top })), vraag); doos.append(v); } else if (top > 1) doos.append(el("p", "keus-gelijk", t("gelijken", { n: top })));
     l.forEach((x, nr) => {
       const n = nr < top ? 0 : nr; if (nr === top) doos.append(el("div", "groep", t("rest")));
       const k = el("div", "keus-kaart" + (n ? "" : " keus-top")), kop = el("div", "keus-hoofd"), d = el("div", "keus-tekst");
@@ -325,7 +342,69 @@ window.EBORA_EXTRA = function (o) {
       doos.append(k);
     });
   }
-  return { t, lijst: (n) => o.tabel.lijst[n] || [], tabel(d) { if (d && d.lijst) o.tabel = d; }, media(d) { lijst = d.media || []; klasse = d.klasse || {}; }, alle: () => lijst, medium, naam, inZin, oordeel, zoekvak, schrijver, lezer, lijkt, kenmerkRegel, codeVak, advies, som, achter, evenGoed, knop };
+  return { t, lijst: (n) => o.tabel.lijst[n] || [], tabel(d) { if (d && d.lijst) o.tabel = d; }, media(d) { lijst = d.media || []; klasse = d.klasse || {}; }, alle: () => lijst, medium, naam, inZin, oordeel, zoekvak, schrijver, lezer, lijkt, kenmerkRegel, codeVak, advies, som, achter, evenGoed, verschilVraag, vast, knop };
+};
+
+/* Technische eindcontrole in alle configuratoren (Frank 26-12-2026: "nog een keer controleren of alles klopt en technisch klopt").
+   const C = EBORA_CONTROLE({ taal }); de configurator levert een lijst punten, opnieuw uitgerekend uit de gekozen uitvoering en de antwoorden:
+   C.punt(soort, sleutel, waarden, ga)   soort: "ok" | "let" (nakijken) | "fout" (klopt niet); ga = functie naar het scherm waar het te wijzigen is
+   C.kaart(lijst)      blok voor het laatste scherm          C.regels(lijst)  dezelfde uitkomst als regels voor de aanvraag en de offerte */
+window.EBORA_CONTROLE = function (o) {
+  "use strict";
+  const TL = window.EBORA_TALEN;
+  const TEKST = {
+    nl: { titel: "Technische controle", allesOk: "Wij hebben al uw keuzes nagelopen: alles klopt.", nakijken: "Uw keuzes passen bij elkaar. Punten om nog na te kijken: {n}.", foutKop: "Dit klopt nog niet. Punten om aan te passen: {n}.", noot: "Dit is een automatische controle. Bij uw aanvraag kijken wij alles zelf nog na.", wijzig: "Aanpassen", goed: "Wat klopt ({n})",
+      combi: "Alle onderdelen passen bij elkaar", combiFout: "{x} past niet bij de andere keuzes", openStap: "Nog niet gekozen: {x}",
+      druk: "Druk: {a}, deze uitvoering mag tot {b}", drukFout: "Druk: u hebt {a} nodig, maar deze uitvoering mag tot {b}", drukOpen: "De hoogste druk is niet bekend. Deze uitvoering mag tot {b}", drukInfo: "Druk: deze sensor mag tot {b}. Controleer of de druk in de tank niet hoger wordt", drukVraag: "Vermeld de hoogste druk in de tank bij uw aanvraag",
+      temp: "Temperatuur: {a} is geen probleem", tempFout: "Temperatuur: u hebt {a} nodig, maar deze uitvoering mag tot {b}", tempOpen: "De hoogste temperatuur is niet bekend. Deze uitvoering mag tot {b}", tempKoel: "Het product is warmer dan de meter mag worden ({b}). Het moet afkoelen in de leiding naar de meter",
+      product: "Materialen zijn bestand tegen {m}", productMits: "{x} is alleen onder voorwaarden bestand tegen {m}", productFout: "{x} is niet bestand tegen {m}", productOpen: "Het product is niet bekend, dus de materialen zijn niet getoetst", glas: "Dit product kan het glas aantasten. Neem een bescherming van {x} erbij",
+      vacuum: "Geschikt voor vacuüm", vacuumFout: "Niet geschikt voor vacuüm", vacuumOpen: "Het is niet bekend of er vacuüm kan ontstaan", vacuumLet: "Er kan vacuüm ontstaan. Wij kijken na of deze uitvoering daartegen kan",
+      maat: "Maat: {a} past bij uw vraag", maatFout: "Maat: {a} past niet bij uw vraag ({b})", aansluit: "Aansluiting: {a}", aansluitFout: "Aansluiting: u vroeg {b}, maar gekozen is {a}",
+      signaal: "Signaal: {a}", signaalFout: "Signaal: u vroeg {b}, maar gekozen is {a}", ex: "Geschikt voor de ATEX-zone", exFout: "Niet geschikt voor de ATEX-zone", exOpen: "Het is niet bekend of de meter in een ATEX-zone komt",
+      bereik: "Meetbereik: {a} past bij {b}", bereikKlein: "Meetbereik: {a} is te klein voor {b}", bereikGroot: "Meetbereik: {a} is erg ruim voor {b}. Dat leest minder nauwkeurig af", bereikOpen: "Het meetbereik is nog niet gekozen", eis: "Bijzondere eis zit erin: {x}", eisFout: "Deze eis zit er nog niet in: {x}", prijsOpen: "Deze combinatie staat niet in de prijslijst. Wij kijken na of hij leverbaar is",
+      montage: "De montageplek past bij deze sensor", montageFout: "De montageplek past niet bij deze sensor", lengte: "Lengte en bereik passen bij uw tank", lengteKrap: "Lengte of bereik is korter dan de grootste hoogte die u koos ({b}). Controleer de echte hoogte van de tank", lengteFout: "De sensor is te kort voor uw tank ({b})", hoogteOpen: "De hoogte van de tank is niet bekend, dus de lengte is niet getoetst" },
+    en: { titel: "Technical check", allesOk: "We have gone through all your choices: everything is correct.", nakijken: "Your choices match. Points still to be checked: {n}.", foutKop: "This is not correct yet. Points to change: {n}.", noot: "This is an automatic check. We check everything ourselves when we receive your request.", wijzig: "Change", goed: "What is correct ({n})",
+      combi: "All parts match", combiFout: "{x} does not match the other choices", openStap: "Not chosen yet: {x}",
+      druk: "Pressure: {a}, this version is suitable up to {b}", drukFout: "Pressure: you need {a}, but this version is suitable up to {b}", drukOpen: "The highest pressure is not known. This version is suitable up to {b}", drukInfo: "Pressure: this sensor is suitable up to {b}. Check that the pressure in the tank does not get higher", drukVraag: "Please state the highest pressure in the tank in your request",
+      temp: "Temperature: {a} is no problem", tempFout: "Temperature: you need {a}, but this version is suitable up to {b}", tempOpen: "The highest temperature is not known. This version is suitable up to {b}", tempKoel: "The product is hotter than the gauge may become ({b}). It has to cool down in the line to the gauge",
+      product: "Materials withstand {m}", productMits: "{x} withstands {m} only under conditions", productFout: "{x} does not withstand {m}", productOpen: "The product is not known, so the materials have not been checked", glas: "This product can attack the glass. Please add {x} protection",
+      vacuum: "Suitable for vacuum", vacuumFout: "Not suitable for vacuum", vacuumOpen: "It is not known whether a vacuum can occur", vacuumLet: "A vacuum can occur. We will check whether this version can withstand it",
+      maat: "Size: {a} matches your request", maatFout: "Size: {a} does not match your request ({b})", aansluit: "Connection: {a}", aansluitFout: "Connection: you asked for {b}, but {a} was chosen",
+      signaal: "Signal: {a}", signaalFout: "Signal: you asked for {b}, but {a} was chosen", ex: "Suitable for the ATEX zone", exFout: "Not suitable for the ATEX zone", exOpen: "It is not known whether the gauge will be in an ATEX zone",
+      bereik: "Range: {a} matches {b}", bereikKlein: "Range: {a} is too small for {b}", bereikGroot: "Range: {a} is very wide for {b}. The reading will be less accurate", bereikOpen: "The range has not been chosen yet", eis: "Special requirement included: {x}", eisFout: "This requirement is not included yet: {x}", prijsOpen: "This combination is not in the price list. We will check whether it can be supplied",
+      montage: "The mounting position suits this sensor", montageFout: "The mounting position does not suit this sensor", lengte: "Length and range suit your tank", lengteKrap: "Length or range is shorter than the largest height you chose ({b}). Check the actual height of the tank", lengteFout: "The sensor is too short for your tank ({b})", hoogteOpen: "The height of the tank is not known, so the length has not been checked" },
+    de: { titel: "Technische Prüfung", allesOk: "Wir haben alle Ihre Angaben geprüft: Alles stimmt.", nakijken: "Ihre Auswahl passt zusammen. Noch zu prüfende Punkte: {n}.", foutKop: "Das stimmt noch nicht. Zu ändernde Punkte: {n}.", noot: "Das ist eine automatische Prüfung. Bei Ihrer Anfrage prüfen wir alles noch einmal selbst.", wijzig: "Ändern", goed: "Was stimmt ({n})",
+      combi: "Alle Teile passen zusammen", combiFout: "{x} passt nicht zur übrigen Auswahl", openStap: "Noch nicht gewählt: {x}",
+      druk: "Druck: {a}, diese Ausführung darf bis {b}", drukFout: "Druck: Sie brauchen {a}, aber diese Ausführung darf bis {b}", drukOpen: "Der höchste Druck ist nicht bekannt. Diese Ausführung darf bis {b}", drukInfo: "Druck: Dieser Sensor darf bis {b}. Prüfen Sie, ob der Druck im Behälter nicht höher wird", drukVraag: "Bitte nennen Sie den höchsten Druck im Behälter in Ihrer Anfrage",
+      temp: "Temperatur: {a} ist kein Problem", tempFout: "Temperatur: Sie brauchen {a}, aber diese Ausführung darf bis {b}", tempOpen: "Die höchste Temperatur ist nicht bekannt. Diese Ausführung darf bis {b}", tempKoel: "Das Produkt ist heißer, als das Messgerät werden darf ({b}). Es muss in der Leitung zum Messgerät abkühlen",
+      product: "Werkstoffe sind beständig gegen {m}", productMits: "{x} ist nur bedingt beständig gegen {m}", productFout: "{x} ist nicht beständig gegen {m}", productOpen: "Das Produkt ist nicht bekannt, daher sind die Werkstoffe nicht geprüft", glas: "Dieses Produkt kann das Glas angreifen. Nehmen Sie einen Schutz aus {x} dazu",
+      vacuum: "Für Vakuum geeignet", vacuumFout: "Nicht für Vakuum geeignet", vacuumOpen: "Es ist nicht bekannt, ob ein Vakuum entstehen kann", vacuumLet: "Es kann ein Vakuum entstehen. Wir prüfen, ob diese Ausführung dem standhält",
+      maat: "Größe: {a} passt zu Ihrer Angabe", maatFout: "Größe: {a} passt nicht zu Ihrer Angabe ({b})", aansluit: "Anschluss: {a}", aansluitFout: "Anschluss: Sie wünschten {b}, gewählt ist aber {a}",
+      signaal: "Signal: {a}", signaalFout: "Signal: Sie wünschten {b}, gewählt ist aber {a}", ex: "Für die ATEX-Zone geeignet", exFout: "Nicht für die ATEX-Zone geeignet", exOpen: "Es ist nicht bekannt, ob das Gerät in eine ATEX-Zone kommt",
+      bereik: "Messbereich: {a} passt zu {b}", bereikKlein: "Messbereich: {a} ist zu klein für {b}", bereikGroot: "Messbereich: {a} ist sehr groß für {b}. Das lässt sich weniger genau ablesen", bereikOpen: "Der Messbereich ist noch nicht gewählt", eis: "Besondere Anforderung enthalten: {x}", eisFout: "Diese Anforderung fehlt noch: {x}", prijsOpen: "Diese Kombination steht nicht in der Preisliste. Wir prüfen, ob sie lieferbar ist",
+      montage: "Der Montageort passt zu diesem Sensor", montageFout: "Der Montageort passt nicht zu diesem Sensor", lengte: "Länge und Messbereich passen zu Ihrem Behälter", lengteKrap: "Länge oder Messbereich ist kürzer als die größte gewählte Höhe ({b}). Prüfen Sie die tatsächliche Höhe des Behälters", lengteFout: "Der Sensor ist zu kurz für Ihren Behälter ({b})", hoogteOpen: "Die Höhe des Behälters ist nicht bekannt, daher ist die Länge nicht geprüft" },
+  };
+  const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
+  const t = (k, v) => { const x = o.taal(); let s = (TL ? TL.scherm(TEKST, x) : TEKST[x] || TEKST.nl)[k]; Object.keys(v || {}).forEach((n) => { s = s.split("{" + n + "}").join(v[n]); }); return s; };
+  const punt = (soort, k, v, ga) => ({ soort, tekst: t(k, v), ga });
+  function kaart(l) {
+    const van = (s) => l.filter((x) => x.soort === s), fout = van("fout"), let_ = van("let"), ok = van("ok"), stand = fout.length ? "fout" : let_.length ? "let" : "ok", TEKEN = { ok: "✓", let: "!", fout: "✕" };
+    const d = el("div", "controle controle-" + stand); d.setAttribute("role", "status");
+    d.append(el("h4", null, TEKEN[stand] + " " + t("titel")), el("p", null, stand === "fout" ? t("foutKop", { n: fout.length }) : stand === "let" ? t("nakijken", { n: let_.length }) : t("allesOk")));
+    const rij = (x) => {
+      const r = el("div", "controle-rij controle-rij-" + x.soort), s = el("span", null, x.tekst + "."); r.append(el("span", "controle-teken", TEKEN[x.soort]), s);
+      if (x.ga && x.soort !== "ok") { const b = el("button", "link-knop", t("wijzig")); b.type = "button"; b.onclick = x.ga; s.append(" ", b); } return r;
+    };
+    fout.concat(let_).forEach((x) => d.append(rij(x)));
+    if (ok.length) { const u = el("details"); u.append(el("summary", null, t("goed", { n: ok.length })), ...ok.map(rij)); d.append(u); }
+    d.append(el("p", "controle-noot", t("noot"))); return d;
+  }
+  // voor de aanvraag en de offerte (altijd Nederlands): eerst wat niet klopt, dan wat nagekeken moet worden
+  function regels(l) {
+    const x = l.filter((q) => q.soort === "fout").map((q) => "KLOPT NIET: " + q.tekst).concat(l.filter((q) => q.soort === "let").map((q) => "Nakijken: " + q.tekst));
+    return x.length ? x : ["Alles klopt (" + l.length + " punten gecontroleerd)"];
+  }
+  return { t, punt, kaart, regels };
 };
 
 /* Samen kijken voor alle Ebora-configuratoren (Frank 26-12-2026): klant en medewerker doorlopen samen de stappen.

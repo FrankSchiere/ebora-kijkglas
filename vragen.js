@@ -13,6 +13,30 @@ window.ACI_VRAGEN = {
     nl: ["Hoe groot moet het zicht minstens zijn?", "Dit is het deel waar u doorheen kijkt. De aansluitmaat is vaak anders; die zoeken wij erbij."],
     en: ["How large must the viewing area be at least?", "This is the part you look through. The connection size is often different; we will match it for you."],
     de: ["Wie groß muss die Sicht mindestens sein?", "Das ist der Teil, durch den Sie schauen. Die Anschlussgröße ist oft anders; wir suchen sie passend aus."] },
+  "kijk": {
+    nl: ["Wilt u rondom in het product kunnen kijken?", "Rondom kijken kan door een glazen buis. Twee vensters in een metalen huis zijn sterker."],
+    en: ["Do you want an all-round view of the product?", "An all-round view needs a glass tube. Two windows in a metal body are stronger."],
+    de: ["Möchten Sie das Produkt rundum sehen können?", "Rundumsicht geht nur mit einem Glasrohr. Zwei Fenster in einem Metallgehäuse sind robuster."] },
+  "bouw": {
+    nl: ["Zoekt u een compleet kijkglas of alleen een glasring?", "De glasring klemt u tussen uw eigen flenzen. Bouten, pakkingen en flenzen zitten er niet bij."],
+    en: ["Do you need a complete sight glass or only a glass ring?", "You clamp the glass ring between your own flanges. Bolts, gaskets and flanges are not included."],
+    de: ["Suchen Sie ein komplettes Schauglas oder nur einen Glasring?", "Den Glasring klemmen Sie zwischen Ihre eigenen Flansche. Schrauben, Dichtungen und Flansche sind nicht dabei."] },
+  "venster": {
+    nl: ["Hoeveel ruimte is er in de leiding?", "Het korte kijkglas heeft een venster van 50 mm. Het lange laat meer van het product zien."],
+    en: ["How much space is there in the pipe?", "The short sight glass has a 50 mm window. The long one shows more of the product."],
+    de: ["Wie viel Platz ist in der Leitung?", "Das kurze Schauglas hat ein Fenster von 50 mm. Das lange zeigt mehr vom Produkt."] },
+  "norm": {
+    nl: ["Volgens welke norm zijn uw flenzen?", "In Europa is dat meestal EN. De Amerikaanse maten zijn anders en passen er niet op."],
+    en: ["To which standard are your flanges made?", "In Europe this is usually EN. American sizes differ and do not fit."],
+    de: ["Nach welcher Norm sind Ihre Flansche?", "In Europa ist das meist EN. Amerikanische Maße sind anders und passen nicht."] },
+  "draad": {
+    nl: ["Welke schroefdraad zit er op de tank?", "Het kijkglas moet de tegenhanger hebben."],
+    en: ["Which thread is on the tank?", "The sight glass needs the matching one."],
+    de: ["Welches Gewinde hat der Behälter?", "Das Schauglas braucht das Gegenstück."] },
+  "kader": {
+    nl: ["Welke vorm moet het frame hebben?", "Belangrijk als het in een bestaande opening moet passen."],
+    en: ["Which shape should the frame have?", "Important if it has to fit an existing opening."],
+    de: ["Welche Form soll der Rahmen haben?", "Wichtig, wenn er in eine vorhandene Öffnung passen muss."] },
   "dn": {
     nl: ["Welke maat heeft de leiding (DN)?", "Het kijkglas moet dezelfde maat hebben. De maat van de leiding bepaalt ook hoe groot het zicht is."],
     en: ["What size is the pipe (DN)?", "The sight glass must have the same size. The pipe size also determines how large the view is."],
@@ -200,4 +224,50 @@ window.ACI_GLAS = {
   "typ-320": { "dn-25": { d: 63, s16: 10 }, "dn-40": { d: 80, s16: 12 }, "dn-50": { d: 100, s16: 15 }, "dn-80": { d: 125, s10: 15, s16: 20 }, "dn-100": { d: 150, s10: 20, s16: 25 }, "dn-125": { d: 175, s10: 20, s16: 25 }, "dn-150": { d: 200, s10: 25, s16: 30 }, "dn-200": { d: 250, s10: 30, s16: 40 }, "dn-250": { d: 300, s10: 45 }, "dn-300": { d: 355, s10: 45 } },
   "typ-330": { "baulaenge-140-mm": { l: 95, n: 1 }, "baulaenge-170-mm": { l: 140, n: 1 }, "baulaenge-220-mm": { l: 190, n: 1 }, "baulaenge-250-mm": { l: 220, n: 1 }, "baulaenge-300-mm": { l: 280, n: 1 }, "baulaenge-310-mm": { l: 280, n: 1 }, "baulaenge-350-mm": { l: 320, n: 1 }, "baulaenge-370-mm": { l: 340, n: 1 }, "baulaenge-400-mm": { l: 370, n: 1 }, "baulaenge-500-mm": { l: 220, n: 2 }, "baulaenge-600-mm": { l: 280, n: 2 }, "baulaenge-620-mm": { l: 280, n: 2 }, "baulaenge-700-mm": { l: 320, n: 2 }, "baulaenge-740-mm": { l: 340, n: 2 }, "baulaenge-800-mm": { l: 370, n: 2 }, "baulaenge-930-mm": { l: 280, n: 3 }, "baulaenge-1000-mm": { l: 220, n: 4 } },
   "typ-337": { "baulaenge-176-mm": { l: 140, n: 1 }, "baulaenge-226-mm": { l: 190, n: 1 }, "baulaenge-256-mm": { l: 220, n: 1 }, "baulaenge-316-mm": { l: 280, n: 1 }, "baulaenge-376-mm": { l: 340, n: 1 }, "baulaenge-436-mm": { l: 400, n: 1 }, "baulaenge-496-mm": { l: 460, n: 1 }, "baulaenge-536-mm": { l: 500, n: 1 } },
+};
+
+// Verschillen uit de databladen waarmee een gelijke stand in ons advies wordt doorbroken (Frank 26-12: "extra vragen stellen die een onderscheid
+// kunnen maken"). Ontbreekt een kenmerk bij een type, dan telt die vraag daar niet mee.
+window.ACI_SOORT = {
+  "typ-322a": { norm: "asme" },
+  "typ-321a": { norm: "asme" },
+  "typ-322": { norm: "en" },
+  "typ-321": { norm: "en" },
+  "typ-620": { norm: "en", kijk: "rondom", bouw: "compleet", venster: "v200" },
+  "typ-620a": { norm: "asme", kijk: "rondom", bouw: "compleet", venster: "v200" },
+  "typ-622": { kijk: "rondom", bouw: "compleet" },
+  "typ-640": { norm: "en", kijk: "rondom", bouw: "ring" },
+  "typ-640a": { norm: "asme", kijk: "rondom", bouw: "ring" },
+  "typ-641": { norm: "en", kijk: "rondom", bouw: "ring" },
+  "typ-670": { norm: "en", kijk: "rondom", bouw: "compleet", venster: "v50" },
+  "typ-671": { norm: "en", kijk: "rondom", bouw: "compleet", venster: "v50" },
+  "typ-520": { norm: "en", kijk: "vensters", bouw: "compleet" },
+  "typ-520a": { norm: "asme", kijk: "vensters", bouw: "compleet" },
+  "typ-522": { kijk: "vensters", bouw: "compleet" },
+  "typ-530": { norm: "en", kijk: "vensters", bouw: "compleet" },
+  "typ-530a": { norm: "asme", kijk: "vensters", bouw: "compleet" },
+  "typ-531": { kijk: "vensters", bouw: "compleet" },
+  "typ-550": { norm: "en", kijk: "vensters", bouw: "compleet" },
+  "typ-550v": { norm: "en", kijk: "vensters", bouw: "compleet" },
+  "typ-550a": { norm: "asme", kijk: "vensters", bouw: "compleet" },
+  "typ-551": { kijk: "vensters", bouw: "compleet" },
+  "typ-590": { norm: "en", kijk: "vensters", bouw: "compleet" },
+  "typ-392": { draad: "buiten" },
+  "typ-394": { draad: "binnen" },
+  "typ-330": { kader: "recht" },
+  "typ-334": { kader: "recht" },
+  "typ-335": { kader: "ovaal" },
+  "typ-336": { kader: "ovaal" },
+  "typ-337": { kader: "ovaal" },
+};
+// Hoogste druk in bar per aansluitmaat (rij PS in het datablad): bij grotere maten mag er minder druk op. Niet genoemd = de grens van het type geldt.
+window.ACI_PS = {
+  "typ-620": { "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 10, "dn-80": 10, "dn-100": 10, "dn-125": 8, "dn-150": 7, "dn-200": 5 },
+  "typ-620a": { "nps-1-2": 16, "nps-3-4": 16, "nps-1": 16, "nps-1-1-2": 16, "nps-2": 16, "nps-3": 10, "nps-4": 10, "nps-6": 7, "nps-8": 5 },
+  "typ-640": { "dn-10": 16, "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 16, "dn-80": 16, "dn-100": 16, "dn-125": 16, "dn-150": 16, "dn-200": 16, "dn-250": 10, "dn-300": 10, "dn-350": 10, "dn-400": 10, "dn-450": 10, "dn-500": 10 },
+  "typ-640+acryl": { "dn-10": 16, "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 16, "dn-80": 10, "dn-100": 10, "dn-125": 10, "dn-150": 8, "dn-200": 8, "dn-250": 8, "dn-300": 6, "dn-350": 6, "dn-400": 6, "dn-450": 6, "dn-500": 6 },
+  "typ-640a": { "nps-1-2": 20, "nps-3-4": 20, "nps-1": 20, "nps-1-1-4": 20, "nps-1-1-2": 20, "nps-2": 20, "nps-2-1-2": 20, "nps-3": 20, "nps-4": 20, "nps-5": 19, "nps-6": 16, "nps-8": 15, "nps-10": 10, "nps-12": 10, "nps-14": 10, "nps-16": 10, "nps-18": 10, "nps-20": 10 },
+  "typ-640a+acryl": { "nps-1-2": 19, "nps-3-4": 18, "nps-1": 16, "nps-1-1-4": 16, "nps-1-1-2": 16, "nps-2": 16, "nps-2-1-2": 14, "nps-3": 14, "nps-4": 10, "nps-5": 10, "nps-6": 8, "nps-8": 8, "nps-10": 6, "nps-12": 6, "nps-14": 6, "nps-16": 6, "nps-18": 6, "nps-20": 6 },
+  "typ-641": { "dn-10": 40, "dn15": 40, "dn-20": 40, "dn-25": 40, "dn-32": 40, "dn-40": 40, "dn-50": 40, "dn-65": 25, "dn-80": 25, "dn-100": 25, "dn-125": 20 },
+  "typ-671": { "dn15": 40, "dn-20": 40, "dn-25": 40, "dn-32": 30, "dn-40": 25, "dn-50": 25, "dn-65": 25, "dn-80": 25, "dn-100": 25, "dn-125": 20 },
 };
