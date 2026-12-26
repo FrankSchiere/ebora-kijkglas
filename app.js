@@ -721,9 +721,7 @@
     doos.className = "laatste-stap";
 
     if (S.intern) {                    // lokale versie: geen aanvraagformulier, dat verstuurt de klant op de website
-      const k = el("div", "aanvraag-kaart");
-      k.append(el("h3", null, "Aanvraag"), el("p", null, "Kijkt u samen met de klant? Dan kan de klant de aanvraag op de website versturen. Of maak de offerte met de gegevens hiernaast; de gespreksnotitie staat onder de vragen."));
-      doos.append(samenvattingKaart(), k);
+      doos.append(samenvattingKaart(), l4 ? l4.kaart() : el("div"));
       return;
     }
     const kaart = el("div", "aanvraag-kaart");
@@ -1007,6 +1005,14 @@
     teken();
     return true;
   }
+  const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // artikel en offerte in Logic4: configurator_samen/intern.js (alleen lokaal)
+    S, prijs: true, bestaand: () => { const w = webshopArtikel(); return w ? { product_id: w.id, artikelcode: w.code } : null; }, sleutel: () => JSON.stringify(keuzeIds()), body: () => ({ keuzes: keuzeIds() }),
+    offerte: () => { const bc = bestelcode(); return { code: bc && bc.compleet ? bc.tekst : naamVan("type", keuzes.type.id), gesprek: samen ? samen.gesprek() : [],
+      samenvatting: config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)]) }; },
+    uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs uit de ACI-prijslijst, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
+    pdfMap: "Dashboard\\ACI\\Configuraties bij offertes",
+  }) : null;
+  const keuzeIds = () => Object.fromEntries(config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]));
   const alleTypen = () => Object.values((stapMet("type") || {}).options || {}).filter(Array.isArray).flat();
   function vraagKnoppen(id) {          // mogelijke antwoorden; dezelfde lijst bij de klant en bij Ebora
     if (!config) return [];
@@ -1106,7 +1112,7 @@
     }
     $("app").hidden = false;
     $("terug").addEventListener("click", vorige);
-    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); eis = {}; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
+    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
     $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); teken(); });
     const gevraagd = (URLP.get("type") || "").toLowerCase();
     const typeStap = stapMet("type");

@@ -399,6 +399,7 @@ window.EBORA_SAMEN = function (o) {
     wisAntwoorden() { sm.antw = null; sm.beantwoord = {}; },                              // bij opnieuw beginnen
     beantwoord: (id) => sm.beantwoord[id],
     vragen: () => lijst().map((v) => { const [vraag, waarom] = vraagTekst(v.id, o.taal(), v.n); return { id: v.id, vraag, waarom, knoppen: v.knoppen || [] }; }),
+    gesprek: () => Object.keys(sm.beantwoord).filter((id) => id.startsWith("v-")).map((id) => [vraagTekst(id, "nl")[0], { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[sm.beantwoord[id]]]),      // voor de pdf bij de offerte
     info: () => ({ nr: sm.nr, n: sm.n, online: sm.online, anderen: Object.keys(sm.anderen).length, klantTaal: sm.klantTaal, vraag: sm.vraag && sm.vraag.i }),
   };
 };
