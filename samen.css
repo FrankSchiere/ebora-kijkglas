@@ -29,3 +29,4 @@ body.intern:has(.met-samen) { --beeld-breedte: 30%; }
 .slim .slim-tip { color: #92400e; }
 @media (min-width: 761px) { .beeldpaneel.met-samen ~ .configpaneel { padding-left: 52px; } }      /* de foto steekt niet meer over de rand */
 @media (max-width: 760px) { .zijbalk .taal-keuze { position: static; } .taal-menu { left: 12px; right: auto; top: calc(100% + 4px); } .zijbalk { z-index: 70; } }      /* taalmenu altijd in beeld, waar de knop ook staat */
+.slim-lijst { font: inherit; font-size: .92rem; max-width: 100%; padding: 7px 10px; border: 1px solid var(--primair); border-radius: 9px; background: #fff; color: var(--donker); }

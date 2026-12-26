@@ -158,13 +158,13 @@ window.EBORA_SAMEN = function (o) {
   const TEKST = {
     nl: { id: "Meekijk-ID", titel: "Samen kijken met Ebora", uitleg: "Bel ons eerst op {t}. Daarna lopen we de configurator samen met u door.", knop: "Nummer krijgen", vul: "Of vul het nummer in dat u van ons kreeg", ph: "4 cijfers", mee: "Meedoen", cijfers: "Vul de 4 cijfers in die u van ons kreeg.", verbinden: "Verbinden…",
       noem: "Noem dit nummer aan de telefoon. Nog niet gebeld? Bel ons eerst op {t}. Alleen uw keuzes worden gedeeld, niet wat u in het formulier invult.", wacht: "Wacht op Ebora", wachtKlant: "Wacht op de klant", er: "Ebora kijkt mee", klant: "U kijkt mee met de klant", weg: "De ander is niet verbonden",
-      niet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", stop: "Stoppen", fout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", vraagt: "Ebora vraagt", zeg: "Geef uw antwoord aan de telefoon.", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet" },
+      niet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", stop: "Stoppen", fout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", vraagt: "Ebora vraagt", zeg: "Geef uw antwoord aan de telefoon.", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", kies: "Kies het antwoord" },
     en: { id: "Session ID", titel: "View together with Ebora", uitleg: "Please call us first on {t}. We will then go through the configurator together with you.", knop: "Get a number", vul: "Or enter the number you received from us", ph: "4 digits", mee: "Join", cijfers: "Enter the 4 digits you received from us.", verbinden: "Connecting…",
       noem: "Mention this number on the phone. Not called yet? Please call us first on {t}. Only your choices are shared, not what you enter in the form.", wacht: "Waiting for Ebora", wachtKlant: "Waiting for the customer", er: "Ebora is viewing with you", klant: "You are viewing with the customer", weg: "The other side is not connected",
-      niet: "Not found. Is the number correct and is the page still open on the other side?", stop: "Stop", fout: "Viewing together is not possible right now. Call {t} and we will help you.", vraagt: "Ebora asks", zeg: "Please answer on the phone.", ja: "Yes", nee: "No", onbekend: "I do not know" },
+      niet: "Not found. Is the number correct and is the page still open on the other side?", stop: "Stop", fout: "Viewing together is not possible right now. Call {t} and we will help you.", vraagt: "Ebora asks", zeg: "Please answer on the phone.", ja: "Yes", nee: "No", onbekend: "I do not know", kies: "Choose the answer" },
     de: { id: "Sitzungs-ID", titel: "Gemeinsam mit Ebora ansehen", uitleg: "Rufen Sie uns zuerst unter {t} an. Danach gehen wir den Konfigurator gemeinsam mit Ihnen durch.", knop: "Nummer erhalten", vul: "Oder geben Sie die Nummer ein, die Sie von uns erhalten haben", ph: "4 Ziffern", mee: "Teilnehmen", cijfers: "Geben Sie die 4 Ziffern ein, die Sie von uns erhalten haben.", verbinden: "Verbinden…",
       noem: "Nennen Sie diese Nummer am Telefon. Noch nicht angerufen? Rufen Sie uns zuerst unter {t} an. Nur Ihre Auswahl wird geteilt, nicht Ihre Eingaben im Formular.", wacht: "Warten auf Ebora", wachtKlant: "Warten auf den Kunden", er: "Ebora sieht mit", klant: "Sie sehen beim Kunden mit", weg: "Die andere Seite ist nicht verbunden",
-      niet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", stop: "Beenden", fout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", vraagt: "Ebora fragt", zeg: "Bitte antworten Sie am Telefon.", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht" },
+      niet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", stop: "Beenden", fout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", vraagt: "Ebora fragt", zeg: "Bitte antworten Sie am Telefon.", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", kies: "Antwort wählen" },
   };
   const VRAGEN = Object.assign({}, window.EBORA_VRAGEN || {}, o.teksten || {});
   const heeft = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
@@ -190,7 +190,13 @@ window.EBORA_SAMEN = function (o) {
   const sleutel = (id) => (heeft(VRAGEN, id) ? id : (o.sleutel && o.sleutel(id, VRAGEN)) || null);
   const vraagTekst = (id, taal, n) => { const v = VRAGEN[sleutel(id)]; return (v[taal] || v.nl).map((x) => x.replace("{n}", n == null ? "" : n)); };
   const knoppenVoor = (id) => (id.startsWith("v-") ? ["ja", "nee"] : (o.knoppen && o.knoppen(id)) || []);
-  const antwoordTekst = (w) => (["ja", "nee", "onbekend"].includes(w) ? t(w) : (o.antwoordTekst && o.antwoordTekst(w)) || w);
+  const antwoordTekst = (w, id) => (["ja", "nee", "onbekend"].includes(w) ? t(w) : (o.antwoordTekst && o.antwoordTekst(w, id)) || w);
+  function antwoorden(doos, l, id, naam, kies, gekozen) {      // knoppen, en bij veel antwoorden een keuzelijst
+    if (l.length <= 8) return l.forEach((w) => { const kn = el("button", "slim-knop" + (gekozen(w) ? " gekozen" : ""), naam(w)); kn.type = "button"; kn.onclick = () => kies(w); doos.append(kn); });
+    const s = el("select", "slim-lijst"), leegte = el("option", null, t("kies")); leegte.value = ""; s.append(leegte); s.setAttribute("aria-label", vraagTekst(id, o.taal())[0]);
+    l.forEach((w) => { const x = el("option", null, naam(w)); x.value = w; x.selected = gekozen(w); s.append(x); });
+    s.onchange = () => { if (s.value) kies(s.value); }; doos.append(s);
+  }
   // elk bericht: wie (i), rol (r: e = Ebora, k = klant), taal (l) en, van Ebora, de vraag die de klant te zien krijgt (q)
   function stuur(soort, extra) {
     if (!sm.kanaal) return;
@@ -354,7 +360,7 @@ window.EBORA_SAMEN = function (o) {
       const q = sm.kanaal && sm.vraag; b.textContent = ""; b.hidden = !q; if (!q) return;
       const kn = el("div", "slim-knoppen"), l = knoppenVoor(q.i), [v, w] = vraagTekst(q.i, o.taal(), q.n);
       const klaar = (x) => { sm.vraagKlaar = q.s; sm.vraag = null; stuur("antwoord", { s: q.s, w: x }); tekenVragen(); verwerk(q.i, x); };
-      if (l.length) l.concat("onbekend").forEach((x) => { const k2 = el("button", "slim-knop", antwoordTekst(x)); k2.type = "button"; k2.onclick = () => klaar(x); kn.append(k2); });
+      if (l.length) { antwoorden(kn, l, q.i, (x) => antwoordTekst(x, q.i), klaar, () => false); antwoorden(kn, ["onbekend"], q.i, antwoordTekst, klaar, () => false); }
       b.append(el("h3", null, t("vraagt")), el("strong", "slim-vraag", v), el("p", "klein", w), l.length ? kn : el("p", "slim-noot", t("zeg")));
       b.setAttribute("role", "status"); return;
     }
@@ -362,13 +368,13 @@ window.EBORA_SAMEN = function (o) {
       const l = lijst(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = erbij();
       if (sm.vraag && !l.some((v) => v.id === sm.vraag.i)) { sm.vraag = null; stuur("leef"); }      // niet meer van belang: ook bij de klant weg
       b.textContent = ""; b.hidden = !l.length && !sm.antw;
-      if (sm.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(sm.antw.w)), el("span", "klein", vraagTekst(sm.antw.id, o.taal(), sm.antw.n)[0])); b.append(p); }
+      if (sm.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(sm.antw.w, sm.antw.id)), el("span", "klein", vraagTekst(sm.antw.id, o.taal(), sm.antw.n)[0])); b.append(p); }
       l.forEach((v) => {
         const li = el("li"), [vr, wr] = vraagTekst(v.id, o.taal(), v.n), tip = VRAGEN[sleutel(v.id)].tip;
         li.append(el("strong", null, v.controle ? "Even controleren: " + klein(vr) : vr), el("span", "klein", wr + (v.extra ? " " + v.extra : "")), ...(tip ? [el("span", "klein slim-tip", "Tip: " + tip)] : []));
         if (a) { const x = vraagTekst(v.id, a, v.n), s = el("span", "andere-taal"); s.lang = a; s.append(el("strong", null, x[0]), " " + x[1]); li.append(s); }
         const kv = el("div", "slim-knoppen");
-        (v.knoppen || []).forEach((w) => { const kn = el("button", "slim-knop" + (v.verder && sm.beantwoord[v.id] === w ? " gekozen" : ""), (v.label && v.label(w)) || antwoordTekst(w)); kn.type = "button"; kn.onclick = () => verwerk(v.id, w); kv.append(kn); });
+        antwoorden(kv, v.knoppen || [], v.id, (w) => (v.label && v.label(w)) || antwoordTekst(w, v.id), (w) => verwerk(v.id, w), (w) => (v.verder ? sm.beantwoord[v.id] === w : !!v.gekozen && v.gekozen(w)));
         if (v.naar) { const kn = el("button", "slim-knop", "Invullen"); kn.type = "button"; kn.onclick = v.naar; kv.append(kn); }
         if (er) {                      // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant
           const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = !!sm.vraag && sm.vraag.i === v.id;

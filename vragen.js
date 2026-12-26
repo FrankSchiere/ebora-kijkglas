@@ -9,6 +9,18 @@ window.ACI_VRAGEN = {
     nl: ["Wilt u in een leiding kijken of in een tank?", "Voor een leiding en voor een tank zijn er verschillende kijkglazen."],
     en: ["Do you want to look into a pipe or into a tank?", "There are different sight glasses for pipes and for tanks."],
     de: ["Möchten Sie in eine Leitung oder in einen Behälter schauen?", "Für Leitungen und für Behälter gibt es verschiedene Schaugläser."] },
+  "k-vorm": {
+    nl: ["Wilt u een rond kijkglas of een langwerpig kijkglas?", "Door een langwerpig glas ziet u over een grotere hoogte hoe vol de tank is."],
+    en: ["Would you like a round or an oblong sight glass?", "An oblong glass shows the level in the tank over a greater height."],
+    de: ["Möchten Sie ein rundes oder ein längliches Schauglas?", "Durch ein längliches Glas sehen Sie den Füllstand über eine größere Höhe."] },
+  "k-montage": {
+    nl: ["Kan er aan de tank worden gelast, of moet het kijkglas erop worden geschroefd?", "Bij lassen wordt het vast met de tank verbonden. Schroeven kan op een bestaande flens of draad."],
+    en: ["Can the tank be welded, or must the sight glass be screwed on?", "Welding makes a permanent connection to the tank. Screwing is possible on an existing flange or thread."],
+    de: ["Kann am Behälter geschweißt werden, oder muss das Schauglas aufgeschraubt werden?", "Beim Schweißen wird es fest mit dem Behälter verbunden. Schrauben geht auf einem vorhandenen Flansch oder Gewinde."] },
+  "vervang": {
+    nl: ["Vervangt u een bestaand kijkglas van ACI? Welk type is het?", "Dan blijven alleen de keuzes over die bij dat type horen."], tip: "Het typenummer staat vaak op het kijkglas of op de oude bestelling. Ander merk? Vraag om een foto en de maten.",
+    en: ["Are you replacing an existing ACI sight glass? Which type is it?", "Then only the choices that belong to that type remain."],
+    de: ["Ersetzen Sie ein vorhandenes ACI-Schauglas? Welcher Typ ist es?", "Dann bleiben nur die Auswahlmöglichkeiten übrig, die zu diesem Typ gehören."] },
   "k-pressure_ps": {
     nl: ["Wat is de hoogste druk, ook bij een drukstoot?", "Het kijkglas moet die piek aankunnen, niet alleen de normale druk."], tip: "Vraag ook of er vacuüm kan ontstaan.",
     en: ["What is the highest pressure, including pressure surges?", "The sight glass must withstand that peak, not only the normal pressure."],
