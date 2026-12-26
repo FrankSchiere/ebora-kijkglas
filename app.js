@@ -310,6 +310,15 @@
   const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum", druk: "k-pressure_ps", temp: "k-temperature", aansluit: "k-connection", vuil: "k-wisser", cert: "cert", dn: "dn", zicht: "zicht", kijk: "kijk", bouw: "bouw", venster: "venster", draad: "draad", kader: "kader", norm: "norm" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
   let sitGezien = false;               // stap "Uw situatie" (rechts, zoals bij Dinel) doorlopen
   let viaAdvies = false, adviesGezien = false, codeWens = {}, melding = "";      // type gekozen uit ons advies; advies overgeslagen; keuzes uit een ingevulde bestelcode
+  // Aanpassen mag geen andere keuzes kosten (Frank 26-12): wat gekozen is, wordt als wens onthouden (codeWens) en na elke wijziging opnieuw ingevuld als het nog kan
+  let compleet = false, adviesTop = "";      // eindscherm al eens bereikt: dan na een wijziging meteen terug, of naar de keuze die nog open staat
+  const eersteOpen = () => config.steps.findIndex((s) => s.isFinal || !s.isSit && !s.isAdv && !keuzes[s.key] && !overslaan(s.key));
+  function onthoud(zonder) { config.steps.forEach((s) => { if (keuzes[s.key] && !vooraf.has(s.key)) codeWens[s.key] = [keuzes[s.key].id]; }); (zonder || []).forEach((k) => delete codeWens[k]); }
+  function meldVerlies(oud, zonder) {      // zeggen wat er door de wijziging veranderde; standaardkeuzes (vooraf) vult de configurator zelf in
+    const open = eersteOpen(), l = config.steps.filter((s, i) => oud[s.key] && s.key !== zonder && (keuzes[s.key] ? keuzes[s.key].id !== oud[s.key].id : i === open || !config.steps[open].isFinal && i < open || config.steps[open].isFinal));
+    if (l.length) melding = (melding ? melding + " " : "") + C.t("veranderd", { x: l.map((s) => vertaal(s.title_i18n, s.title)).join(", ") });
+  }
+  const gekozenNu = () => { const x = {}; config.steps.forEach((s) => { if (keuzes[s.key] && !vooraf.has(s.key)) x[s.key] = keuzes[s.key]; }); return x; };
   const eisMag = (k, w) => (k === "inhoud" ? typeof w === "string" && /^[1-9]\d{0,6}$/.test(w) : EIS[k].includes(w)) || w === "onbekend";
   // volgorde op het scherm, en welke maten er bij de vorm passen
   let reserve = 0, glasLijst = {};      // reserveglas: gewenst aantal; besteleenheden uit data/glas.json
@@ -635,12 +644,14 @@
   let diashow = null;
 
   function kies(stap, optie) {
-    const vorige = keuzes[stap.key];
-    keuzes[stap.key] = optie;
+    const vorige = keuzes[stap.key], oud = gekozenNu(), anders = !vorige || vorige.id !== optie.id;
+    onthoud();
+    keuzes[stap.key] = optie; codeWens[stap.key] = [optie.id];
     vooraf.delete(stap.key);
-    if (!vorige || vorige.id !== optie.id) wisNa(stap.key);
-    vulUit();
-    huidig = volgendeVanaf(Math.min(huidig + 1, config.steps.length - 1));
+    if (anders) wisNa(stap.key);
+    vulUit();                          // latere keuzes die nog kunnen, komen hier terug
+    if (anders && vorige) meldVerlies(oud, stap.key);
+    huidig = compleet ? eersteOpen() : volgendeVanaf(Math.min(huidig + 1, config.steps.length - 1));
     const held = $("held");
     held.classList.add("puls");
     setTimeout(() => held.classList.remove("puls"), 300);
@@ -687,7 +698,7 @@
     doos.append(X.codeVak(), el("p", "situatie-uitleg", t("situatieUitleg")));
     EIS_SCHERM.filter(geldt).forEach((k) => {
       if (k === "product") {           // zoeken in alle media, zoals bij Dinel
-        const v = vraagBlok("product", [], null, null); v.append(X.zoekvak(eis.product, (id) => { if (id) eis.product = id; else delete eis.product; zetStaat(staatNu()); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
+        const v = vraagBlok("product", [], null, null); v.append(X.zoekvak(eis.product, (id) => { zetProduct(id); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
         const m = X.medium(eis.product), rvs = m && X.oordeel(m.id, "rvs");
         if (m && rvs < 2) v.append(el("p", "let-op", t(rvs ? "rvsMits" : "rvsNiet", { m: X.inZin(m.id) })));
         if (m && m.voedsel) v.append(el("p", "vraag-waarom", X.t("voedsel")));
@@ -703,17 +714,30 @@
     const v = vraagBlok("vervang", [], null, null), s = el("select", "form-invoer form-select"), leeg = el("option", null, t("geenType")); leeg.value = ""; s.append(leeg);
     s.setAttribute("aria-label", vraagVan("vervang").tekst[0]);
     alleTypen().forEach((o) => { const x = el("option", null, vertaal(o.name_i18n, o.name)); x.value = o.id; x.selected = o.id === vastType && !viaAdvies; s.append(x); });
-    s.onchange = () => { vastType = s.value || null; viaAdvies = false; codeWens = {}; keuzes = {}; vooraf.clear(); teken(); };
+    s.onchange = () => { onthoud(["type", "category"]); vastType = s.value || null; viaAdvies = false; keuzes = {}; vooraf.clear(); teken(); };
     v.append(s); doos.append(v);
     const verder = el("button", "knop-verder", t("verder")); verder.type = "button"; verder.onclick = naSituatie; doos.append(verder);
   }
   function zetEis(k, w) {              // nog een keer klikken = antwoord weg; wat niet meer past, valt weg
+    const st = EIS_STAP[k] || (["dn", "zicht"].includes(k) ? "nominal_size" : ""), was = eisBekend()[k];
+    onthoud(st && was && (st === "nominal_size" || (codeWens[st] || [])[0] === was || keuzes[st] && keuzes[st].id === was) ? [st] : []);      // kwam die keuze uit het vorige antwoord, dan volgt hij het nieuwe
+    if (st && !codeWens[st]) delete keuzes[st];
     if (eis[k] === w) delete eis[k]; else eis[k] = w;
     if (k === "plek") { delete eis.vorm; delete eis.montage; delete eis.aansluit; delete eis.vuil; delete eis.zicht; delete eis.dn; SOORT.forEach((x) => delete eis[x]); } else if (k === "montage") { delete eis.aansluit; delete eis.draad; } else if (k === "vorm") { delete eis.zicht; if (eis.vorm === "lang") delete eis.montage; }
-    zetStaat(staatNu());
+    eisVerwerkt();
   }
-  function naarAdvies() {              // terug naar ons advies: het gekozen type en alles daarna vervalt
-    if (viaAdvies) { vastType = null; viaAdvies = false; keuzes = {}; vooraf.clear(); }
+  function eisVerwerkt() {             // standaardkeuzes opnieuw bepalen, eigen keuzes terugzetten
+    vooraf.forEach((k) => delete keuzes[k]); vooraf.clear(); zetStaat(staatNu());
+    if (sitGezien) { vulUit(); teken(); }
+  }
+  function zetProduct(id) { onthoud(); if (id) eis.product = id; else delete eis.product; eisVerwerkt(); }
+  function kiesUitAdvies(o) {          // zelfde type: alles blijft staan; ander type: overnemen wat daar ook kan
+    const l = adviesLijst(); adviesTop = l.length ? l[0].o.id : "";
+    if (vastType === o.id && Object.keys(keuzes).length) { viaAdvies = true; huidig = eersteOpen(); teken(); document.querySelector(".configpaneel").scrollTop = 0; return; }
+    const oud = gekozenNu(); onthoud(["type", "category"]);
+    vastType = o.id; viaAdvies = true; keuzes = {}; vooraf.clear(); vulUit(); meldVerlies(oud, "type"); verderNa();
+  }
+  function naarAdvies() {              // terug naar ons advies; het gekozen type blijft staan tot er een ander gekozen wordt
     adviesGezien = false; huidig = config.steps.findIndex((s) => s.isAdv); teken(); document.querySelector(".configpaneel").scrollTop = 0;
   }
   function verderNa() {                // eerste stap die nog open staat
@@ -813,7 +837,7 @@
       m.append(...(weg.length ? [el("p", null, t("zonderDit")), rijtje] : [el("p", null, t("geenOpties"))]), contactRegel()); doos.append(m); return; }
     X.advies(doos, l.slice(0, 8).map((r, n) => ({ top: X.evenGoed(r, l[0]), achter: n ? X.achter(r, l[0]) : null, titel: vertaal(r.o.name_i18n, r.o.name), oms: vertaal(r.o.description_i18n), foto: optieFoto(r.o), plus: r.plus, min: r.min, voorwaarden: r.vw,
       meta: naamVan("category", r.cat) + " · " + naamVan("pressure_ps", stapMet("pressure_ps").options.filter((d) => barVan(d.id) <= r.pmax && d.id !== "vakuum").sort((a, b) => barVan(b.id) - barVan(a.id))[0].id) + " · " + naamVan("temperature", "bis-" + r.tmax + "-c"),
-      kies: () => { vastType = r.o.id; viaAdvies = true; keuzes = {}; vooraf.clear(); verderNa(); } })), verschilBlok(l));
+      kies: () => kiesUitAdvies(r.o) })), verschilBlok(l));
     if (eisBekend().product) doos.append(el("p", "prijs-noot", X.t("bron")));
   }
 
@@ -838,7 +862,7 @@
       d.v = r.uit("type") || null; KM_STAP.forEach((k) => { const w = r.uit(k); if (w) d.k.push([k, w]); });
       try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; const c = r.uit("eis_cert"); if (c) d.e.cert = c; if (r.lees(1)) d.e.inhoud = String(r.lees(24)); const n = r.uit("eis_dn"); if (n) d.e.dn = n; const zi = r.uit("eis_zicht"); if (zi) d.e.zicht = zi; if (r.lees(1)) d.r = r.lees(10); SOORT.forEach((k) => { const q = r.uit("eis_" + k); if (q) d.e[k] = q; }); } catch (e) { /* referentie van voor deze vraag */ }
     } catch (e) { return X.t("fout"); }
-    codeWens = {}; zetStaat(d);
+    codeWens = {}; compleet = false; zetStaat(d);
     if (d.k.some(([k, w]) => !keuzes[k] || keuzes[k].id !== w)) { melding = X.t("oud"); teken(); }
     return "";
   }
@@ -867,19 +891,25 @@
     vulUit(); if (!config.steps.every((s) => s.isFinal || s.isSit || s.isAdv || keuzes[s.key] || overslaan(s.key))) melding = X.t("codeDeel");
     verderNa(); return "";
   }
-  function naSituatie() {
-    if (viaAdvies) { vastType = null; viaAdvies = false; keuzes = {}; vooraf.clear(); }
-    sitGezien = true; codeWens = {};
-    const cat = stapMet("category");
-    if (vastType) { if (!Object.keys(keuzes).length) return verderNa(); }
-    else if (!Object.keys(keuzes).length) { adviesGezien = !eisBekend().plek; if (!adviesGezien) return naarAdvies(); }
+  function naSituatie(blijf) {         // blijf = beantwoord vanuit de eindcontrole: dan ook op dezelfde plek blijven
+    const had = Object.keys(keuzes).length, oud = gekozenNu(), paneel = document.querySelector(".configpaneel"), plek = [paneel.scrollTop, window.scrollY];
+    onthoud(); sitGezien = true;
+    if (viaAdvies) {
+      const l = adviesLijst(), nu = l.find((x) => x.o.id === vastType);
+      if (!nu) {                       // alleen dan een ander type kiezen; de overige keuzes blijven onthouden
+        melding = C.t("past_niet", { x: vastTypeNaam() }); vastType = null; viaAdvies = false; keuzes = {}; vooraf.clear(); delete codeWens.type; delete codeWens.category;
+        return naarAdvies();
+      }
+      if (adviesTop && l[0].o.id !== adviesTop && !X.evenGoed(nu, l[0])) melding = C.t("ander_advies", { x: vastTypeNaam(), b: vertaal(l[0].o.name_i18n, l[0].o.name) });
+      adviesTop = l[0].o.id;
+    } else if (!vastType && !had) { adviesGezien = !eisBekend().plek; if (!adviesGezien) return naarAdvies(); }
+    keuzes = {}; vooraf.clear(); vulUit();
     if (!keuzes.category) {            // blijft er een productgroep over, dan die meteen nemen
-      const over = optiesVoor(cat).filter(kiesbaar);
-      if (over.length === 1) keuzes.category = over[0];
+      const over = optiesVoor(stapMet("category")).filter(kiesbaar);
+      if (over.length === 1) { keuzes.category = over[0]; vulUit(); }
     }
-    huidig = config.steps.findIndex((s) => s.isFinal || !keuzes[s.key] && !overslaan(s.key));
-    vulStandaardExtras(); teken();
-    document.querySelector(".configpaneel").scrollTop = 0;
+    meldVerlies(oud); huidig = eersteOpen(); teken();
+    if (blijf && config.steps[huidig].isFinal) { paneel.scrollTop = plek[0]; window.scrollTo(0, plek[1]); } else paneel.scrollTop = 0;
   }
 
   function optieFoto(o) { return afb((o.images || [])[0] || bcAfbeeldingAci[o.id]); }
@@ -1156,7 +1186,10 @@
   const C = window.EBORA_CONTROLE({ taal: () => taal });
   function controle() {
     const e = eisBekend(), id = keuzes.type && keuzes.type.id, uit = []; if (!id) return uit;
-    const kn = (k) => vertaal(keuzes[k].name_i18n, keuzes[k].name), ma = keuzes.nominal_size && keuzes.nominal_size.id, add = (soort, k, v, ga) => uit.push(C.punt(soort, k, v, ga));
+    const kn = (k) => vertaal(keuzes[k].name_i18n, keuzes[k].name), ma = keuzes.nominal_size && keuzes.nominal_size.id, add = (soort, k, v, ga, vraag) => uit.push(C.punt(soort, k, v, ga, vraag));
+    // antwoord meteen hier geven; de rest van de keuzes blijft staan
+    const vr = (k) => () => (k === "product" ? (() => { const b = vraagBlok("product", [], null, null); b.append(X.zoekvak(eis.product, (w) => { if (w) { zetProduct(w); naSituatie(true); } })); return b; })()
+      : vraagBlok(EIS_VRAAG[k], eisKeuzes(k).concat("onbekend").map((w) => [w, eisTekst(w)]), eis[k], (w) => { if (eis[k] !== w) zetEis(k, w); naSituatie(true); }));
     const naar = (k) => () => { huidig = Math.max(0, config.steps.findIndex((x) => x.key === k)); teken(); }, sit = () => { huidig = 0; teken(); }, echt = config.steps.filter((x) => !x.isFinal && !x.isSit && !x.isAdv);
     const o = alleTypen().find((x) => x.id === id), v = (o && o.visibleWhen) || {}, bron = (k) => keuzes[k] && (stapMet(k).options || []).find((x) => x.id === keuzes[k].id);
     // elke keuze opnieuw langs de regels van ACI
@@ -1167,21 +1200,21 @@
     const ps = keuzes.pressure_ps, acryl = !!keuzes.glass && keuzes.glass.id === "acrylglas", pn = keuzes.pressure && /^pn-(\d+)$/.exec(keuzes.pressure.id), typeMax = VACUUM_BAR[id] || maxVan(v.pressure_ps || [], barVan) || Infinity;
     const max = Math.min(typeMax, psVan(id, "*"), ma ? psVan(id, ma, acryl) : Infinity, ma && isSgw(keuzes.wisser) ? wisserMax(id, ma) : Infinity, keuzes.gasket ? pakMax(id, keuzes.gasket.id) : Infinity, keuzes.glass ? glasMax(id, keuzes.glass.id) : Infinity, pn ? +pn[1] : Infinity), wil = Math.max(ps && ps.id !== "vakuum" ? barVan(ps.id) : 0, e.druk ? barVan(e.druk) : 0), maxT = barTekst(max) + " bar";
     if (max !== Infinity) {
-      if (wil > max + 0.001) add("fout", "drukFout", { a: barTekst(wil) + " bar", b: maxT }, naar("pressure_ps")); else if (eis.druk === "onbekend" || !ps && !e.druk) add("let", "drukOpen", { b: maxT }, sit); else add("ok", "druk", { a: e.druk ? eisTekst(e.druk) : kn("pressure_ps"), b: maxT });
+      if (wil > max + 0.001) add("fout", "drukFout", { a: barTekst(wil) + " bar", b: maxT }, naar("pressure_ps")); else if (eis.druk === "onbekend" || !ps && !e.druk) add("let", "drukOpen", { b: maxT }, sit, vr("druk")); else add("ok", "druk", { a: e.druk ? eisTekst(e.druk) : kn("pressure_ps"), b: maxT });
     }
     if (isSgw(keuzes.wisser) && ma && wisserMax(id, ma) === Infinity && wil > 0.5) add("let", "wisserDruk");
     // temperatuur: type, pakking en glas moeten alle drie zo warm mogen worden
     const tk = keuzes.temperature && keuzes.temperature.id, wilT = Math.max(tk ? graden(tk) : 0, e.temp ? graden(e.temp) : 0), grens = [v.temperature].concat(["gasket", "glass"].map((k) => ((bron(k) || {}).visibleWhen || {}).temperature)).filter((x) => Array.isArray(x) && x.length && !x.includes("__SKIP__")), maxG = grens.length ? Math.min(...grens.map((x) => maxVan(x, graden))) : 0;
-    if (maxG) { if (wilT > maxG) add("fout", "tempFout", { a: wilT + " °C", b: maxG + " °C" }, sit); else if (eis.temp === "onbekend" || !tk && !e.temp) add("let", "tempOpen", { b: maxG + " °C" }, sit); else add("ok", "temp", { a: wilT + " °C" }); }
+    if (maxG) { if (wilT > maxG) add("fout", "tempFout", { a: wilT + " °C", b: maxG + " °C" }, sit, vr("temp")); else if (eis.temp === "onbekend" || !tk && !e.temp) add("let", "tempOpen", { b: maxG + " °C" }, sit, vr("temp")); else add("ok", "temp", { a: wilT + " °C" }); }
     // product tegen pakking, glas en RVS
-    if (!e.product) add("let", "productOpen", {}, sit);
+    if (!e.product) add("let", "productOpen", {}, sit, vr("product"));
     else {
       const m = X.inZin(e.product), b = bescherming(), min = ["gasket", "glass"].filter((k) => keuzes[k]).map((k) => [bestendig(k, keuzes[k].id), kn(k), k]).concat([[X.oordeel(e.product, "rvs"), "RVS", null]]).filter((x) => x[0] != null && x[0] < 2);
       min.forEach(([c, x, k]) => { if (!(k === "glass" && c === 1 && b)) add(c ? "let" : "fout", c ? "productMits" : "productFout", { x, m }, k ? naar(k) : null); }); if (!min.length) add("ok", "product", { m });
       if (b && !["variante", "zubehoer", "glass"].some((k) => keuzes[k] && (b === "fep" ? /fep|halar/ : /glimmer/).test(keuzes[k].id))) add("let", "glas", { x: b === "fep" ? "FEP" : "mica" });
     }
     const vac = !!VACUUM_BAR[id] || !!keuzes.variante && keuzes.variante.id === "vakuum";
-    if (e.vacuum === "ja") add(vac ? "ok" : "fout", vac ? "vacuum" : "vacuumFout", {}, sit); else if (e.vacuum !== "nee") add("let", "vacuumOpen", {}, sit);
+    if (e.vacuum === "ja") add(vac ? "ok" : "fout", vac ? "vacuum" : "vacuumFout", {}, sit, vr("vacuum")); else if (e.vacuum !== "nee") add("let", "vacuumOpen", {}, sit, vr("vacuum"));
     if (ma && (e.dn || e.zicht)) { const goed = maatVoor(id, [ma]); if (goed !== undefined) add(goed ? "ok" : "fout", goed ? "maat" : "maatFout", { a: kn("nominal_size"), b: eisTekst(e.zicht || e.dn) }, naar("nominal_size")); }
     if (keuzes.connection) {
       const norm = ((window.ACI_SOORT || {})[id] || {}).norm, botst = e.aansluit && keuzes.connection.id !== e.aansluit ? e.aansluit : e.norm && norm && norm !== e.norm ? e.norm : "";
@@ -1226,6 +1259,7 @@
   }
 
   function tekenAanvraag() {
+    compleet = true;
     const doos = $("opties");
     doos.textContent = "";
     doos.className = "laatste-stap";
@@ -1557,11 +1591,11 @@
   function vraagAntwoord(id, w) {
     if (!vraagKnoppen(id).includes(w)) return;
     const nu = config.steps[huidig], k = nu.key === "category" || !id.startsWith("k-") ? VRAAG_EIS[id] : undefined;
-    if (id === "vervang") { vastType = w; keuzes = {}; vooraf.clear(); vulVooraf(); return teken(); }
+    if (id === "vervang") { onthoud(["type", "category"]); vastType = w; keuzes = {}; vooraf.clear(); vulVooraf(); return teken(); }
     if (!k) return kies(nu, optiesVoor(nu).find((o) => o.id === w));
     if (id === "vacuum") return zetEis(k, w);
     eis[k] = eis[k] === w ? undefined : w; if (!eis[k]) delete eis[k];      // nog een keer klikken = antwoord weg
-    if (id === "product" && keuzes.gasket && eisReden(stapMet("gasket"), keuzes.gasket)) { delete keuzes.gasket; vooraf.delete("gasket"); wisNa("gasket"); vulStandaardExtras(); if (!keuzes.gasket) huidig = Math.min(huidig, config.steps.indexOf(stapMet("gasket"))); }
+    if (id === "product" && keuzes.gasket && eisReden(stapMet("gasket"), keuzes.gasket)) { onthoud(["gasket"]); delete keuzes.gasket; vooraf.delete("gasket"); wisNa("gasket"); vulUit(); if (!keuzes.gasket) huidig = Math.min(huidig, config.steps.indexOf(stapMet("gasket"))); }
     const over = nu.key === "category" && id !== "product" ? optiesVoor(nu).filter(kiesbaar) : [];
     if (over.length === 1) return kies(nu, over[0]);                          // nog een mogelijkheid: meteen gekozen
     teken();
@@ -1584,7 +1618,7 @@
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "aci", naam: "kijkglas-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!config && !$("app").hidden,
     staat: staatNu,
-    zet: zetStaat, begin: (d) => !(d.k || []).length && !d.v && !d.g && !Object.keys(d.e || {}).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
+    zet: (d) => { codeWens = {}; return zetStaat(d); }, begin: (d) => !(d.k || []).length && !d.v && !d.g && !Object.keys(d.e || {}).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
     vragen: stapVragen, knoppen: vraagKnoppen, antwoord: vraagAntwoord,
     terug: (id) => { const k = { "k-category": ["plek", "vorm", "montage"], "k-vorm": ["vorm"], "k-montage": ["montage"], product: ["product"], helder: ["helder"], vacuum: ["vacuum"], cert: ["cert"] }[id]; if (k) { k.forEach((x) => delete eis[x]); teken(); } },
     anders: (x) => openInvoer(x), antwoordTekst: (w, id) => { if (id === "product") return X.naam(w); if (EIS_TEKST.nl[w] || id === "cert") return eisTekst(w); const o = id === "vervang" ? alleTypen().find((x) => x.id === w) : optiesVoor(config.steps[huidig]).find((x) => x.id === w); return o ? vertaal(o.name_i18n, o.name) : w; },
@@ -1595,7 +1629,7 @@
   function vorige() {
     let i = huidig - 1;
     while (i > 0 && !keuzes[config.steps[i].key] && overslaan(config.steps[i].key)) i--;
-    if (viaAdvies && (config.steps[Math.max(0, i)].isSit || config.steps[i].isAdv)) return naarAdvies();
+    if (viaAdvies && !config.steps[huidig].isAdv && (config.steps[Math.max(0, i)].isSit || config.steps[i].isAdv)) return naarAdvies();
     huidig = Math.max(0, i);
     teken();
   }
@@ -1656,8 +1690,8 @@
     }
     $("app").hidden = false;
     $("terug").addEventListener("click", vorige);
-    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; reserve = 0; sitGezien = viaAdvies = adviesGezien = false; codeWens = {}; if (!URLP.get("type")) vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
-    $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); sitGezien = viaAdvies = adviesGezien = false; codeWens = {}; huidig = 0; zetDiashow(false); teken(); });
+    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; reserve = 0; sitGezien = viaAdvies = adviesGezien = compleet = false; adviesTop = ""; codeWens = {}; if (!URLP.get("type")) vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
+    $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); sitGezien = viaAdvies = adviesGezien = compleet = false; adviesTop = ""; codeWens = {}; huidig = 0; zetDiashow(false); teken(); });
     const gevraagd = (URLP.get("type") || "").toLowerCase();
     const typeStap = stapMet("type");
     if (gevraagd && typeStap && Object.values(typeStap.options || {}).filter(Array.isArray).flat().some((x) => x.id === gevraagd)) {

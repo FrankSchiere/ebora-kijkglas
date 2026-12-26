@@ -54,4 +54,7 @@ p.code-uit { margin: 8px 0 0; color: #b4233c; font-size: .9rem; } p.code-uit:emp
 /* technische eindcontrole (controle.js, Frank 26-12) */
 .controle { margin: 0 0 22px; padding: 14px 18px; border-radius: 14px; border: 1px solid #6ee7b7; background: #ecfdf5; font-size: .92rem; line-height: 1.45; color: var(--donker); } .controle-let { border-color: #fcd34d; background: #fffbeb; } .controle-fout { border-color: #fca5a5; background: #fef2f2; }
 .controle h4 { margin: 0 0 4px; font-size: 1.05rem; } .controle p { margin: 0 0 6px; } .controle .controle-noot { margin: 8px 0 0; font-size: .84rem; color: #475569; } .controle details { margin-top: 8px; } .controle summary { cursor: pointer; font-weight: 600; }
+/* melding boven het eindscherm: eigen regel, anders drukt hij de twee kaarten ernaast in elkaar */
+.laatste-stap:has(> .let-op) { flex-wrap: wrap; } .laatste-stap > .let-op { flex: none; width: 100%; box-sizing: border-box; margin: 0; }
+.controle-vraag .vraag { margin: 8px 0 10px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #cbd5e1; color: var(--donker); }
 .controle-rij { display: flex; gap: 8px; margin-top: 5px; } .controle-teken { flex: none; width: 12px; font-weight: 800; color: #047857; } .controle-rij-let .controle-teken { color: #b45309; } .controle-rij-fout .controle-teken { color: #b4233c; } .controle .link-knop { background: none; border: 0; padding: 0; margin: 0; color: var(--primair); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
