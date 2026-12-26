@@ -262,6 +262,8 @@ window.ACI_SOORT = {
 };
 // Hoogste druk in bar per aansluitmaat (rij PS in het datablad): bij grotere maten mag er minder druk op. Niet genoemd = de grens van het type geldt.
 window.ACI_PS = {
+  // "*" = grens van het hele type volgens het datablad; ACI's configurator gaat hier hoger (40, 50 en 320 bar)
+  "typ-330": { "*": 35 }, "typ-550a": { "*": 40 }, "typ-390": { "*": 250 },
   // met wisser SGW zit er een gat in het glas: veel minder druk. Glas en grens uit ACI's prijslijst 320 en SGW (08/2025).
   "typ-320+wisser": { "dn-50": 8, "dn-80": 5, "dn-100": 5, "dn-125": 8, "dn-150": 5, "dn-200": 4, "dn-250": 4, "dn-300": 4 },
   "typ-620": { "dn15": 16, "dn-20": 16, "dn-25": 16, "dn-32": 16, "dn-40": 16, "dn-50": 16, "dn-65": 10, "dn-80": 10, "dn-100": 10, "dn-125": 8, "dn-150": 7, "dn-200": 5 },
@@ -273,3 +275,8 @@ window.ACI_PS = {
   "typ-641": { "dn-10": 40, "dn15": 40, "dn-20": 40, "dn-25": 40, "dn-32": 40, "dn-40": 40, "dn-50": 40, "dn-65": 25, "dn-80": 25, "dn-100": 25, "dn-125": 20 },
   "typ-671": { "dn15": 40, "dn-20": 40, "dn-25": 40, "dn-32": 30, "dn-40": 25, "dn-50": 25, "dn-65": 25, "dn-80": 25, "dn-100": 25, "dn-125": 20 },
 };
+// Hoogste druk in bar per pakking en per glas, uit de tabel "Betriebsbedingungen" (DRUCK) in de databladen 330, 392, 530, 550, 551, 640A en 641
+// (Frank 26-12: "Zijn er nog andere accessoires die druk beperken?"). ACI's eigen configurator laat FKM, NBR, siliconen en EPDM tot 25 bar toe,
+// maar de databladen zetten daar een kruis; wij houden het datablad aan. Grafiet heeft geen aparte grens. Uitzondering per type gaat voor.
+window.ACI_PAK = { "*": { fkm: 16, nbr: 16, silikon: 16, epdm: 16, ptfe: 40, "klingersil-c4400": 40 }, "typ-641": { fkm: 25 } };
+window.ACI_GLASDRUK = { "typ-330": { "borosilikatglas-ungehaertet": 16 } };
