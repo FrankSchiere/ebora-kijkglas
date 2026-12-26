@@ -9,6 +9,10 @@ window.ACI_VRAGEN = {
     nl: ["Is het product helder, of donker of troebel?", "Dit bepaalt welk glas het beste is, en of er extra licht nodig is."],
     en: ["Is the product clear, or dark or cloudy?", "This determines which glass is best, and whether extra light is needed."],
     de: ["Ist das Produkt klar, oder dunkel oder trüb?", "Das bestimmt, welches Glas am besten ist und ob zusätzliches Licht nötig ist."] },
+  "cert": {
+    nl: ["Is een materiaalcertificaat nodig?", "Bij drukvaten is dat vaak verplicht. Het moet vooraf worden besteld, want achteraf kan het meestal niet."], tip: "Niets toezeggen: ACI kijkt per order na of het kan. Weet de klant het niet, klik dan op 'Weet ik niet' en reken het samen uit.",
+    en: ["Is a material certificate required?", "For pressure vessels it is often mandatory. It must be ordered in advance, because afterwards it is usually not possible."],
+    de: ["Wird ein Werkstoffzeugnis benötigt?", "Bei Druckbehältern ist es oft vorgeschrieben. Es muss vorab bestellt werden, nachträglich ist es meist nicht möglich."] },
   "vacuum": {
     nl: ["Kan er ook vacuüm ontstaan?", "Niet elk kijkglas kan zowel tegen druk als tegen vacuüm."], tip: "Dat gebeurt ook bij leegpompen, of als een tank na stomen afkoelt.",
     en: ["Can a vacuum also occur?", "Not every sight glass can withstand both pressure and vacuum."],
