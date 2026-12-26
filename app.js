@@ -364,7 +364,7 @@
     if (!r.nodig) return;
     b.append(el("p", "cert-uitslag" + (r.cat >= 2 ? " verplicht" : ""), certUitleg(r)));
     if (r.soort) b.append(el("p", "vraag-waarom", ct("als", { x: ct(r.soort) }) + (r.twijfel ? " " + ct("twijfel") : "")));
-    b.append(el("p", "vraag-waarom", ct("indicatie")), X.knop("adv-kies", r.nodig === "nee" ? ct("geen") : ct("neem", { x: nummer(r.nodig) }), () => zetEis("cert", r.nodig)));
+    b.append(el("p", "vraag-waarom", ct("indicatie")), X.knop("keus-kies", r.nodig === "nee" ? ct("geen") : ct("neem", { x: nummer(r.nodig) }), () => zetEis("cert", r.nodig)));
   }
 
   // ── FEP, mica, wisser of sproeier (Frank 26-12). Grenzen uit ACI's databladen: FEP-scherm bij hoge pH tot 120 °C; mica bij stoom, hitte en

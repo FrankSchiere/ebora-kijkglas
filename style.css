@@ -307,4 +307,4 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .let-op { background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin: 10px 0 0; } .opties > .let-op { grid-column: 1 / -1; margin: 0; }
 .advies-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .cert-help { margin-top: 10px; } .cert-vak { margin-top: 12px; padding: 14px 18px; border: 1px solid var(--rand); border-radius: 14px; background: var(--vlak-2); } .cert-vak h5, .cert-label { display: block; margin: 0 0 8px; font-size: .95rem; font-weight: 700; } .cert-vak .form-invoer { max-width: 150px; } .cert-mist { margin: 10px 0 0; font-size: .9rem; }
-.cert-uitslag { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; font-weight: 600; } .cert-uitslag.verplicht { background: #fef3c7; color: #78350f; } .cert-vak .adv-kies { margin-top: 10px; }
+.cert-uitslag { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; font-weight: 600; } .cert-uitslag.verplicht { background: #fef3c7; color: #78350f; } .cert-vak .keus-kies { margin-top: 10px; }

@@ -291,21 +291,21 @@ window.EBORA_EXTRA = function (o) {
   }
 
   // ── advies ──
-  const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "adv-regel adv-" + cls); r.append(el("span", "adv-teken", teken), el("span", null, x)); return r; });
-  const vwBlok = (l) => { if (!l.length) return []; const v = el("div", "adv-voorwaarden"); v.append(el("span", "adv-kop", t("voorwaarden") + ":"), ...regels("min", "!", l)); return [v]; };
+  const regels = (cls, teken, l) => l.map((x) => { const r = el("span", "keus-regel keus-" + cls); r.append(el("span", "keus-teken", teken), el("span", null, x)); return r; });
+  const vwBlok = (l) => { if (!l.length) return []; const v = el("div", "keus-voorwaarden"); v.append(el("span", "keus-kop", t("voorwaarden") + ":"), ...regels("min", "!", l)); return [v]; };
   const beeld = (x, cls) => { const m = el("div", cls), i = el("img"); i.src = x.foto; i.alt = ""; i.loading = "lazy"; m.append(i); return m; };
   function advies(doos, l) {
     l.forEach((x, n) => {
       if (n === 1) doos.append(el("div", "groep", t("rest")));
-      const k = el("div", "adv-kaart" + (n ? "" : " adv-top")), kop = el("div", "adv-hoofd"), d = el("div", "adv-tekst");
-      if (x.foto) kop.append(beeld(x, "adv-foto"));
-      if (!n) d.append(el("span", "adv-label", t("onsAdvies")));
+      const k = el("div", "keus-kaart" + (n ? "" : " keus-top")), kop = el("div", "keus-hoofd"), d = el("div", "keus-tekst");
+      if (x.foto) kop.append(beeld(x, "keus-foto"));
+      if (!n) d.append(el("span", "keus-label", t("onsAdvies")));
       d.append(el("h3", null, (n ? n + 1 + ". " : "") + x.titel)); if (x.oms) d.append(el("p", "oms", x.oms)); if (x.meta) d.append(el("p", "model-meta", x.meta));
       kop.append(d); k.append(kop);
-      const kol = el("div", "adv-kolommen"), a = el("div"), b = el("div");
+      const kol = el("div", "keus-kolommen"), a = el("div"), b = el("div");
       if (!n) { a.append(el("h4", null, t("waarom"))); if (x.min.length) b.append(el("h4", null, t("min"))); }
       a.append(...regels("plus", n ? "+" : "✓", x.plus.slice(0, n ? 2 : 6))); b.append(...regels("min", "−", x.min.slice(0, n ? 2 : 6)));
-      kol.append(a, b); k.append(kol, ...vwBlok(x.voorwaarden), knop(n ? "adv-kies" : "knop-verder", t("kies", { s: x.kort || x.titel }), x.kies));
+      kol.append(a, b); k.append(kol, ...vwBlok(x.voorwaarden), knop(n ? "keus-kies" : "knop-verder", t("kies", { s: x.kort || x.titel }), x.kies));
       doos.append(k);
     });
   }
