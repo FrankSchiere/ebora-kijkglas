@@ -191,3 +191,13 @@ window.ACI_ZICHT = {
   "typ-390": {"21-3": 17, "26-9": 22, "33-7": 28, "42-2": 37, "48-3": 43, "60-3": 54, "76-1": 70, "88-9": 83, "114-3": 107, "139-7": 132, "168-3": 160, "219-1": 207, "273": 260, "323-9": 310, "355-6": 340},
   "typ-390v": {"21-3": 17, "26-9": 22, "33-7": 28, "42-2": 37, "48-3": 43, "60-3": 54, "76-1": 70, "88-9": 83, "114-3": 107, "139-7": 132, "168-3": 160, "219-1": 207, "273": 260, "323-9": 310, "355-6": 340},
 };
+
+// Glasmaat per type en aansluitmaat, voor het reserveglas (Frank 26-12). Alleen maten die vaststaan; ontbreekt een type, dan bepalen wij de maat.
+// 320: glasdiameter en dikte per drukklasse staan in het datablad. 330 en 337: glas is steeds 16 mm langer dan het zicht, zonder de bruggen
+// ("verdeckte Sicht") bij meer glazen achter elkaar; zo komt elke lengte uit op een maat uit DIN 7081. Breedte 34 en dikte 17 mm: alle lengtes
+// bestaan alleen in die maat. l = glaslengte, n = aantal glazen in de armatuur.
+window.ACI_GLAS = {
+  "typ-320": { "dn-25": { d: 63, s16: 10 }, "dn-40": { d: 80, s16: 12 }, "dn-50": { d: 100, s16: 15 }, "dn-80": { d: 125, s10: 15, s16: 20 }, "dn-100": { d: 150, s10: 20, s16: 25 }, "dn-125": { d: 175, s10: 20, s16: 25 }, "dn-150": { d: 200, s10: 25, s16: 30 }, "dn-200": { d: 250, s10: 30, s16: 40 }, "dn-250": { d: 300, s10: 45 }, "dn-300": { d: 355, s10: 45 } },
+  "typ-330": { "baulaenge-140-mm": { l: 95, n: 1 }, "baulaenge-170-mm": { l: 140, n: 1 }, "baulaenge-220-mm": { l: 190, n: 1 }, "baulaenge-250-mm": { l: 220, n: 1 }, "baulaenge-300-mm": { l: 280, n: 1 }, "baulaenge-310-mm": { l: 280, n: 1 }, "baulaenge-350-mm": { l: 320, n: 1 }, "baulaenge-370-mm": { l: 340, n: 1 }, "baulaenge-400-mm": { l: 370, n: 1 }, "baulaenge-500-mm": { l: 220, n: 2 }, "baulaenge-600-mm": { l: 280, n: 2 }, "baulaenge-620-mm": { l: 280, n: 2 }, "baulaenge-700-mm": { l: 320, n: 2 }, "baulaenge-740-mm": { l: 340, n: 2 }, "baulaenge-800-mm": { l: 370, n: 2 }, "baulaenge-930-mm": { l: 280, n: 3 }, "baulaenge-1000-mm": { l: 220, n: 4 } },
+  "typ-337": { "baulaenge-176-mm": { l: 140, n: 1 }, "baulaenge-226-mm": { l: 190, n: 1 }, "baulaenge-256-mm": { l: 220, n: 1 }, "baulaenge-316-mm": { l: 280, n: 1 }, "baulaenge-376-mm": { l: 340, n: 1 }, "baulaenge-436-mm": { l: 400, n: 1 }, "baulaenge-496-mm": { l: 460, n: 1 }, "baulaenge-536-mm": { l: 500, n: 1 } },
+};

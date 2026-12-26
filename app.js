@@ -67,6 +67,7 @@
       geenOpties: "Met deze keuzes is er geen standaarduitvoering. Wij denken graag mee over een oplossing op maat.",
       bel: "Bel", ofMail: "of mail", mail: "Mail",
       uwConfig: "Uw configuratie", code: "ACI-bestelcode", nietMogelijk: "Niet mogelijk door uw keuze", werksstandaard: "Werksstandaard", standaardKeuze: "Standaard", meestVerkocht: "Meest verkocht", alleenBij: "Alleen bij", voorafGekozen: "De standaardkeuze is al geselecteerd. Klik op uw keuze om verder te gaan.", bestellen: "Direct bestellen", inWebshop: "Dit kijkglas staat in onze webshop (art. {c}).", apart: "Toebehoren, apart te offreren", codeControle: "ter controle", codeOpen: "wordt bij de offerte bepaald", prijs: "Prijs:", prijsAanvraag: "Wordt op aanvraag berekend",
+      resKop: "Reserveglas meebestellen?", resUitleg: "Glas kan breken en slijt door gebruik. Met een reserveglas op voorraad kunt u het meteen vervangen.", resZit: "In dit kijkglas zitten {n} glazen.", resVe: "Dit glas gaat per {n} stuks.", resOpen: "De kleinste bestelhoeveelheid staat in uw offerte.", resMaat: "Wij zoeken de juiste maat voor u uit.", resJa: "Ja, {n} erbij", resNee: "Toch geen reserveglas", resKort: "Reserveglas", stuk: "stuk", stuks: "stuks", resPast: "passend bij dit kijkglas", resMeer: "Meer reserveglazen", resMinder: "Minder reserveglazen",
       prijsNoot: "De prijs ontvangt u in de vorm van een persoonlijke, kosteloze offerte van ons.",
       aanvraagTitel: "Aanvraag versturen",
       aanvraagIntro: "Verstuur nu uw aanvraag en ontvang snel een persoonlijke, kosteloze en vrijblijvende offerte van ons.",
@@ -91,6 +92,7 @@
       geenOpties: "Für diese Auswahl gibt es keine Standardausführung. Gerne finden wir gemeinsam mit Ihnen eine individuelle Lösung.",
       bel: "Rufen Sie an:", ofMail: "oder schreiben Sie an", mail: "Schreiben Sie an",
       uwConfig: "Ihre Konfiguration", code: "ACI-Bestellcode", nietMogelijk: "Nicht möglich wegen Ihrer Auswahl", werksstandaard: "Werksstandard", standaardKeuze: "Standard", meestVerkocht: "Meistverkauft", alleenBij: "Nur bei", voorafGekozen: "Die Standardauswahl ist bereits markiert. Klicken Sie auf Ihre Auswahl, um fortzufahren.", bestellen: "Direkt bestellen", inWebshop: "Dieses Schauglas finden Sie in unserem Webshop (Art. {c}).", apart: "Zubehör, separat angeboten", codeControle: "zur Kontrolle", codeOpen: "wird im Angebot festgelegt", prijs: "Preis:", prijsAanvraag: "Wird nach Anfrage kalkuliert",
+      resKop: "Ersatzglas mitbestellen?", resUitleg: "Glas kann brechen und verschleißt im Betrieb. Mit einem Ersatzglas auf Lager können Sie es sofort austauschen.", resZit: "Diese Armatur enthält {n} Gläser.", resVe: "Dieses Glas gibt es in Packungen zu {n} Stück.", resOpen: "Die Mindestbestellmenge steht in Ihrem Angebot.", resMaat: "Wir ermitteln die passende Größe für Sie.", resJa: "Ja, {n} dazu", resNee: "Doch kein Ersatzglas", resKort: "Ersatzglas", stuk: "Stück", stuks: "Stück", resPast: "passend zu dieser Armatur", resMeer: "Mehr Ersatzgläser", resMinder: "Weniger Ersatzgläser",
       prijsNoot: "Den Endpreis erhalten Sie in Form eines individuellen und kostenlosen Angebots von uns.",
       aanvraagTitel: "Anfrage senden",
       aanvraagIntro: "Senden Sie jetzt Ihre Anfrage und erhalten Sie zeitnah ein individuelles, kostenloses und unverbindliches Angebot von uns.",
@@ -115,6 +117,7 @@
       geenOpties: "There is no standard version for this selection. We are happy to work out a custom solution with you.",
       bel: "Call", ofMail: "or email", mail: "Email",
       uwConfig: "Your configuration", code: "ACI order code", nietMogelijk: "Not possible due to your selection", werksstandaard: "Factory standard", standaardKeuze: "Standard", meestVerkocht: "Best seller", alleenBij: "Only with", voorafGekozen: "The standard choice is already selected. Click your choice to continue.", bestellen: "Order now", inWebshop: "This sight glass is available in our webshop (item {c}).", apart: "Accessory, quoted separately", codeControle: "for verification", codeOpen: "determined in the quotation", prijs: "Price:", prijsAanvraag: "Calculated on request",
+      resKop: "Add spare glass to your order?", resUitleg: "Glass can break and wears in use. With a spare glass in stock you can replace it straight away.", resZit: "This sight glass contains {n} glasses.", resVe: "This glass is sold in packs of {n}.", resOpen: "Your quotation will state the minimum order quantity.", resMaat: "We will work out the right size for you.", resJa: "Yes, add {n}", resNee: "No spare glass after all", resKort: "Spare glass", stuk: "piece", stuks: "pieces", resPast: "to fit this sight glass", resMeer: "More spare glasses", resMinder: "Fewer spare glasses",
       prijsNoot: "You will receive the final price as a personal, free quotation from us.",
       aanvraagTitel: "Send request",
       aanvraagIntro: "Send your request now and promptly receive a personal, free and non-binding quotation from us.",
@@ -297,6 +300,7 @@
   let viaAdvies = false, adviesGezien = false, codeWens = {}, melding = "";      // type gekozen uit ons advies; advies overgeslagen; keuzes uit een ingevulde bestelcode
   const eisMag = (k, w) => (k === "inhoud" ? typeof w === "string" && /^[1-9]\d{0,6}$/.test(w) : EIS[k].includes(w)) || w === "onbekend";
   // volgorde op het scherm, en welke maten er bij de vorm passen
+  let reserve = 0, glasLijst = {};      // reserveglas: gewenst aantal; besteleenheden uit data/glas.json
   const EIS_SCHERM = ["plek", "vorm", "zicht", "montage", "aansluit", "dn", "product", "helder", "vuil", "vacuum", "druk", "temp", "cert"];
   const eisKeuzes = (k) => (k === "dn" ? EIS.dn.slice().sort((a, b) => a - b) : k !== "zicht" ? EIS[k] : EIS.zicht.filter((w) => (eis.vorm === "lang" || vastType && !viaAdvies && /^typ-33/.test(vastType) ? +w.slice(1) >= 100 && !["z125", "z150"].includes(w) : +w.slice(1) <= 300)));
   const geldt = (k) => (k === "inhoud" ? false : k === "dn" ? inLeiding() : k === "zicht" ? (vastType && !viaAdvies ? !!(window.ACI_ZICHT || {})[vastType] : eis.plek === "tank") : k === "vuil" ? (vastType && !viaAdvies ? !!(bcExtra[vastType] || {}).wisser : eis.plek === "tank") : vastType && !viaAdvies ? !["plek", "vorm", "montage", "aansluit"].includes(k) : k === "aansluit" ? eis.plek === "leiding" : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
@@ -743,6 +747,7 @@
     w.uit("type", vastType); KM_STAP.forEach((k) => w.uit(k, keuzes[k] && !vooraf.has(k) ? keuzes[k].id : null));
     w.uit("eis_vuil", eisBekend().vuil);      // later toegevoegd: altijd achteraan
     w.uit("eis_cert", eis.cert); w.zet(eis.inhoud ? 1 : 0, 1); if (eis.inhoud) w.zet(+eis.inhoud, 24); w.uit("eis_dn", eisBekend().dn); w.uit("eis_zicht", eisBekend().zicht);
+    w.zet(reserve ? 1 : 0, 1); if (reserve) w.zet(reserve, 10);
     return w.klaar();
   }
   function openKenmerk(code) {         // "" = gelukt, anders de foutmelding
@@ -752,7 +757,7 @@
       d = { e: {}, k: [], f: [], p: "contact" };
       KM_EIS.forEach((k) => { const w = r.uit("eis_" + k); if (w) d.e[k] = w; }); d.g = !!r.lees(1); d.a = [!!r.lees(1), !!r.lees(1)];
       d.v = r.uit("type") || null; KM_STAP.forEach((k) => { const w = r.uit(k); if (w) d.k.push([k, w]); });
-      try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; const c = r.uit("eis_cert"); if (c) d.e.cert = c; if (r.lees(1)) d.e.inhoud = String(r.lees(24)); const n = r.uit("eis_dn"); if (n) d.e.dn = n; const zi = r.uit("eis_zicht"); if (zi) d.e.zicht = zi; } catch (e) { /* referentie van voor deze vraag */ }
+      try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; const c = r.uit("eis_cert"); if (c) d.e.cert = c; if (r.lees(1)) d.e.inhoud = String(r.lees(24)); const n = r.uit("eis_dn"); if (n) d.e.dn = n; const zi = r.uit("eis_zicht"); if (zi) d.e.zicht = zi; if (r.lees(1)) d.r = r.lees(10); } catch (e) { /* referentie van voor deze vraag */ }
     } catch (e) { return X.t("fout"); }
     codeWens = {}; zetStaat(d);
     if (d.k.some(([k, w]) => !keuzes[k] || keuzes[k].id !== w)) { melding = X.t("oud"); teken(); }
@@ -779,7 +784,7 @@
     if (samen && samen.isNummer(x)) { samen.open(x.trim()); return ""; }
     if (X.lijkt(x)) return openKenmerk(x);
     const c = leesCode(x); if (!c) return X.t("codeFout");
-    vastType = c.type; viaAdvies = false; codeWens = c.wens; sitGezien = adviesGezien = true; keuzes = {}; vooraf.clear();
+    vastType = c.type; viaAdvies = false; codeWens = c.wens; reserve = 0; sitGezien = adviesGezien = true; keuzes = {}; vooraf.clear();
     vulUit(); if (!config.steps.every((s) => s.isFinal || s.isSit || s.isAdv || keuzes[s.key] || overslaan(s.key))) melding = X.t("codeDeel");
     verderNa(); return "";
   }
@@ -1030,6 +1035,46 @@
     if (art) doos.append(bestelLink(art));
   }
 
+  // ── Reserveglas (Frank 26-12): glas breekt en slijt. Maat alleen waar ACI's datablad hem geeft (ACI_GLAS in vragen.js), besteleenheid uit
+  // ACI's glaslijst (data/glas.json). Een glas met wisser heeft een gat en is dus geen gewoon los glas: dan bepalen wij de maat ──
+  function reserveInfo() {             // null = geen glas; {maat, code, ve, zit, eerste}
+    if (!keuzes.type || !keuzes.glass) return null;
+    const uit = { maat: "", code: "", ve: 0, zit: 1, eerste: 1 }, glas = keuzes.glass.id, wis = keuzes.wisser && !/^(ohne|kein|geen)/.test(keuzes.wisser.id);
+    const g = ((window.ACI_GLAS || {})[keuzes.type.id] || {})[keuzes.nominal_size && keuzes.nominal_size.id];
+    if (!g || wis || keuzes.variante && keuzes.variante.id === "doppelverglasung") return uit;
+    if (g.d) {
+      const w = keuzes.pressure_ps ? drukBar(keuzes.pressure_ps.id) : 99, s = w <= 10 ? g.s10 || g.s16 : w <= 16 ? g.s16 : 0;      // 320 heeft geen PN-keuze: de druk bepaalt de dikte
+      if (!s) return uit;
+      uit.maat = "Ø " + g.d + " × " + s + " mm";
+      if (glas === "borosilikatglas-din-7080") { uit.ve = (glasLijst.rond || {})[g.d + "x" + s] || 0; if (uit.ve) uit.code = "12-7080-" + String(g.d).padStart(3, "0") + "-" + String(s).padStart(3, "0") + "-0000"; }
+    } else {
+      const reflex = glas.endsWith("reflex"); uit.zit = uit.eerste = g.n; uit.maat = g.l + " × 34 × 17 mm";
+      if (reflex || /din-7081-transparent/.test(glas)) { uit.ve = (glasLijst[reflex ? "reflex" : "transparant"] || {})[g.l + "x34x17"] || 0; if (uit.ve) uit.code = "12-7081-" + g.l + "-34-17-" + (reflex ? "01" : "00"); }
+    }
+    if (uit.ve > 1) uit.eerste = Math.ceil(uit.zit / uit.ve) * uit.ve;
+    return uit;
+  }
+  const reserveAantal = (r) => Math.ceil(reserve / (r.ve || 1)) * (r.ve || 1);
+  const stuks = (n) => n + " " + t(n === 1 ? "stuk" : "stuks");
+  const reserveArtikel = (r) => (r.code && webshop[r.code.split("-").map((x, i, a) => (i === a.length - 1 && /^0+$/.test(x) ? "000" : /^[0-9]+$/.test(x) && i < a.length - 1 ? String(+x) : x)).join("-")]) || null;
+  function reserveRegel() {            // regel in het overzicht, de aanvraag en de offerte
+    const r = reserve ? reserveInfo() : null; if (!r) return [];
+    const art = S.intern ? reserveArtikel(r) : null;
+    return [[t("resKort"), stuks(reserveAantal(r)) + ", " + (r.maat || t("resPast")) + ", " + vertaal(keuzes.glass.name_i18n, keuzes.glass.name) + (S.intern && r.code ? " (" + r.code + (art ? ", art. " + art.code : "") + ")" : "")]];
+  }
+  function reserveBlok() {
+    const r = reserveInfo(); if (!r) return null;
+    const v = el("div", "reserve-blok"), stap = r.ve || 1, n = reserve ? reserveAantal(r) : 0;
+    const zet = (x, focus) => { reserve = Math.max(0, Math.min(990, x)); const oud = document.querySelector(".samenvatting-kaart"), nw = samenvattingKaart(); if (oud) oud.replaceWith(nw); const f = nw.querySelector(focus); if (f) f.focus({ preventScroll: true }); if (samen) samen.naTeken(); };
+    v.append(el("h4", null, t("resKop")), el("p", null, t("resUitleg")));
+    if (r.maat) v.append(el("p", "reserve-maat", r.maat + ", " + vertaal(keuzes.glass.name_i18n, keuzes.glass.name)));
+    v.append(el("p", null, [r.zit > 1 ? t("resZit", { n: r.zit }) : "", r.maat ? "" : t("resMaat"), r.ve > 1 ? t("resVe", { n: r.ve }) : r.ve ? "" : t("resOpen")].filter(Boolean).join(" ")));
+    if (!n) { v.append(X.knop("keus-kies reserve-ja", t("resJa", { n: stuks(r.eerste) }), () => zet(r.eerste, ".reserve-meer"))); return v; }
+    const rij = el("div", "reserve-rij"), min = X.knop("keus-kies reserve-min", "−", () => zet(n - stap, n - stap > 0 ? ".reserve-min" : ".reserve-ja")), meer = X.knop("keus-kies reserve-meer", "+", () => zet(n + stap, ".reserve-meer"));
+    min.setAttribute("aria-label", t("resMinder")); meer.setAttribute("aria-label", t("resMeer"));
+    rij.append(min, el("strong", "reserve-aantal", stuks(n)), meer, X.knop("link-knop", t("resNee"), () => zet(0, ".reserve-ja"))); v.append(rij); return v;
+  }
+
   function samenvattingKaart() {
     const kaart = el("div", "samenvatting-kaart");
     kaart.append(el("h3", null, t("uwConfig")));
@@ -1049,6 +1094,7 @@
         el("span", "samenvatting-waarde bestelcode-waarde", bc.compleet ? bc.tekst : t("codeOpen")));
       lijst.append(li);
     }
+    reserveRegel().forEach(([a, b]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", a), el("span", "samenvatting-waarde", b)); lijst.append(li); });
     const art = webshopArtikel();
     if (art) {
       const blok = el("div", "webshop-blok");
@@ -1057,7 +1103,7 @@
     }
     const prijs = el("div", "prijs-totaal");
     prijs.append(el("span", "prijs-label", t("prijs")), el("span", "prijs-bedrag", t("prijsAanvraag")));
-    kaart.append(lijst, prijs, el("p", "prijs-noot", t("prijsNoot")), X.kenmerkRegel(maakKenmerk()));
+    kaart.append(lijst, reserveBlok() || "", prijs, el("p", "prijs-noot", t("prijsNoot")), X.kenmerkRegel(maakKenmerk()));
     return kaart;
   }
 
@@ -1173,6 +1219,12 @@
       + (r.nodig ? " Berekening: " + certUitleg(r) + (r.soort ? " (" + ct(r.soort) + ", " + (inLeiding() ? "DN " + eis.dn : eis.inhoud + " liter") + ")" : "") : "")); taal = oudeTaal; }
     if (eis.vacuum === "ja") regels.push("Let op: er kan vacuüm ontstaan naast de bedrijfsdruk.");
     if (eis.helder === "troebel") regels.push("Let op: donker of troebel product, verlichting meenemen in het voorstel.");
+    const res = reserve ? reserveInfo() : null;
+    if (res) { taal = "nl"; const [[a, b]] = reserveRegel(), art = reserveArtikel(res); taal = oudeTaal;
+      regels.push("", a + " meebestellen: " + b, res.code ? "Glascode ACI: " + res.code + (art ? ", ons artikel " + art.code : "") + ". Besteleenheid: " + res.ve + "." + (/7081/.test(res.code) ? " Maat afgeleid uit de zichtlengte in het datablad, bij de bestelling controleren." : " Dikte volgens het datablad bij de gekozen druk (PN 10 of PN 16), bij de bestelling controleren.")
+        : "LET OP: " + (res.maat ? "" : "glasmaat en ") + "besteleenheid nog navragen voor de offerte.");
+      if (/glimmer/.test(keuzes.glass.id) || keuzes.variante && keuzes.variante.id === "glimmer") regels.push("Uitvoering met mica: ook een los mica-plaatje aanbieden.");
+      regels.push(""); }
     regels.push("Referentie: " + maakKenmerk());
     const bc = bestelcode();
     if (bc) regels.push("", "ACI-bestelcode (ter controle): " + (bc.compleet ? bc.tekst : bc.tekst + "  (niet compleet: bij offerte bepalen)"));
@@ -1342,13 +1394,13 @@
   }
 
   // ── Samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──────
-  const staatNu = () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), e: Object.fromEntries(Object.keys(EIS).filter((k) => eis[k]).map((k) => [k, eis[k]])), g: sitGezien, a: [viaAdvies, adviesGezien], p: config.steps[huidig].key });
+  const staatNu = () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), e: Object.fromEntries(Object.keys(EIS).filter((k) => eis[k]).map((k) => [k, eis[k]])), g: sitGezien, a: [viaAdvies, adviesGezien], r: reserve, p: config.steps[huidig].key });
   function zetStaat(d) {               // alleen keuzes die hier bestaan en mogelijk zijn; de eerste die niet kan, stopt de rij
     if (!d || !Array.isArray(d.k) || !Array.isArray(d.f)) return false;
     const typen = Object.values((stapMet("type") || {}).options || {}).filter(Array.isArray).flat();
     const wil = new Map(d.k.slice(0, 40).filter((x) => Array.isArray(x) && typeof x[0] === "string" && typeof x[1] === "string"));
     vastType = typen.some((x) => x.id === d.v) ? d.v : null;
-    keuzes = {}; vooraf.clear(); eis = {};
+    keuzes = {}; vooraf.clear(); eis = {}; reserve = Number.isInteger(d.r) && d.r > 0 && d.r <= 990 ? d.r : 0;
     Object.keys(EIS).forEach((k) => { if (d.e && eisMag(k, d.e[k])) eis[k] = d.e[k]; });
     sitGezien = d.g === true; viaAdvies = !!vastType && Array.isArray(d.a) && d.a[0] === true; adviesGezien = Array.isArray(d.a) && d.a[1] === true;
     for (const s of config.steps) {
@@ -1367,7 +1419,7 @@
   const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // artikel en offerte in Logic4: configurator_samen/intern.js (alleen lokaal)
     S, prijs: true, bestaand: () => { const w = webshopArtikel(); return w ? { product_id: w.id, artikelcode: w.code } : null; }, sleutel: () => JSON.stringify(keuzeIds()), body: () => ({ keuzes: keuzeIds() }),
     offerte: () => { const bc = bestelcode(); return { code: bc && bc.compleet ? bc.tekst : naamVan("type", keuzes.type.id), gesprek: samen ? samen.gesprek() : [],
-      samenvatting: eisRegels().concat(config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)])) }; },
+      samenvatting: eisRegels().concat(config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)]), reserveRegel()) }; },
     uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs zodra de nieuwe ACI-prijslijst is ingelezen, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
     pdfMap: "Dashboard\\ACI\\Configuraties bij offertes",
   }) : null;
@@ -1416,7 +1468,7 @@
     terug: (id) => { const k = { "k-category": ["plek", "vorm", "montage"], "k-vorm": ["vorm"], "k-montage": ["montage"], product: ["product"], helder: ["helder"], vacuum: ["vacuum"], cert: ["cert"] }[id]; if (k) { k.forEach((x) => delete eis[x]); teken(); } },
     anders: (x) => openInvoer(x), antwoordTekst: (w, id) => { if (id === "product") return X.naam(w); if (EIS_TEKST.nl[w] || id === "cert") return eisTekst(w); const o = id === "vervang" ? alleTypen().find((x) => x.id === w) : optiesVoor(config.steps[huidig]).find((x) => x.id === w); return o ? vertaal(o.name_i18n, o.name) : w; },
     verder: () => (!config.steps[huidig].isFinal ? [] : keuzes.category && keuzes.category.id.startsWith("durchfluss") ? ["v-flow", "v-leiding", "v-filter"] : ["v-niveau", "v-druktemp", "v-veilig"]),
-    notitie: () => { const bc = bestelcode(); return eisRegels().map(([a, b]) => a + ": " + b).concat([keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean)); },
+    notitie: () => { const bc = bestelcode(); return eisRegels().concat(reserveRegel()).map(([a, b]) => a + ": " + b).concat([keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean)); },
   }) : null;
 
   function vorige() {
@@ -1447,15 +1499,15 @@
         if (!st.online) return toonOffline();
       }
       const json = (url) => (url ? fetch(url, { cache: "no-store" }).then((r) => r.json()).catch(() => ({})) : {});
-      const [c, v, k, bc, ws, md, km] = await Promise.all([
+      const [c, v, k, bc, ws, md, km, gl] = await Promise.all([
         fetch(S.dataUrl, { cache: "no-store" }).then((r) => r.json()),
         json(S.vertalingenUrl),
         json(S.correctiesUrl),
         json(S.bestelcodesUrl),
         json(S.webshopUrl),
-        json("data/media.json"), json("data/kenmerk.json"),
+        json("data/media.json"), json("data/kenmerk.json"), json("data/glas.json"),
       ]);
-      webshop = ws || {};
+      webshop = ws || {}; glasLijst = gl || {};
       X.media(md || {}); EIS.product = X.alle().map((m) => m.id); X.tabel(km);
       bestelcodes = (bc && bc.typen) || {};
       bcExtra = (bc && bc.extra) || {};
@@ -1483,7 +1535,7 @@
     }
     $("app").hidden = false;
     $("terug").addEventListener("click", vorige);
-    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; sitGezien = viaAdvies = adviesGezien = false; codeWens = {}; if (!URLP.get("type")) vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
+    $("opnieuw").addEventListener("click", () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); eis = {}; reserve = 0; sitGezien = viaAdvies = adviesGezien = false; codeWens = {}; if (!URLP.get("type")) vastType = null; keuzes = {}; vooraf.clear(); huidig = 0; zetDiashow(false); vulVooraf(); teken(); });
     $("alle-typen").addEventListener("click", () => { vastType = null; keuzes = {}; vooraf.clear(); sitGezien = viaAdvies = adviesGezien = false; codeWens = {}; huidig = 0; zetDiashow(false); teken(); });
     const gevraagd = (URLP.get("type") || "").toLowerCase();
     const typeStap = stapMet("type");
