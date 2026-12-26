@@ -61,8 +61,8 @@
       bedankt: "Bedankt voor uw aanvraag!", bedanktTekst: "Wij hebben uw aanvraag ontvangen (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       offlineTitel: "Tijdelijk niet beschikbaar", offlineTekst: "De kijkglas-configurator wordt bijgewerkt. Wij helpen u graag persoonlijk verder.",
       voet: "Productgegevens: ACI Industriearmaturen GmbH",
-      situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", geenType: "Nee, of type niet bekend",
-      vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", rvsNiet: "RVS is meestal niet geschikt voor {m}. Overleg met ons over het materiaal.", rvsMits: "Of RVS geschikt is voor {m}, hangt af van de concentratie en temperatuur. Laat dit toetsen.", pakKies: "Kies als pakking: {x}", reflexGoed: "Bij een helder product ziet u het niveau hiermee het duidelijkst. U ziet niet het product zelf.", transparantGoed: "Bij een donker of troebel product: er kan licht doorheen vallen", glasBescherm: "Kies bescherming voor het glas, zoals mica of een FEP-scherm", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
+      situatie: "Uw situatie", situatieUitleg: "Met deze antwoorden vallen de kijkglazen af die niet passen. Weet u iets niet? Sla de vraag dan over.", verder: "Verder", kortProduct: "Product", kortHelder: "Helder of troebel", kortVacuum: "Vacuüm", kortVuil: "Glas wordt vuil of beslaat", geenType: "Nee, of type niet bekend",
+      vacNiet: "Geen standaarduitvoering die ook tegen vacuüm kan", rvsNiet: "RVS is meestal niet geschikt voor {m}. Overleg met ons over het materiaal.", rvsMits: "Of RVS geschikt is voor {m}, hangt af van de concentratie en temperatuur. Laat dit toetsen.", pakKies: "Kies als pakking: {x}", reflexGoed: "Bij een helder product ziet u het niveau hiermee het duidelijkst. U ziet niet het product zelf.", transparantGoed: "Bij een donker of troebel product: er kan licht doorheen vallen", glasBescherm: "Het glas heeft hier bescherming nodig. Overleg met ons wat bij dit type kan", advFep: "FEP-scherm: beschermt het glas tegen loog en een hoge pH, tot 120 °C", advMica: "Mica: beschermt het glas tegen stoom, hitte en aantasting, tot 320 °C", advWisser: "Wisser: het glas schoonmaken zonder de installatie te openen", advSproei: "Sproei-inrichting: spoelt het glas schoon waar een wisser niet kan", licht: "Bij een donker of troebel product is extra licht nodig om goed te kunnen kijken. Wij nemen dat mee in ons voorstel.",
     },
     de: {
       paginatitel: "Schauglas-Konfigurator — Ebora", titel: "Schauglas-Konfigurator", distributeur: "Vertriebspartner von", sub: "Konfigurieren Sie Ihr individuelles Schauglas nach Maß", alleTypen: "← Alle Schaugläser anzeigen",
@@ -85,8 +85,8 @@
       bedankt: "Vielen Dank für Ihre Anfrage!", bedanktTekst: "Wir haben Ihre Anfrage erhalten (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       offlineTitel: "Vorübergehend nicht verfügbar", offlineTekst: "Der Schauglas-Konfigurator wird aktualisiert. Gerne helfen wir Ihnen persönlich weiter.",
       voet: "Produktdaten: ACI Industriearmaturen GmbH",
-      situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", geenType: "Nein, oder Typ nicht bekannt",
-      vacNiet: "Keine Standardausführung, die auch Vakuum aushält", rvsNiet: "Edelstahl ist für {m} meist nicht geeignet. Bitte sprechen Sie den Werkstoff mit uns ab.", rvsMits: "Ob Edelstahl für {m} geeignet ist, hängt von Konzentration und Temperatur ab. Bitte prüfen lassen.", pakKies: "Als Dichtung wählen: {x}", reflexGoed: "Bei einem klaren Produkt sehen Sie damit den Füllstand am deutlichsten. Das Produkt selbst sehen Sie nicht.", transparantGoed: "Bei einem dunklen oder trüben Produkt: Licht kann hindurchfallen", glasBescherm: "Wählen Sie einen Schutz für das Glas, zum Beispiel Glimmer oder eine FEP-Scheibe", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
+      situatie: "Ihre Situation", situatieUitleg: "Mit diesen Antworten fallen die Schaugläser weg, die nicht passen. Wissen Sie etwas nicht? Dann überspringen Sie die Frage.", verder: "Weiter", kortProduct: "Produkt", kortHelder: "Klar oder trüb", kortVacuum: "Vakuum", kortVuil: "Glas verschmutzt oder beschlägt", geenType: "Nein, oder Typ nicht bekannt",
+      vacNiet: "Keine Standardausführung, die auch Vakuum aushält", rvsNiet: "Edelstahl ist für {m} meist nicht geeignet. Bitte sprechen Sie den Werkstoff mit uns ab.", rvsMits: "Ob Edelstahl für {m} geeignet ist, hängt von Konzentration und Temperatur ab. Bitte prüfen lassen.", pakKies: "Als Dichtung wählen: {x}", reflexGoed: "Bei einem klaren Produkt sehen Sie damit den Füllstand am deutlichsten. Das Produkt selbst sehen Sie nicht.", transparantGoed: "Bei einem dunklen oder trüben Produkt: Licht kann hindurchfallen", glasBescherm: "Das Glas braucht hier einen Schutz. Fragen Sie uns, was bei diesem Typ möglich ist", advFep: "FEP-Scheibe: schützt das Glas vor Lauge und hohem pH-Wert, bis 120 °C", advMica: "Glimmer: schützt das Glas vor Dampf, Hitze und Angriff, bis 320 °C", advWisser: "Wischer: das Glas reinigen, ohne die Anlage zu öffnen", advSproei: "Sprühvorrichtung: spült das Glas sauber, wo ein Wischer nicht möglich ist", licht: "Bei einem dunklen oder trüben Produkt ist zusätzliches Licht nötig, um gut sehen zu können. Wir berücksichtigen das in unserem Vorschlag.",
     },
     en: {
       paginatitel: "Sight glass configurator — Ebora", titel: "Sight glass configurator", distributeur: "Distributor of", sub: "Configure your custom sight glass", alleTypen: "← View all sight glasses",
@@ -109,8 +109,8 @@
       bedankt: "Thank you for your request!", bedanktTekst: "We have received your request (reference {r}). You will receive a quotation from us as soon as possible.",
       offlineTitel: "Temporarily unavailable", offlineTekst: "The sight glass configurator is being updated. We are happy to help you personally.",
       voet: "Product data: ACI Industriearmaturen GmbH",
-      situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", geenType: "No, or type unknown",
-      vacNiet: "No standard version that also withstands vacuum", rvsNiet: "Stainless steel is usually not suitable for {m}. Please discuss the material with us.", rvsMits: "Whether stainless steel is suitable for {m} depends on concentration and temperature. Please have this checked.", pakKies: "Choose as gasket: {x}", reflexGoed: "With a clear product this shows the level most clearly. You do not see the product itself.", transparantGoed: "For a dark or cloudy product: light can pass through", glasBescherm: "Choose protection for the glass, such as mica or an FEP disc", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
+      situatie: "Your situation", situatieUitleg: "Your answers remove the sight glasses that do not fit. Not sure about something? Then skip the question.", verder: "Continue", kortProduct: "Product", kortHelder: "Clear or cloudy", kortVacuum: "Vacuum", kortVuil: "Glass gets dirty or fogs up", geenType: "No, or type unknown",
+      vacNiet: "No standard version that also withstands vacuum", rvsNiet: "Stainless steel is usually not suitable for {m}. Please discuss the material with us.", rvsMits: "Whether stainless steel is suitable for {m} depends on concentration and temperature. Please have this checked.", pakKies: "Choose as gasket: {x}", reflexGoed: "With a clear product this shows the level most clearly. You do not see the product itself.", transparantGoed: "For a dark or cloudy product: light can pass through", glasBescherm: "The glass needs protection here. Ask us what is possible with this type", advFep: "FEP disc: protects the glass against alkali and a high pH, up to 120 °C", advMica: "Mica: protects the glass against steam, heat and attack, up to 320 °C", advWisser: "Wiper: clean the glass without opening the installation", advSproei: "Spray device: rinses the glass clean where a wiper is not possible", licht: "A dark or cloudy product needs extra light for a good view. We will include that in our proposal.",
     },
   };
 
@@ -272,13 +272,13 @@
   let eis = {};
   const EIS = { plek: ["leiding", "tank"], vorm: ["rond", "lang"], montage: ["lassen", "schroeven"], product: [], helder: ["helder", "troebel"], vacuum: ["ja", "nee"],
     druk: ["drucklos-max-0-49-bar", "bis-2-5-bar", "bis-6-bar", "bis-10-bar", "bis-16-bar", "bis-25-bar", "bis-40-bar", "bis-100-bar", "bis-160-bar", "bis-400-bar"], temp: ["bis-80-c", "bis-130-c", "bis-200-c", "bis-300-c", "bis-400-c"],
-    aansluit: ["flanschanschluss-en-1092-1", "flanschanschluss-asme-b-16-5", "zwischenflansch", "gewinde-bsp", "gewinde-npt", "schweissende"] };      // volgorde ligt vast (referentie): alleen aanvullen, ook in aci_kijkglas_publiceer.py
+    aansluit: ["flanschanschluss-en-1092-1", "flanschanschluss-asme-b-16-5", "zwischenflansch", "gewinde-bsp", "gewinde-npt", "schweissende"], vuil: ["ja", "nee"] };      // volgorde ligt vast (referentie): alleen aanvullen, ook in aci_kijkglas_publiceer.py
   const EIS_STAP = { druk: "pressure_ps", temp: "temperature", aansluit: "connection" };
-  const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum", druk: "k-pressure_ps", temp: "k-temperature", aansluit: "k-connection" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
+  const EIS_VRAAG = { plek: "k-category", vorm: "k-vorm", montage: "k-montage", product: "product", helder: "helder", vacuum: "vacuum", druk: "k-pressure_ps", temp: "k-temperature", aansluit: "k-connection", vuil: "k-wisser" }, VRAAG_EIS = Object.fromEntries(Object.entries(EIS_VRAAG).map(([a, b]) => [b, a]));
   let sitGezien = false;               // stap "Uw situatie" (rechts, zoals bij Dinel) doorlopen
   let viaAdvies = false, adviesGezien = false, codeWens = {}, melding = "";      // type gekozen uit ons advies; advies overgeslagen; keuzes uit een ingevulde bestelcode
   const eisMag = (k, w) => EIS[k].includes(w) || w === "onbekend";
-  const geldt = (k) => (vastType && !viaAdvies ? !["plek", "vorm", "montage", "aansluit"].includes(k) : k === "aansluit" ? eis.plek === "leiding" : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
+  const geldt = (k) => (k === "vuil" ? (vastType && !viaAdvies ? !!(bcExtra[vastType] || {}).wisser : eis.plek === "tank") : vastType && !viaAdvies ? !["plek", "vorm", "montage", "aansluit"].includes(k) : k === "aansluit" ? eis.plek === "leiding" : k === "vorm" ? eis.plek === "tank" : k === "montage" ? eis.plek === "tank" && eis.vorm !== "lang" : true);
   const EIS_TEKST = {
     nl: { leiding: "In een leiding", tank: "In een tank", rond: "Rond", lang: "Langwerpig", lassen: "Lassen", schroeven: "Schroeven", helder: "Helder", troebel: "Donker of troebel", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", niet: "Past niet bij uw antwoord" },
     en: { leiding: "Into a pipe", tank: "Into a tank", rond: "Round", lang: "Oblong", lassen: "Welding", schroeven: "Screwing", helder: "Clear", troebel: "Dark or cloudy", ja: "Yes", nee: "No", onbekend: "I do not know", niet: "Does not match your answer" },
@@ -290,9 +290,29 @@
   const bestendig = (stap, id) => { const p = eisBekend().product; if (!p) return null; return stap === "gasket" ? X.oordeel(p, PAKKING_MAT[id]) : stap === "glass" ? X.oordeel(p, id === "acrylglas" ? "acryl" : "glas") : null; };
   const eisBekend = () => Object.fromEntries(Object.entries(eis).filter(([, w]) => w !== "onbekend"));
   // antwoorden als regels in het overzicht, de aanvraag en de offerte
-  const eisRegels = () => [["product", "kortProduct"], ["helder", "kortHelder"], ["vacuum", "kortVacuum"]].filter(([k]) => eis[k] && eis[k] !== "onbekend").map(([k, n]) => [t(n), eisTekst(eis[k])]);
+  const eisRegels = () => [["product", "kortProduct"], ["helder", "kortHelder"], ["vacuum", "kortVacuum"], ["vuil", "kortVuil"]].filter(([k]) => eis[k] && eis[k] !== "onbekend").map(([k, n]) => [t(n), eisTekst(eis[k])]);
+  // ── FEP, mica, wisser of sproeier (Frank 26-12). Grenzen uit ACI's databladen: FEP-scherm bij hoge pH tot 120 °C; mica bij stoom, hitte en
+  // aantasting tot 320 °C en nooit samen met een wisser; wisser SGW tot 200 °C en 25 bar ──
+  const graden = (id) => parseInt(String(id).replace("bis-", ""), 10);
+  const warmte = () => { const id = keuzes.temperature ? keuzes.temperature.id : eisBekend().temp; return id ? graden(id) : null; };
+  const drukNu = () => { const id = keuzes.pressure_ps ? keuzes.pressure_ps.id : eisBekend().druk; return id ? drukBar(id) : null; };
+  function bescherming() {             // "fep", "mica" of ""
+    const m = X.medium(eisBekend().product), w = warmte(); if (w > 320) return "";
+    if (w > 280 || m && ["heet", "bitumen"].includes(m.klasse)) return "mica";
+    return m && ["loog", "ammonia", "bleek"].includes(m.klasse) && X.oordeel(m.id, "glas") != null ? (w > 120 ? "mica" : m.klasse === "bleek" ? "" : "fep") : "";
+  }
+  const wisserMag = () => !bescherming() && !(warmte() > 200) && !(drukNu() > 25);
+  function extraAdvies(stap, id) {     // tekst waarom wij dit aanraden, of ""
+    const b = bescherming(), vuil = eisBekend().vuil === "ja", p = eisBekend().product;
+    if (stap === "glass") return b === "mica" && id.endsWith("mit-glimmer") ? "advMica" : "";
+    if (stap === "wisser") return vuil && wisserMag() && id === (p && X.oordeel(p, "sil") === 2 ? "silikon-wischer" : "ptfe-wischer") ? "advWisser" : "";
+    if (b === "fep" && ["fep", "fep-zubehoer"].includes(id)) return "advFep";
+    if (b === "mica" && ["glimmer", "glimmer-lose"].includes(id)) return "advMica";
+    const zelfde = extraOpties(stap).some((o) => kiesbaar(o) && (b === "fep" ? ["fep", "fep-zubehoer"] : b === "mica" ? ["glimmer", "glimmer-lose"] : []).includes(o.id));
+    return vuil && !wisserMag() && !zelfde && ["sv1", "sv2", "sv3"].includes(id) ? "advSproei" : "";
+  }
   // helder of troebel bepaalt het glas (Frank 26-12: "bij een helder medium kan reflexglas beter zijn"); niet als het product het glas aantast
-  const glasAdvies = (id) => { const e = eisBekend(), sterk = !e.product || X.oordeel(e.product, "glas") === 2; return e.helder === "helder" && id.endsWith("7081-reflex") && sterk ? "reflexGoed" : e.helder === "troebel" && id.endsWith("7081-transparent") ? "transparantGoed" : ""; };
+  const glasAdvies = (id) => { const e = eisBekend(), sterk = !e.product || X.oordeel(e.product, "glas") === 2; if (bescherming() === "mica") return extraAdvies("glass", id); return e.helder === "helder" && id.endsWith("7081-reflex") && sterk ? "reflexGoed" : e.helder === "troebel" && id.endsWith("7081-transparent") ? "transparantGoed" : ""; };
   function eisReden(stap, o) {
     const eis = eisBekend();
     if (stap.key === "category") {
@@ -446,7 +466,7 @@
     config.steps.forEach((s) => {
       if (!s.isExtra || keuzes[s.key] || overslaan(s.key)) return;
       const opts = extraOpties(s.key).filter(kiesbaar);
-      const std = opts.find((o) => bcCatalogus[o.id] && bcCatalogus[o.id].standaard) || opts[0];
+      const std = opts.find((o) => extraAdvies(s.key, o.id)) || opts.find((o) => bcCatalogus[o.id] && bcCatalogus[o.id].standaard) || opts[0];
       if (std) { keuzes[s.key] = std; vooraf.add(s.key); }
     });
   }
@@ -563,7 +583,7 @@
   }
   function zetEis(k, w) {              // nog een keer klikken = antwoord weg; wat niet meer past, valt weg
     if (eis[k] === w) delete eis[k]; else eis[k] = w;
-    if (k === "plek") { delete eis.vorm; delete eis.montage; delete eis.aansluit; } else if (k === "vorm" && eis.vorm === "lang") delete eis.montage;
+    if (k === "plek") { delete eis.vorm; delete eis.montage; delete eis.aansluit; delete eis.vuil; } else if (k === "vorm" && eis.vorm === "lang") delete eis.montage;
     zetStaat(staatNu());
   }
   function naarAdvies() {              // terug naar ons advies: het gekozen type en alles daarna vervalt
@@ -576,7 +596,7 @@
   }
 
   // ── Ons advies: welke typen passen, en waarom (zoals bij Dinel) ──
-  const barVan = (id) => drukBar(id), maxVan = (l, w) => Math.max(0, ...l.filter((x) => x !== "vakuum").map(w)), graden = (id) => parseInt(id.replace("bis-", ""), 10);
+  const barVan = (id) => drukBar(id), maxVan = (l, w) => Math.max(0, ...l.filter((x) => x !== "vakuum").map(w));
   function typeOordeel(o, cat) {       // null = past niet
     const e = eisBekend(), v = o.visibleWhen || {}, ps = v.pressure_ps || [], ts = v.temperature || [], kn = (window.ACI_TYPEN || {})[o.id] || { plus: [], min: [] };
     if (eisReden(stapMet("category"), { id: cat })) return null;
@@ -590,18 +610,20 @@
     const K = window.ACI_KENMERKEN || {}, tekst = (k) => TL.label(K[k], taal).replace("{n}", String(pmax).replace(".", taal === "en" ? "." : ",")), plus = kn.plus.slice(), min = kn.min.slice(), vw = [];
     const inShop = Object.keys(webshop).filter((c) => c.split("-")[1] === o.id.replace("typ-", "").toUpperCase()).length;
     if (e.helder === "troebel" && plus.includes("tweezijdig")) plus.unshift(plus.splice(plus.indexOf("tweezijdig"), 1)[0]);
-    const glas = stapMet("glass").options.filter((g) => klopt(g, { type: o, category: { id: cat }, temperature: e.temp ? { id: e.temp } : null }, false)).map((g) => glasAdvies(g.id)).find(Boolean);
+    const glas = stapMet("glass").options.filter((g) => klopt(g, { type: o, category: { id: cat }, temperature: e.temp ? { id: e.temp } : null }, false)).map((g) => glasAdvies(g.id)).find((x) => x === "reflexGoed" || x === "transparantGoed");
     if (glas) plus.unshift(glas === "reflexGoed" ? "reflex" : "transparant");
     if (pmax <= 6 && pmax > 0.5) min.unshift("lagedruk");
     if (inShop) plus.push("webshop");
     if (e.product && best > 0 && (best === 1 || cijfer.some((x) => x[0] !== best))) vw.push(t("pakKies", { x: cijfer.filter((x) => x[0] === best).map((x) => vertaal(x[1].name_i18n, x[1].name)).join(", ") }) + (best === 1 ? ". " + X.t("mits", { m: X.inZin(e.product) }) : ""));
     const rvs = e.product ? X.oordeel(e.product, "rvs") : 2; if (rvs < 2) vw.push(t(rvs ? "rvsMits" : "rvsNiet", { m: X.inZin(e.product) }));
-    if (e.product && X.oordeel(e.product, "glas") === 1) vw.push(t("glasBescherm"));
+    const extra = Object.values(bcExtra[o.id] || {}).flat(), b = bescherming(), heeft = b === "fep" ? extra.some((x) => x.startsWith("fep")) : extra.some((x) => x.startsWith("glimmer")) || stapMet("glass").options.some((g) => g.id.endsWith("mit-glimmer") && ((g.visibleWhen || {}).type || []).includes(o.id));
+    if (b) vw.push(t(heeft ? (b === "fep" ? "advFep" : "advMica") : "glasBescherm")); else if (e.product && X.oordeel(e.product, "glas") === 1) vw.push(t("glasBescherm"));
+    const metWisser = e.vuil === "ja" && wisserMag() && extra.includes("ptfe-wischer"), sproei = e.vuil === "ja" && !wisserMag() && b !== "mica" && extra.some((x) => /^sv\d$/.test(x)); if (metWisser) plus.unshift("wisser"); else if (sproei) plus.unshift("sproeier"); else if (e.vuil === "ja") min.push("geenwisser");
     // volgorde: zo min mogelijk zwaarder dan nodig, geen bijzondere uitvoering als dat niet gevraagd is, liever uit de webshop
     const nodig = Math.max(e.druk ? barVan(e.druk) : 6, 0.5), voedsel = X.medium(e.product) && X.medium(e.product).voedsel;
     const straf = Math.max(0, Math.log2(Math.max(pmax, 0.5) / nodig)) * 0.4 + (inShop ? 0 : 0.8) + (kn.apart ? 3 : 0) + (VACUUM_BAR[o.id] && e.vacuum !== "ja" ? 2 : 0) + (e.product && best === 1 ? 1 : 0)
       + (e.helder === "troebel" && min.includes("enkelglas") ? 0.6 : 0) + (kn.hygienisch ? (voedsel ? -1.5 : 1) : 0) + (!e.druk ? (pmax < 1 ? 0.8 : pmax < 6 ? 0.5 : 0) : 0)
-      + (!e.vorm && cat.startsWith("laengs") ? 0.6 : 0) - (glas ? 0.3 : 0) + (X.medium(e.product) && X.medium(e.product).brandbaar && min.includes("buis") ? 0.8 : 0);      // brandbaar: liever geen glazen buis
+      + (!e.vorm && cat.startsWith("laengs") ? 0.6 : 0) - (glas ? 0.3 : 0) + (b && !heeft ? 0.6 : 0) + (e.vuil === "ja" && !metWisser && !sproei ? 0.6 : 0) + (X.medium(e.product) && X.medium(e.product).brandbaar && min.includes("buis") ? 0.8 : 0);      // brandbaar: liever geen glazen buis
     return { o, cat, straf, pmax, tmax, plus: plus.map(tekst), min: min.map(tekst), vw };
   }
   function adviesLijst() {
@@ -626,6 +648,7 @@
     const w = X.schrijver();
     KM_EIS.forEach((k) => w.uit("eis_" + k, eisBekend()[k])); [sitGezien, viaAdvies, adviesGezien].forEach((x) => w.zet(x ? 1 : 0, 1));
     w.uit("type", vastType); KM_STAP.forEach((k) => w.uit(k, keuzes[k] && !vooraf.has(k) ? keuzes[k].id : null));
+    w.uit("eis_vuil", eisBekend().vuil);      // later toegevoegd: altijd achteraan
     return w.klaar();
   }
   function openKenmerk(code) {         // "" = gelukt, anders de foutmelding
@@ -635,6 +658,7 @@
       d = { e: {}, k: [], f: [], p: "contact" };
       KM_EIS.forEach((k) => { const w = r.uit("eis_" + k); if (w) d.e[k] = w; }); d.g = !!r.lees(1); d.a = [!!r.lees(1), !!r.lees(1)];
       d.v = r.uit("type") || null; KM_STAP.forEach((k) => { const w = r.uit(k); if (w) d.k.push([k, w]); });
+      try { const w = r.uit("eis_vuil"); if (w) d.e.vuil = w; } catch (e) { /* referentie van voor deze vraag */ }
     } catch (e) { return X.t("fout"); }
     codeWens = {}; zetStaat(d);
     if (d.k.some(([k, w]) => !keuzes[k] || keuzes[k].id !== w)) { melding = X.t("oud"); teken(); }
@@ -704,7 +728,7 @@
     const tip = vertaal(o.tip_i18n) || vertaal(o.hint_i18n);
     if (tip) tekst.append(el("div", "tip", tip));
     if (o.toebehoren) tekst.append(el("div", "oms", t("apart")));
-    const ga = stap.key === "glass" ? glasAdvies(o.id) : "";
+    const ga = stap.key === "glass" ? glasAdvies(o.id) : stap.isExtra && kiesbaar(o) ? extraAdvies(stap.key, o.id) : "";
     if (ga) { tekst.prepend(el("span", "label-standaard", X.t("onsAdvies"))); tekst.append(el("div", "bestendig bestendig-2", t(ga))); }
     const best = bestendig(stap.key, o.id);
     if (best) tekst.append(el("div", "bestendig bestendig-" + best, X.t(best === 2 ? "goed" : "mits", { m: X.inZin(eis.product) })));
@@ -786,6 +810,7 @@
       return;
     }
     if (vooraf.has(stap.key) && keuzes[stap.key]) doos.append(el("div", "vooraf-melding", t("voorafGekozen")));
+    if (stap.isExtra) lijst.sort((x, y) => Number(!extraAdvies(stap.key, x.id)) - Number(!extraAdvies(stap.key, y.id)));
     if (stap.key === "glass") lijst.sort((x, y) => Number(!glasAdvies(x.id)) - Number(!glasAdvies(y.id)));
     lijst.sort((x, y) => Number(!kiesbaar(x)) - Number(!kiesbaar(y)));   // niet-mogelijke opties onderaan
     const groepen = new Map();
