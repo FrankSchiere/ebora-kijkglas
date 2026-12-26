@@ -30,3 +30,6 @@ body.intern:has(.met-samen) { --beeld-breedte: 30%; }
 @media (min-width: 761px) { .beeldpaneel.met-samen ~ .configpaneel { padding-left: 52px; } }      /* de foto steekt niet meer over de rand */
 @media (max-width: 760px) { .zijbalk .taal-keuze { position: static; } .taal-menu { left: 12px; right: auto; top: calc(100% + 4px); } .zijbalk { z-index: 70; } }      /* taalmenu altijd in beeld, waar de knop ook staat */
 .slim-lijst { font: inherit; font-size: .92rem; max-width: 100%; padding: 7px 10px; border: 1px solid var(--primair); border-radius: 9px; background: #fff; color: var(--donker); }
+.slim-antwoord { font: inherit; font-size: .92rem; flex: 1 1 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: var(--donker); } .slim-antwoord:focus { outline: 2px solid var(--primair); outline-offset: 0; }
+.slim-beantwoord { margin: 12px 0 0; font-size: .9rem; } .slim-beantwoord summary { cursor: pointer; font-weight: 700; } .slim-beantwoord ul { margin: 6px 0 0; padding-left: 18px; } .slim .slim-beantwoord li { margin: 0 0 6px; font-size: .88rem; } .slim-beantwoord.open summary { color: #b45309; }
+.slim-klant + .slim-klant { margin-top: 14px; padding-top: 12px; border-top: 1px solid #fcd34d; }

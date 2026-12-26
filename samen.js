@@ -182,8 +182,8 @@ window.EBORA_SAMEN = function (o) {
   if (!$("slim")) { const b = el("div", "slim"); b.id = "slim"; b.hidden = true; paneel.append(b); }
 
   // ── verbinding en gelijk houden ──
-  const leeg = () => ({ n: 0, laatst: "", online: false, anderen: {}, fout: false, hoi: 0, vraag: null, vraagKlaar: 0, antw: null, beantwoord: {}, klantTaal: "", taalWeg: "" });
-  const sm = Object.assign(leeg(), { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), gast: false, bezig: false, klok: 0, sinds: 0, tweede: true });
+  const leeg = () => ({ n: 0, laatst: "", online: false, anderen: {}, fout: false, hoi: 0, vraag: [], vraagKlaar: [], antw: null, beantwoord: {}, klantTaal: "", taalWeg: "" });
+  const sm = Object.assign(leeg(), { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), gast: false, bezig: false, klok: 0, sinds: 0, tweede: true, uitgeklapt: false });
   const eigen = () => (o.eigen && o.eigen()) || "";          // tekst als dit scherm niet gedeeld kan worden
   const klaarVoor = () => !o.klaar || o.klaar();             // gegevens geladen?
   const erbij = () => !!sm.kanaal && Object.keys(sm.anderen).length > 0;
@@ -225,10 +225,14 @@ window.EBORA_SAMEN = function (o) {
       else if (tekst(d.d) === tekst(o.staat()) || overnemen(d.d)) { sm.n = d.n; sm.laatst = tekst(o.staat()); }
     }
     if (!S.intern && d.r === "e" && "q" in d) {        // vraag van Ebora: alleen een naam uit de vaste lijst, de tekst komt uit onze eigen bestanden
-      const q = d.q, goed = q && typeof q === "object" && typeof q.i === "string" && q.i.length < 60 && Number.isInteger(q.s) && sleutel(q.i) ? { i: q.i, s: q.s, n: Number.isInteger(q.n) && q.n >= 0 && q.n < 1000 ? q.n : "" } : null;
-      if ((goed && goed.s) !== (sm.vraag && sm.vraag.s) && !(goed && goed.s <= sm.vraagKlaar)) { sm.vraag = goed; tekenVragen(); if (goed) $("slim").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      const goed = (Array.isArray(d.q) ? d.q : []).slice(0, 6).filter((q) => q && typeof q === "object" && typeof q.i === "string" && q.i.length < 60 && Number.isInteger(q.s) && sleutel(q.i) && !sm.vraagKlaar.includes(q.s)).map((q) => ({ i: q.i, s: q.s, n: Number.isInteger(q.n) && q.n >= 0 && q.n < 1000 ? q.n : "" }));
+      const nr = (l) => l.map((q) => q.s).join(), erbijgekomen = goed.some((q) => !sm.vraag.some((x) => x.s === q.s));
+      if (nr(goed) !== nr(sm.vraag)) { sm.vraag = goed; tekenVragen(); if (erbijgekomen) $("slim").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     }
-    if (S.intern && d.a === "antwoord" && sm.vraag && d.s === sm.vraag.s && knoppenVoor(sm.vraag.i).concat("onbekend").includes(d.w)) { sm.antw = { id: sm.vraag.i, n: sm.vraag.n, w: d.w }; sm.beantwoord[sm.vraag.i] = d.w; sm.vraag = null; stuur("leef"); tekenVragen(); }
+    const gevraagd = S.intern && d.a === "antwoord" && sm.vraag.find((q) => q.s === d.s);
+    if (gevraagd && knoppenVoor(gevraagd.i).concat("onbekend").includes(d.w)) {      // de klant past zijn eigen scherm aan, dat komt vanzelf hier; wij noteren het antwoord
+      sm.antw = { id: gevraagd.i, n: gevraagd.n, w: d.w }; noteer(gevraagd.i, d.w, gevraagd.n); if (o.naAntwoord) o.naAntwoord(gevraagd.i, d.w); vanScherm(gevraagd.i); tekenVragen();
+    }
     tekenSamen();
   }
   function tik() {                     // eigen wijziging doorgeven; elke 6 s laten weten dat we er nog zijn
@@ -242,7 +246,7 @@ window.EBORA_SAMEN = function (o) {
   }
   function open(nr, gast) {
     if (sm.kanaal) stop();
-    Object.assign(sm, leeg(), { nr, gast, sinds: Date.now() });
+    Object.assign(sm, leeg(), { nr, gast, sinds: Date.now(), beantwoord: sm.beantwoord, vraag: S.intern ? sm.vraag : [] });      // alvast aangevinkte vragen meenemen
     sm.kanaal = window.EBORA_KANAAL(o.onderwerp, nr, bericht, (aan) => { const eerst = aan && !sm.online; sm.online = aan; if (eerst) { sm.hoi = Date.now(); stuur("hoi"); } tekenSamen(); });
     clearInterval(sm.klok); sm.klok = setInterval(tik, 300);
     tekenSamen();
@@ -263,7 +267,7 @@ window.EBORA_SAMEN = function (o) {
     sm.bezig = false; sm.fout = true; tekenSamen();
   }
   function stop() {
-    if (sm.kanaal) { sm.vraag = null; stuur("weg"); sm.kanaal.stop(); }
+    if (sm.kanaal) { sm.vraag = []; stuur("weg"); sm.kanaal.stop(); }
     clearInterval(sm.klok); const tweede = !!andereTaal();
     sm.kanaal = null; sm.nr = ""; Object.assign(sm, leeg(), { beantwoord: sm.beantwoord });      // antwoorden uit het gesprek blijven staan na ophangen
     tekenSamen(true); if (tweede) o.teken(); else tekenVragen();
@@ -334,17 +338,27 @@ window.EBORA_SAMEN = function (o) {
   }
 
   // ── onderaan: vragen ──
-  function verwerk(id, w) {            // antwoord van de klant, of een klik van de medewerker
-    if (id.startsWith("v-")) { if (!S.intern) return; sm.beantwoord[id] = w; if (sm.vraag && sm.vraag.i === id) { sm.vraag = null; stuur("leef"); } return tekenVragen(); }
-    if (w !== "onbekend" && o.antwoord) o.antwoord(id, w);
+  // sm.beantwoord[id] = { w: antwoord, tekst: leesbaar in het Nederlands, n, open: zelf getypt }
+  const JNO = { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" };
+  function noteer(id, w, n, open) { sm.beantwoord[id] = { w, n, open: !!open, tekst: open ? w : JNO[w] || antwoordTekst(w, id) }; }
+  function vanScherm(id) { const oud = sm.vraag.length; sm.vraag = sm.vraag.filter((q) => q.i !== id); if (sm.vraag.length !== oud) stuur("leef"); }
+  function verwerk(id, w) {            // antwoord van de klant op de website, of een klik van de medewerker
+    if (S.intern) {
+      const v = lijst().find((x) => x.id === id) || {};
+      if (!v.gekozen || w === "onbekend") noteer(id, w, v.n);      // bij stappen van de configuratie staat de keuze al op het scherm
+      vanScherm(id);
+    }
+    if (id.startsWith("v-") || w === "onbekend" || !o.antwoord) return tekenVragen();
+    o.antwoord(id, w); tekenVragen();
   }
-  function lijst() {                   // [{id, n, controle, knoppen, label(w), naar, extra, verder}]
+  function lijst() {                   // [{id, n, controle, knoppen, label(w), gekozen(w), naar, extra, verder}]
     const l = (o.vragen() || []).filter((v) => sleutel(v.id)), v = (o.verder && o.verder()) || [];
     return v.length ? l.concat(["v-storing"].concat(v, "v-project").filter((id) => heeft(VRAGEN, id)).map((id) => ({ id, verder: true, knoppen: ["ja", "nee"] }))) : l;
   }
+  const antwoordRegels = () => Object.keys(sm.beantwoord).filter((id) => sleutel(id) && String(sm.beantwoord[id].w).trim()).map((id) => [vraagTekst(id, "nl", sm.beantwoord[id].n)[0], sm.beantwoord[id].tekst, sm.beantwoord[id].w === "onbekend"]);
   function notitie() {
-    const r = Object.keys(sm.beantwoord).filter((id) => id.startsWith("v-")).map((id) => "- " + vraagTekst(id, "nl")[0] + " " + { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[sm.beantwoord[id]]);
-    return ["Gespreksnotitie " + (o.naam || "configurator") + ", " + new Date().toLocaleDateString("nl-NL")].concat((o.notitie && o.notitie()) || [], r).join(String.fromCharCode(10));
+    const r = antwoordRegels(), regel = ([v, a]) => "- " + v + " " + a, open = r.filter((x) => x[2]);
+    return ["Gespreksnotitie " + (o.naam || "configurator") + ", " + new Date().toLocaleDateString("nl-NL")].concat((o.notitie && o.notitie()) || [], r.filter((x) => !x[2]).map(regel), open.length ? ["Nog navragen:"].concat(open.map(([v]) => "- " + v)) : []).join(String.fromCharCode(10));
   }
   async function kopieer(kn) {
     const x = notitie();
@@ -356,50 +370,66 @@ window.EBORA_SAMEN = function (o) {
     const b = $("slim");
     clearTimeout(klok);
     if (!klaarVoor()) return;
-    if (!S.intern) {                   // website: de vraag die Ebora nu laat zien, met antwoordknoppen
-      const q = sm.kanaal && sm.vraag; b.textContent = ""; b.hidden = !q; if (!q) return;
-      const kn = el("div", "slim-knoppen"), l = knoppenVoor(q.i), [v, w] = vraagTekst(q.i, o.taal(), q.n);
-      const klaar = (x) => { sm.vraagKlaar = q.s; sm.vraag = null; stuur("antwoord", { s: q.s, w: x }); tekenVragen(); verwerk(q.i, x); };
-      if (l.length) { antwoorden(kn, l, q.i, (x) => antwoordTekst(x, q.i), klaar, () => false); antwoorden(kn, ["onbekend"], q.i, antwoordTekst, klaar, () => false); }
-      b.append(el("h3", null, t("vraagt")), el("strong", "slim-vraag", v), el("p", "klein", w), l.length ? kn : el("p", "slim-noot", t("zeg")));
+    if (!S.intern) {                   // website: de vragen die Ebora aanvinkt, met antwoordknoppen
+      const qs = sm.kanaal ? sm.vraag : []; b.textContent = ""; b.hidden = !qs.length; if (!qs.length) return;
+      b.append(el("h3", null, t("vraagt")));
+      qs.forEach((q) => {
+        const vak = el("div", "slim-klant"), kn = el("div", "slim-knoppen"), l = knoppenVoor(q.i), [v, w] = vraagTekst(q.i, o.taal(), q.n);
+        const klaar = (x) => { sm.vraagKlaar.push(q.s); sm.vraag = sm.vraag.filter((y) => y.s !== q.s); stuur("antwoord", { s: q.s, w: x }); tekenVragen(); verwerk(q.i, x); };
+        if (l.length) { antwoorden(kn, l, q.i, (x) => antwoordTekst(x, q.i), klaar, () => false); antwoorden(kn, ["onbekend"], q.i, antwoordTekst, klaar, () => false); }
+        vak.append(el("strong", "slim-vraag", v), el("p", "klein", w), l.length ? kn : el("p", "slim-noot", t("zeg"))); b.append(vak);
+      });
       b.setAttribute("role", "status"); return;
     }
+    const typt = document.activeElement;
+    if (typt && typt.classList.contains("slim-antwoord") && b.contains(typt)) { typt.onblur = () => setTimeout(tekenVragen, 150); return; }      // niet hertekenen terwijl iemand typt
     klok = setTimeout(() => {          // na het tekenen: het scherm mag er niet op wachten
-      const l = lijst(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = erbij();
-      if (sm.vraag && !l.some((v) => v.id === sm.vraag.i)) { sm.vraag = null; stuur("leef"); }      // niet meer van belang: ook bij de klant weg
-      b.textContent = ""; b.hidden = !l.length && !sm.antw;
-      if (sm.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + antwoordTekst(sm.antw.w, sm.antw.id)), el("span", "klein", vraagTekst(sm.antw.id, o.taal(), sm.antw.n)[0])); b.append(p); }
+      const l = lijst(), ol = el("ol"), ol2 = el("ol"), a = andereTaal(), er = erbij(), link = (x, doe) => { const kn = el("button", "link-knop", x); kn.type = "button"; kn.onclick = () => doe(kn); return kn; };
+      sm.vraag.filter((q) => !l.some((v) => v.id === q.i)).forEach((q) => vanScherm(q.i));      // niet meer van belang: ook bij de klant weg
+      b.textContent = "";
+      if (sm.antw) { const p = el("p", "klant-antwoord"); p.append(el("strong", null, "Klant antwoordt: " + (JNO[sm.antw.w] || antwoordTekst(sm.antw.w, sm.antw.id))), el("span", "klein", vraagTekst(sm.antw.id, o.taal(), sm.antw.n)[0])); b.append(p); }
       l.forEach((v) => {
-        const li = el("li"), [vr, wr] = vraagTekst(v.id, o.taal(), v.n), tip = VRAGEN[sleutel(v.id)].tip;
+        const li = el("li"), [vr, wr] = vraagTekst(v.id, o.taal(), v.n), tip = VRAGEN[sleutel(v.id)].tip, al = sm.beantwoord[v.id];
         li.append(el("strong", null, v.controle ? "Even controleren: " + klein(vr) : vr), el("span", "klein", wr + (v.extra ? " " + v.extra : "")), ...(tip ? [el("span", "klein slim-tip", "Tip: " + tip)] : []));
         if (a) { const x = vraagTekst(v.id, a, v.n), s = el("span", "andere-taal"); s.lang = a; s.append(el("strong", null, x[0]), " " + x[1]); li.append(s); }
-        const kv = el("div", "slim-knoppen");
-        antwoorden(kv, v.knoppen || [], v.id, (w) => (v.label && v.label(w)) || antwoordTekst(w, v.id), (w) => verwerk(v.id, w), (w) => (v.verder ? sm.beantwoord[v.id] === w : !!v.gekozen && v.gekozen(w)));
-        if (v.naar) { const kn = el("button", "slim-knop", "Invullen"); kn.type = "button"; kn.onclick = v.naar; kv.append(kn); }
-        if (er) {                      // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant
-          const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = !!sm.vraag && sm.vraag.i === v.id;
-          c.onchange = () => { sm.antw = null; sm.vraag = c.checked ? { i: v.id, n: v.n == null ? "" : v.n, s: Date.now() % 1e9 } : null; stuur("leef"); tekenVragen(); };
-          lb.append(c, "Toon bij de klant"); kv.append(lb);
+        const kv = el("div", "slim-knoppen"), aan = (w) => (w === "onbekend" || !v.gekozen ? !!al && al.w === w : v.gekozen(w));
+        if ((v.knoppen || []).length) {
+          antwoorden(kv, v.knoppen, v.id, (w) => (v.label && v.label(w)) || antwoordTekst(w, v.id), (w) => verwerk(v.id, w), aan);
+          antwoorden(kv, ["onbekend"], v.id, antwoordTekst, (w) => verwerk(v.id, w), aan);
+        } else {                       // open vraag: antwoord intypen, komt in de gespreksnotitie en op de pdf bij de offerte
+          const i = el("input", "slim-antwoord"); i.type = "text"; i.maxLength = 200; i.placeholder = "Antwoord van de klant"; i.value = al ? al.w : ""; i.setAttribute("aria-label", "Antwoord op: " + vr);
+          i.oninput = () => { if (i.value.trim()) noteer(v.id, i.value, v.n, true); else delete sm.beantwoord[v.id]; }; kv.append(i);
         }
-        if (v.verder && sm.beantwoord[v.id] === "onbekend") kv.append(el("span", "klein", "Klant weet het niet"));
-        if (kv.childNodes.length) li.append(kv);
+        // vinkje: vraag op het scherm van de klant zetten, in de taal van de klant; ook alvast, voordat de klant meekijkt
+        const lb = el("label", "toon-klant"), c = el("input"); c.type = "checkbox"; c.checked = sm.vraag.some((q) => q.i === v.id);
+        c.onchange = () => { sm.antw = null; if (c.checked) sm.vraag = sm.vraag.concat({ i: v.id, n: v.n == null ? "" : v.n, s: Math.floor(Math.random() * 1e9) + 1 }).slice(-6); else sm.vraag = sm.vraag.filter((q) => q.i !== v.id); stuur("leef"); tekenVragen(); };
+        lb.append(c, "Toon bij de klant"); kv.append(lb); li.append(kv);
         (v.verder ? ol2 : ol).append(li);
       });
-      if (ol.childNodes.length) b.append(el("h3", null, "Vraag dit aan de klant"), el("p", "slim-noot", er ? "De klant ziet een vraag alleen als u het vinkje zet." : "Alleen u ziet deze vragen."), ol);
-      if (ol2.childNodes.length) {
-        b.append(el("h3", "slim-verder", "Verder in gesprek"), el("p", "slim-noot", "De configuratie is klaar. Met deze vragen hoort u wat de klant nog meer nodig heeft."), ol2);
-        if (Object.keys(sm.beantwoord).some((id) => id.startsWith("v-"))) { const kn = el("button", "link-knop", "Kopieer gespreksnotitie"); kn.type = "button"; kn.onclick = () => kopieer(kn); b.append(kn); }
-      }
+      if (ol.childNodes.length) b.append(el("h3", null, "Vraag dit aan de klant"), el("p", "slim-noot", er ? "De klant ziet een vraag alleen als u het vinkje zet." : sm.vraag.length ? "De klant ziet de aangevinkte vragen zodra hij meekijkt." : "Zet een vinkje om een vraag bij de klant te tonen."), ol);
+      if (ol2.childNodes.length) b.append(el("h3", "slim-verder", "Verder in gesprek"), el("p", "slim-noot", "De configuratie is klaar. Met deze vragen hoort u wat de klant nog meer nodig heeft."), ol2);
+      // wat al beantwoord is en niet meer in de lijst staat: terug te lezen en te wijzigen
+      const weg = Object.keys(sm.beantwoord).filter((id) => sleutel(id) && !l.some((v) => v.id === id)), blok = (kop, ids, cls) => {
+        if (!ids.length) return;
+        const d = el("details", "slim-beantwoord " + cls), ul = el("ul"); d.open = cls === "open" || sm.uitgeklapt; d.ontoggle = () => { if (cls !== "open") sm.uitgeklapt = d.open; };
+        ids.forEach((id) => { const li = el("li"), x = sm.beantwoord[id]; li.append(vraagTekst(id, o.taal(), x.n)[0] + " ", el("strong", null, cls === "open" ? "" : x.tekst), " ", link("wijzig", () => { delete sm.beantwoord[id]; if (o.terug) o.terug(id); tekenVragen(); })); ul.append(li); });
+        d.append(el("summary", null, kop + " (" + ids.length + ")"), ul); b.append(d);
+      };
+      blok("Nog navragen", weg.filter((id) => sm.beantwoord[id].w === "onbekend"), "open");
+      blok("Beantwoord", weg.filter((id) => sm.beantwoord[id].w !== "onbekend"), "klaar");
+      if (antwoordRegels().length) b.append(link("Kopieer gespreksnotitie", kopieer));
+      b.hidden = !b.childNodes.length;
     }, 30);
   }
   tekenSamen();
   return {
     naTeken() { if (dubbel) return; tekenSamen(); tekenVragen(); tekenTweede(); },      // aanroepen aan het eind van elke teken()
     open: (nr) => open(nr, true), isNummer,
-    wisAntwoorden() { sm.antw = null; sm.beantwoord = {}; },                              // bij opnieuw beginnen
-    beantwoord: (id) => sm.beantwoord[id],
+    // bij opnieuw beginnen alles weg; deels = alleen de aangeklikte antwoorden (ander medium), getypte antwoorden blijven
+    wisAntwoorden(deels) { sm.antw = null; Object.keys(sm.beantwoord).forEach((id) => { if (!deels || !sm.beantwoord[id].open) delete sm.beantwoord[id]; }); if (!deels && sm.vraag.length) { sm.vraag = []; stuur("leef"); } },
+    beantwoord: (id) => sm.beantwoord[id] || null,
     vragen: () => lijst().map((v) => { const [vraag, waarom] = vraagTekst(v.id, o.taal(), v.n); return { id: v.id, vraag, waarom, knoppen: v.knoppen || [] }; }),
-    gesprek: () => Object.keys(sm.beantwoord).filter((id) => id.startsWith("v-")).map((id) => [vraagTekst(id, "nl")[0], { ja: "Ja", nee: "Nee", onbekend: "Weet de klant niet" }[sm.beantwoord[id]]]),      // voor de pdf bij de offerte
-    info: () => ({ nr: sm.nr, n: sm.n, online: sm.online, anderen: Object.keys(sm.anderen).length, klantTaal: sm.klantTaal, vraag: sm.vraag && sm.vraag.i }),
+    gesprek: () => antwoordRegels().map((x) => x.slice(0, 2)),      // voor de pdf bij de offerte
+    info: () => ({ nr: sm.nr, n: sm.n, online: sm.online, anderen: Object.keys(sm.anderen).length, klantTaal: sm.klantTaal, vraag: sm.vraag.map((q) => q.i) }),
   };
 };

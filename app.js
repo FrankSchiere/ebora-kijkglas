@@ -1009,7 +1009,7 @@
     S, prijs: true, bestaand: () => { const w = webshopArtikel(); return w ? { product_id: w.id, artikelcode: w.code } : null; }, sleutel: () => JSON.stringify(keuzeIds()), body: () => ({ keuzes: keuzeIds() }),
     offerte: () => { const bc = bestelcode(); return { code: bc && bc.compleet ? bc.tekst : naamVan("type", keuzes.type.id), gesprek: samen ? samen.gesprek() : [],
       samenvatting: config.steps.filter((s) => keuzes[s.key]).map((s) => [vertaal(s.title_i18n, s.title), vertaal(keuzes[s.key].name_i18n, keuzes[s.key].name)]) }; },
-    uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs uit de ACI-prijslijst, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
+    uitleg: () => "Maakt deze uitvoering aan met het eerste vrije artikelnummer: prijs zodra de nieuwe ACI-prijslijst is ingelezen, leverancier ACI, foto, datablad, teksten NL/EN/DE en kenmerken. Toebehoren zijn aparte artikelen.",
     pdfMap: "Dashboard\\ACI\\Configuraties bij offertes",
   }) : null;
   const keuzeIds = () => Object.fromEntries(config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]));
@@ -1037,17 +1037,21 @@
     const s = config.steps[huidig], uit = (id) => ({ id, knoppen: vraagKnoppen(id), gekozen: (w) => w === (id === "product" ? eis.product : keuzes[s.key] && keuzes[s.key].id) });
     if (s.isFinal) return ["stuks", "wanneer", "mail"].map((id) => ({ id }));
     const pak = config.steps.indexOf(stapMet("gasket")), l = [];
-    if (s.key === "category") l.push(!eis.plek ? "k-category" : eis.plek === "tank" && !eis.vorm ? "k-vorm" : eis.plek === "tank" && !eis.montage ? "k-montage" : "k-category");
-    else l.push("k-" + s.key);
-    if (s.key === "category" || !eis.product && huidig <= pak || s.key === "gasket") l.push("product");
+    const al = (id) => samen && samen.beantwoord(id);
+    if (s.key === "category") {        // eerst leiding of tank, dan vorm en montage; 'weet ik niet' gaat door naar de volgende vraag
+      const q = !eis.plek && !al("k-category") ? "k-category" : eis.plek !== "leiding" && !eis.vorm && !al("k-vorm") ? "k-vorm" : eis.plek !== "leiding" && eis.vorm !== "lang" && !eis.montage && !al("k-montage") ? "k-montage" : "";
+      if (q) l.push(q);
+    } else l.push("k-" + s.key);
+    if (!al("product") && huidig <= pak) l.push("product");
     if (s.key === "category" && !vastType) l.push("vervang");
-    return l.map(uit);
+    return l.map((id) => (["k-category", "k-vorm", "k-montage", "product"].includes(id) && id !== "k-" + (s.key === "category" ? "" : s.key) ? { id, knoppen: vraagKnoppen(id) } : uit(id)));
   }
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "aci", naam: "kijkglas-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!config && !$("app").hidden,
     staat: () => ({ v: vastType, k: config.steps.filter((s) => keuzes[s.key]).map((s) => [s.key, keuzes[s.key].id]), f: [...vooraf].sort(), e: Object.fromEntries(Object.keys(EIS).filter((k) => eis[k]).map((k) => [k, eis[k]])), p: config.steps[huidig].key }),
     zet: zetStaat, begin: (d) => !(d.k || []).length && !d.v && !Object.keys(d.e || {}).length, stap: () => config.steps[huidig].key, teken: () => teken(), teksten: window.ACI_VRAGEN,
     vragen: stapVragen, knoppen: vraagKnoppen, antwoord: vraagAntwoord,
+    terug: (id) => { const k = { "k-category": ["plek", "vorm", "montage"], "k-vorm": ["vorm"], "k-montage": ["montage"], product: ["product"] }[id]; if (k) { k.forEach((x) => delete eis[x]); teken(); } },
     antwoordTekst: (w, id) => { if (EIS_TEKST.nl[w]) return eisTekst(w); const o = id === "vervang" ? alleTypen().find((x) => x.id === w) : optiesVoor(config.steps[huidig]).find((x) => x.id === w); return o ? vertaal(o.name_i18n, o.name) : w; },
     verder: () => (!config.steps[huidig].isFinal ? [] : keuzes.category && keuzes.category.id.startsWith("durchfluss") ? ["v-flow", "v-leiding", "v-filter"] : ["v-niveau", "v-druktemp", "v-veilig"]),
     notitie: () => { const bc = bestelcode(); return [keuzes.type ? "Type: " + (keuzes.type.name || keuzes.type.id) : "", bc ? "Bestelcode: " + bc.tekst : ""].filter(Boolean); },

@@ -110,6 +110,27 @@
       if (inlineFrame) inlineFrame.style.height = (smal && gemeld ? gemeld : Math.max(640, Math.min(920, window.innerHeight - 40))) + "px";
     }
 
+    /* Onderkant van de blauwe balk met het Ebora-logo (Frank 26-12: configurator over de volle breedte daaronder). Zoekt een donkerblauwe
+       strook over de hele breedte bovenaan de pagina, en anders de strook waar het logo in staat; niets gevonden = bovenaan beginnen. */
+    function onderBalk() {
+      var breed = window.innerWidth, y = window.pageYOffset || 0, laagste = 0;
+      function past(r) { return r.width >= breed * 0.9 && r.top + y < 200 && r.bottom + y <= 320 && r.height >= 30; }
+      Array.prototype.forEach.call(document.body.querySelectorAll("*"), function (e) {
+        if (vensterVan(e)) return;
+        var r = e.getBoundingClientRect();
+        if (!past(r)) return;
+        var c = (getComputedStyle(e).backgroundColor.match(/[0-9.]+/g) || []).map(Number);
+        if (c.length < 3 || (c.length > 3 && c[3] < 0.5)) return;
+        if (c[0] < 60 && c[1] < 90 && c[2] > 45 && c[2] < 140 && c[2] > c[0] + 20) laagste = Math.max(laagste, r.bottom + y);
+      });
+      if (!laagste) Array.prototype.forEach.call(document.images, function (img) {
+        if (laagste || !/logo|ebora/i.test(img.src + " " + img.alt + " " + img.className) || img.getBoundingClientRect().top + y > 200) return;
+        for (var e = img.parentElement; e && e !== document.body; e = e.parentElement) { var r = e.getBoundingClientRect(); if (past(r)) { laagste = r.bottom + y; return; } }
+      });
+      return Math.round(laagste);
+    }
+    function vensterVan(e) { return Object.keys(vensters).some(function (k) { return vensters[k].scherm.contains(e); }); }
+
     /* Venster over de pagina heen met de configurator (productknop en blok op de merkpagina) */
     var vensters = {};
     function openVenster(sleutel, extra) {
@@ -117,14 +138,16 @@
       if (!v) {
         v = vensters[sleutel] = { scherm: document.createElement("div"), overflow: "" };
         var scherm = v.scherm;
-        var sluit = function () { scherm.style.display = "none"; document.body.style.overflow = v.overflow; };
+        var sluit = function () { scherm.style.display = "none"; document.body.style.overflow = v.overflow; window.scrollTo(0, v.y || 0); };
         scherm.setAttribute("role", "dialog");
         scherm.setAttribute("aria-modal", "true");
         scherm.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(13,34,56,.65);display:none;align-items:center;justify-content:center";
         var paneel = document.createElement("div");
         var klein = window.innerWidth <= 760;
         paneel.style.cssText = "position:relative;background:#122d49;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);" +
-          (klein ? "width:100vw;height:100vh;border-radius:0" : "width:min(1240px,96vw);height:min(900px,94vh);border-radius:12px");
+          (klein ? "width:100vw;height:100vh;border-radius:0" : "width:100%;height:100%");
+        v.plaats = function () { scherm.style.top = (window.innerWidth <= 760 ? 0 : onderBalk()) + "px"; };
+        window.addEventListener("resize", function () { if (scherm.style.display !== "none") v.plaats(); });
         var dicht = document.createElement("button");
         dicht.type = "button";
         dicht.setAttribute("aria-label", SLUITEN[taal]);
@@ -144,7 +167,10 @@
       }
       v.overflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      v.y = window.pageYOffset || 0;
+      window.scrollTo(0, 0);      /* de balk hoort in beeld: het venster begint eronder */
       v.scherm.style.display = "flex";
+      v.plaats();
     }
 
     var BLOK = {
