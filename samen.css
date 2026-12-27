@@ -58,3 +58,6 @@ p.code-uit { margin: 8px 0 0; color: #b4233c; font-size: .9rem; } p.code-uit:emp
 .laatste-stap:has(> .let-op) { flex-wrap: wrap; } .laatste-stap > .let-op { flex: none; width: 100%; box-sizing: border-box; margin: 0; }
 .controle-vraag .vraag { margin: 8px 0 10px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #cbd5e1; color: var(--donker); }
 .controle-rij { display: flex; gap: 8px; margin-top: 5px; } .controle-teken { flex: none; width: 12px; font-weight: 800; color: #047857; } .controle-rij-let .controle-teken { color: #b45309; } .controle-rij-fout .controle-teken { color: #b4233c; } .controle .link-knop { background: none; border: 0; padding: 0; margin: 0; color: var(--primair); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+/* documenten die Ebora bij de klant toont */
+.slim-docs { display: grid; gap: 8px; margin: 8px 0 4px; } .slim-doc { display: block; padding: 11px 14px; border-radius: 10px; background: var(--primair); color: #fff; font-weight: 700; text-decoration: none; } .slim-doc:hover { filter: brightness(.92); } .slim-docs ~ h3 { margin-top: 16px; }
+@media (max-width: 1000px) { #slim { scroll-margin-top: 76px; } }

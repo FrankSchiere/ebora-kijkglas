@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "e7757d6d04", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "c86dce087c", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
@@ -423,13 +423,13 @@ window.EBORA_SAMEN = function (o) {
   const TEKST = {
     nl: { id: "Meekijk-ID", titel: "Samen kijken met Ebora", uitleg: "Bel ons eerst op {t}. Daarna lopen we de configurator samen met u door.", knop: "Nummer krijgen", vul: "Of vul het nummer in dat u van ons kreeg", ph: "4 cijfers", mee: "Meedoen", cijfers: "Vul de 4 cijfers in die u van ons kreeg.", verbinden: "Verbinden…",
       noem: "Noem dit nummer aan de telefoon. Nog niet gebeld? Bel ons eerst op {t}. Alleen uw keuzes worden gedeeld, niet wat u in het formulier invult.", wacht: "Wacht op Ebora", wachtKlant: "Wacht op de klant", er: "Ebora kijkt mee", klant: "U kijkt mee met de klant", weg: "De ander is niet verbonden",
-      niet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", stop: "Stoppen", fout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", vraagt: "Ebora vraagt", zeg: "Geef uw antwoord aan de telefoon.", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", kies: "Kies het antwoord" },
+      niet: "Niet gevonden. Klopt het nummer, en staat de pagina bij de ander nog open?", stop: "Stoppen", fout: "Samen kijken lukt nu niet. Bel {t}, dan helpen wij u verder.", docs: "Documenten van Ebora", docUitleg: "Tik op een document. Het opent in een nieuw venster, bij de fabrikant.", docM: "Montagehandleiding", docD: "Datablad", docT: "Maattekening", docE: "Elektrische aansluiting", docA: "Aanvulling", vraagt: "Ebora vraagt", zeg: "Geef uw antwoord aan de telefoon.", ja: "Ja", nee: "Nee", onbekend: "Weet ik niet", kies: "Kies het antwoord" },
     en: { id: "Session ID", titel: "View together with Ebora", uitleg: "Please call us first on {t}. We will then go through the configurator together with you.", knop: "Get a number", vul: "Or enter the number you received from us", ph: "4 digits", mee: "Join", cijfers: "Enter the 4 digits you received from us.", verbinden: "Connecting…",
       noem: "Mention this number on the phone. Not called yet? Please call us first on {t}. Only your choices are shared, not what you enter in the form.", wacht: "Waiting for Ebora", wachtKlant: "Waiting for the customer", er: "Ebora is viewing with you", klant: "You are viewing with the customer", weg: "The other side is not connected",
-      niet: "Not found. Is the number correct and is the page still open on the other side?", stop: "Stop", fout: "Viewing together is not possible right now. Call {t} and we will help you.", vraagt: "Ebora asks", zeg: "Please answer on the phone.", ja: "Yes", nee: "No", onbekend: "I do not know", kies: "Choose the answer" },
+      niet: "Not found. Is the number correct and is the page still open on the other side?", stop: "Stop", fout: "Viewing together is not possible right now. Call {t} and we will help you.", docs: "Documents from Ebora", docUitleg: "Tap a document. It opens in a new window, at the manufacturer.", docM: "Installation manual", docD: "Datasheet", docT: "Dimension drawing", docE: "Electrical connection", docA: "Additional document", vraagt: "Ebora asks", zeg: "Please answer on the phone.", ja: "Yes", nee: "No", onbekend: "I do not know", kies: "Choose the answer" },
     de: { id: "Sitzungs-ID", titel: "Gemeinsam mit Ebora ansehen", uitleg: "Rufen Sie uns zuerst unter {t} an. Danach gehen wir den Konfigurator gemeinsam mit Ihnen durch.", knop: "Nummer erhalten", vul: "Oder geben Sie die Nummer ein, die Sie von uns erhalten haben", ph: "4 Ziffern", mee: "Teilnehmen", cijfers: "Geben Sie die 4 Ziffern ein, die Sie von uns erhalten haben.", verbinden: "Verbinden…",
       noem: "Nennen Sie diese Nummer am Telefon. Noch nicht angerufen? Rufen Sie uns zuerst unter {t} an. Nur Ihre Auswahl wird geteilt, nicht Ihre Eingaben im Formular.", wacht: "Warten auf Ebora", wachtKlant: "Warten auf den Kunden", er: "Ebora sieht mit", klant: "Sie sehen beim Kunden mit", weg: "Die andere Seite ist nicht verbunden",
-      niet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", stop: "Beenden", fout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", vraagt: "Ebora fragt", zeg: "Bitte antworten Sie am Telefon.", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", kies: "Antwort wählen" },
+      niet: "Nicht gefunden. Stimmt die Nummer und ist die Seite auf der anderen Seite noch geöffnet?", stop: "Beenden", fout: "Gemeinsames Ansehen ist gerade nicht möglich. Rufen Sie {t} an, wir helfen Ihnen weiter.", docs: "Dokumente von Ebora", docUitleg: "Tippen Sie auf ein Dokument. Es öffnet sich in einem neuen Fenster, beim Hersteller.", docM: "Montageanleitung", docD: "Datenblatt", docT: "Maßzeichnung", docE: "Elektrischer Anschluss", docA: "Ergänzung", vraagt: "Ebora fragt", zeg: "Bitte antworten Sie am Telefon.", ja: "Ja", nee: "Nein", onbekend: "Weiß ich nicht", kies: "Antwort wählen" },
   };
   const VRAGEN = Object.assign({}, window.EBORA_VRAGEN || {}, o.teksten || {});
   const heeft = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
@@ -448,7 +448,11 @@ window.EBORA_SAMEN = function (o) {
 
   // ── verbinding en gelijk houden ──
   const leeg = () => ({ n: 0, laatst: "", online: false, anderen: {}, fout: false, hoi: 0, vraag: [], vraagKlaar: [], antw: null, beantwoord: {}, klantTaal: "", taalWeg: "" });
-  const sm = Object.assign(leeg(), { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), gast: false, bezig: false, klok: 0, sinds: 0, tweede: true, uitgeklapt: false });
+  const sm = Object.assign(leeg(), { kanaal: null, nr: "", ik: Math.random().toString(36).slice(2, 10), gast: false, bezig: false, klok: 0, sinds: 0, tweede: true, uitgeklapt: false, doc: [] });
+  // documenten die Ebora bij de klant toont (Frank 27-12): alleen pdf's bij de fabrikant. Het nummer heeft maar 4 cijfers, dus de klantkant vertrouwt
+  // het bericht niet: vaste adressen, vaste soorten, en geen vrije tekst op het scherm
+  const DOC_OK = /^https:\/\/(www\.)?(dinel\.cz|midwestinstrument\.com)\/[\w\-./%()+]{1,220}\.pdf$/i, DOC_SOORT = { M: "docM", D: "docD", T: "docT", E: "docE", A: "docA" };
+  const docGoed = (l) => (Array.isArray(l) ? l : []).slice(0, 8).filter((d) => d && typeof d.u === "string" && DOC_OK.test(d.u) && !d.u.includes("..") && heeft(DOC_SOORT, d.s) && typeof d.t === "string" && /^[\w .\-]{1,20}$/.test(d.t)).map((d) => ({ u: d.u, s: d.s, t: d.t }));
   const eigen = () => (o.eigen && o.eigen()) || "";          // tekst als dit scherm niet gedeeld kan worden
   const klaarVoor = () => !o.klaar || o.klaar();             // gegevens geladen?
   const erbij = () => !!sm.kanaal && Object.keys(sm.anderen).length > 0;
@@ -466,7 +470,7 @@ window.EBORA_SAMEN = function (o) {
   function stuur(soort, extra) {
     if (!sm.kanaal) return;
     sm.taalWeg = o.taal();
-    sm.kanaal.stuur(Object.assign({ i: sm.ik, a: soort, r: S.intern ? "e" : "k", l: o.taal() }, S.intern ? { q: sm.vraag } : {}, soort === "staat" ? { n: sm.n, d: o.staat() } : {}, extra || {}));
+    sm.kanaal.stuur(Object.assign({ i: sm.ik, a: soort, r: S.intern ? "e" : "k", l: o.taal() }, S.intern ? { q: sm.vraag, dd: sm.doc } : {}, soort === "staat" ? { n: sm.n, d: o.staat() } : {}, extra || {}));
   }
   function overnemen(d) {              // half ingevuld formulier niet kwijtraken als het scherm opnieuw wordt opgebouwd
     const vak = {}, oud = tekst(o.stap ? o.stap() : "");
@@ -493,6 +497,10 @@ window.EBORA_SAMEN = function (o) {
       const goed = (Array.isArray(d.q) ? d.q : []).slice(0, 6).filter((q) => q && typeof q === "object" && typeof q.i === "string" && q.i.length < 60 && Number.isInteger(q.s) && sleutel(q.i) && !sm.vraagKlaar.includes(q.s)).map((q) => ({ i: q.i, s: q.s, n: Number.isInteger(q.n) && q.n >= 0 && q.n < 1000 ? q.n : "" }));
       const nr = (l) => l.map((q) => q.s).join(), erbijgekomen = goed.some((q) => !sm.vraag.some((x) => x.s === q.s));
       if (nr(goed) !== nr(sm.vraag)) { sm.vraag = goed; tekenVragen(); if (erbijgekomen) $("slim").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    }
+    if (!S.intern && d.r === "e" && "dd" in d) {
+      const goed = docGoed(d.dd), nieuwDoc = goed.some((x) => !sm.doc.some((y) => y.u === x.u));
+      if (tekst(goed) !== tekst(sm.doc)) { sm.doc = goed; tekenVragen(); if (nieuwDoc) $("slim").scrollIntoView({ block: "start", behavior: "smooth" }); }
     }
     const gevraagd = S.intern && d.a === "antwoord" && sm.vraag.find((q) => q.s === d.s);
     if (gevraagd && knoppenVoor(gevraagd.i).concat("onbekend").includes(d.w)) {      // de klant past zijn eigen scherm aan, dat komt vanzelf hier; wij noteren het antwoord
@@ -532,7 +540,7 @@ window.EBORA_SAMEN = function (o) {
     sm.bezig = false; sm.fout = true; tekenSamen();
   }
   function stop() {
-    if (sm.kanaal) { sm.vraag = []; stuur("weg"); sm.kanaal.stop(); }
+    if (sm.kanaal) { sm.vraag = []; if (!S.intern) stuur("weg"); else { stuur("weg"); sm.doc = []; } sm.kanaal.stop(); }
     clearInterval(sm.klok); const tweede = !!andereTaal();
     sm.kanaal = null; sm.nr = ""; Object.assign(sm, leeg(), { beantwoord: sm.beantwoord });      // antwoorden uit het gesprek blijven staan na ophangen
     tekenSamen(true); if (tweede) o.teken(); else tekenVragen();
@@ -636,7 +644,12 @@ window.EBORA_SAMEN = function (o) {
     clearTimeout(klok);
     if (!klaarVoor()) return;
     if (!S.intern) {                   // website: de vragen die Ebora aanvinkt, met antwoordknoppen
-      const qs = sm.kanaal ? sm.vraag : []; b.textContent = ""; b.hidden = !qs.length; if (!qs.length) return;
+      const qs = sm.kanaal ? sm.vraag : []; b.textContent = ""; b.hidden = !qs.length && !sm.doc.length; if (b.hidden) return;
+      if (sm.doc.length) {             // blijft staan na ophangen, zodat de klant het nog kan openen
+        b.append(el("h3", null, t("docs")), el("p", "klein", t("docUitleg"))); const ul = el("div", "slim-docs");
+        sm.doc.forEach((d) => { const a = el("a", "slim-doc", d.t + ": " + t(DOC_SOORT[d.s])); a.href = d.u; a.target = "_blank"; a.rel = "noopener noreferrer"; ul.append(a); }); b.append(ul);
+      }
+      b.setAttribute("role", "status"); if (!qs.length) return;
       b.append(el("h3", null, t("vraagt")));
       qs.forEach((q) => {
         const vak = el("div", "slim-klant"), kn = el("div", "slim-knoppen"), l = knoppenVoor(q.i), [v, w] = vraagTekst(q.i, o.taal(), q.n);
@@ -687,6 +700,10 @@ window.EBORA_SAMEN = function (o) {
     }, 30);
   }
   tekenSamen();
+  if (S.intern) window.EBORA_SAMEN_DOC = {      // voor de lade Documenten en tips
+    kan: () => erbij() && sm.online, staat: (u) => sm.doc.some((d) => d.u === u),
+    zet(d, aan) { const l = sm.doc.filter((x) => x.u !== d.u); if (aan && !docGoed([d]).length) return false; sm.doc = (aan ? l.concat(d) : l).slice(-8); stuur("leef"); return true; },
+  };
   return {
     naTeken() { if (dubbel) return; tekenSamen(); tekenVragen(); tekenTweede(); },      // aanroepen aan het eind van elke teken()
     open: (nr) => open(nr, true), isNummer,
