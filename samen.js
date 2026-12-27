@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "61621939ef", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "4ac3cd3df3", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
@@ -348,7 +348,7 @@ vast: "Mit Ihren Antworten ist hier keine Auswahl möglich. Ändern Sie Ihre Sit
 /* Technische eindcontrole in alle configuratoren (Frank 26-12-2026: "nog een keer controleren of alles klopt en technisch klopt").
    const C = EBORA_CONTROLE({ taal }); de configurator levert een lijst punten, opnieuw uitgerekend uit de gekozen uitvoering en de antwoorden:
    C.punt(soort, sleutel, waarden, ga, vraag)   soort: "ok" | "let" (nakijken) | "fout" (klopt niet); ga = functie naar het scherm waar het te wijzigen is;
-                                         vraag = functie die de vraag met antwoordknoppen maakt: die opent hier, zodat de klant op het eindscherm blijft
+                                         vraag = functie die de vraag met antwoordknoppen maakt: die opent hier, zodat de klant op het eindscherm blijft; punt.open = true: staat meteen open
    C.kaart(lijst)      blok voor het laatste scherm          C.regels(lijst)  dezelfde uitkomst als regels voor de aanvraag en de offerte */
 window.EBORA_CONTROLE = function (o) {
   "use strict";
@@ -398,7 +398,7 @@ window.EBORA_CONTROLE = function (o) {
     const rij = (x) => {
       const r = el("div", "controle-rij controle-rij-" + x.soort), s = el("span", null, x.tekst + "."); r.append(el("span", "controle-teken", TEKEN[x.soort]), s);
       if ((x.ga || x.vraag) && x.soort !== "ok") { const b = el("button", "link-knop", t("wijzig")); b.type = "button"; s.append(" ", b); let open = null;
-        b.onclick = !x.vraag ? x.ga : () => { if (open) { open.remove(); open = null; } else { open = el("div", "controle-vraag"); open.append(x.vraag()); s.append(open); } b.setAttribute("aria-expanded", String(!!open)); }; } return r;
+        b.onclick = !x.vraag ? x.ga : () => { if (open) { open.remove(); open = null; } else { open = el("div", "controle-vraag"); open.append(x.vraag()); s.append(open); } b.setAttribute("aria-expanded", String(!!open)); }; if (x.open && x.vraag) b.onclick(); } return r;
     };
     fout.concat(let_).forEach((x) => d.append(rij(x)));
     if (ok.length) { const u = el("details"); u.append(el("summary", null, t("goed", { n: ok.length })), ...ok.map(rij)); d.append(u); }
