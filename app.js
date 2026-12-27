@@ -1532,6 +1532,7 @@
 
   function teken() {
     if (window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.weg();
+    if (window.EBORA_DOCUMENTEN) window.EBORA_DOCUMENTEN.type(keuzes.type ? keuzes.type.id : vastType || "");
     const stap = config.steps[huidig];
     tekenStappen();
     tekenBestelcode();
