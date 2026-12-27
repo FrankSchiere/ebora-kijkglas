@@ -485,6 +485,7 @@ window.EBORA_SAMEN = function (o) {
     if (typeof d.i !== "string" || d.i.length > 12 || d.i === sm.ik || !klaarVoor()) return;
     const nieuw = !sm.anderen[d.i];
     if (d.a === "weg") delete sm.anderen[d.i]; else sm.anderen[d.i] = Date.now();
+    if (S.intern && d.r === "k" && d.a !== "weg" && sm.geteld !== sm.nr) { sm.geteld = sm.nr; if (window.EBORA_GEBRUIK) window.EBORA_GEBRUIK.samen(); }      // alleen lokaal: hoe vaak keken we mee
     if (d.a === "hoi") stuur(sm.n && !eigen() ? "staat" : "leef");
     else if (d.a === "staat" && nieuw) stuur("leef");
     if (S.intern && d.r === "k" && TALEN.includes(d.l) && d.l !== sm.klantTaal) { sm.klantTaal = d.l; if (TL && TL.is(d.l)) TL.laad(d.l).then(() => o.teken()); else o.teken(); }

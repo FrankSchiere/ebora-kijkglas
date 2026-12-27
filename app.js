@@ -1608,6 +1608,7 @@
     if (id === "product" && keuzes.gasket && eisReden(stapMet("gasket"), keuzes.gasket)) { onthoud(["gasket"]); delete keuzes.gasket; vooraf.delete("gasket"); wisNa("gasket"); vulUit(); if (!keuzes.gasket) huidig = Math.min(huidig, config.steps.indexOf(stapMet("gasket"))); }
     const over = nu.key === "category" && id !== "product" ? optiesVoor(nu).filter(kiesbaar) : [];
     if (over.length === 1) return kies(nu, over[0]);                          // nog een mogelijkheid: meteen gekozen
+    vulStandaardExtras();                    // net als zetStaat bij de ander: anders ontbreekt hier de aanbevolen pakking
     teken();
   }
   function stapVragen() {
