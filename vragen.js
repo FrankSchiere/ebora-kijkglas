@@ -9,6 +9,18 @@ window.ACI_VRAGEN = {
     nl: ["Is het product helder, of donker of troebel?", "Dit bepaalt welk glas het beste is, en of er extra licht nodig is."],
     en: ["Is the product clear, or dark or cloudy?", "This determines which glass is best, and whether extra light is needed."],
     de: ["Ist das Produkt klar, oder dunkel oder trüb?", "Das bestimmt, welches Glas am besten ist und ob zusätzliches Licht nötig ist."] },
+  "kleur": {
+    nl: ["Wilt u ook de kleur van het product kunnen zien?", "Voor alleen het niveau is reflexglas het duidelijkst. Voor de kleur is helder glas nodig, liefst met licht erachter."],
+    en: ["Do you also want to see the colour of the product?", "For the level only, reflex glass is clearest. For the colour you need clear glass, preferably with light behind it."],
+    de: ["Möchten Sie auch die Farbe des Produkts sehen?", "Nur für den Füllstand ist Reflexglas am deutlichsten. Für die Farbe ist klares Glas nötig, am besten mit Licht dahinter."] },
+  "tril": {
+    nl: ["Trilt de leiding, of komen er drukstoten voor?", "Een glazen buis kan daar niet tegen. Vensters in een metalen huis zijn dan veiliger."],
+    en: ["Does the pipe vibrate, or do pressure surges occur?", "A glass tube cannot withstand that. Windows in a metal body are then safer."],
+    de: ["Vibriert die Leitung, oder treten Druckstöße auf?", "Ein Glasrohr hält das nicht aus. Fenster in einem Metallgehäuse sind dann sicherer."] },
+  "leeg": {
+    nl: ["Moet de leiding helemaal leeg kunnen lopen?", "In veel kijkglazen blijft een beetje vloeistof staan. Dat telt bij voedsel, of als u vaak van product wisselt."],
+    en: ["Must the pipe be able to drain completely?", "In many sight glasses a little liquid stays behind. That matters with food, or if you often change products."],
+    de: ["Muss die Leitung vollständig leerlaufen können?", "In vielen Schaugläsern bleibt etwas Flüssigkeit stehen. Das zählt bei Lebensmitteln oder bei häufigem Produktwechsel."] },
   "zicht": {
     nl: ["Hoe groot moet het zicht minstens zijn?", "Dit is het deel waar u doorheen kijkt. De aansluitmaat is vaak anders; die zoeken wij erbij."],
     en: ["How large must the viewing area be at least?", "This is the part you look through. The connection size is often different; we will match it for you."],
@@ -118,6 +130,8 @@ window.ACI_VRAGEN = {
 /* Voor- en nadelen per type voor 'Ons advies' (Frank 26-12), uit ACI's eigen omschrijvingen en maatlijsten. apart = alleen voor een bijzonder doel. */
 window.ACI_KENMERKEN = {
   "tweezijdig": { nl: "Glas aan twee kanten, zodat er licht door het product valt", en: "Glass on both sides, so light passes through the product", de: "Glas auf beiden Seiten, sodass Licht durch das Produkt fällt" },
+  "kleurglas": { nl: "Met helder glas, zodat u ook de kleur ziet", en: "With clear glass, so you also see the colour", de: "Mit klarem Glas, sodass Sie auch die Farbe sehen" },
+  "leeg": { nl: "Zonder dode ruimte, er blijft niets in staan", en: "No dead space, nothing stays behind", de: "Totraumfrei, es bleibt nichts zurück" },
   "rondom": { nl: "Rondom zicht op het product", en: "All-round view of the product", de: "Rundumsicht auf das Produkt" },
   "flens": { nl: "Direct op een bestaande flens te monteren", en: "Mounts directly on an existing flange", de: "Direkt auf einem vorhandenen Flansch zu montieren" },
   "tussen": { nl: "Past tussen twee flenzen en neemt weinig ruimte in", en: "Fits between two flanges and takes little space", de: "Passt zwischen zwei Flansche und braucht wenig Platz" },
