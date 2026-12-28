@@ -3,7 +3,7 @@
    Getallen en codes staan in de sleutel als #, zodat een zin met een ander getal dezelfde vertaling gebruikt. Ontbreekt een tekst, dan blijft het Engels. */
 window.EBORA_TALEN = (function () {
   "use strict";
-  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "4ac3cd3df3", BASIS = (document.currentScript && document.currentScript.src) || location.href;
+  const LIJST = { fr: "Français", es: "Español", it: "Italiano", pl: "Polski" }, VERSIE = "fa88c71398", BASIS = (document.currentScript && document.currentScript.src) || location.href;
   // alleen bij deze talen: aan de telefoon spreken wij Nederlands, Engels en Duits (Frank 26-12), en bij twijfel geldt de Engelse tekst
   const BIJ = {
     fr: { bel: "Au téléphone, nous parlons uniquement anglais, allemand et néerlandais.", engels: "En cas de doute, le texte anglais fait foi." },
