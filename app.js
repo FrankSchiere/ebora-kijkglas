@@ -1710,6 +1710,7 @@
       vulVooraf();
     }
     if (!(URLP.get("kenmerk") && openKenmerk(URLP.get("kenmerk")) === "")) teken();
+    if (window.EBORA_MEDIUM) window.EBORA_MEDIUM.koppel("aci", (r) => { X.voeg(r.bestendig); EIS.product = X.alle().map((m) => m.id); huidig = 0; zetProduct(r.bestendig.id); });
   }
 
   start();
